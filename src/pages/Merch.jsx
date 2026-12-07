@@ -101,7 +101,6 @@ export default function Merch() {
   }, [legacyMerchItems, merchProducts]);
 
   const isLoadingMerch = isLoadingLegacyMerch || isLoadingMerchProducts;
-  const hasAvailableMerch = merchItems.some(item => item.is_available);
 
   const handleNotify = async () => {
     if (!email) return;
@@ -127,7 +126,7 @@ export default function Merch() {
     if (isNativeAppRuntime()) toast.success(`${item.name} added to cart`);
   };
 
-  if (desktopWebsite) return <><SEO title="NuVira Goods" description="Shop NuVira Juice Co. goods, including reusable totes." image={brandImageUrl(TOTE_URL)} /><DesktopMerch items={merchItems} loadingItems={isLoadingMerch} onAdd={handleAddMerch} email={email} onEmail={setEmail} submitted={submitted} submitting={loading} onNotify={handleNotify} /><MerchCollection /></>;
+  if (desktopWebsite) return <><SEO title="NuVira Goods" description="Shop NuVira Juice Co. goods, including reusable totes." image={brandImageUrl(TOTE_URL)} /><DesktopMerch items={merchItems} loadingItems={isLoadingMerch} onAdd={handleAddMerch} email={email} onEmail={setEmail} submitted={submitted} submitting={loading} onNotify={handleNotify}><MerchCollection /></DesktopMerch></>;
 
   return (
     <div className="min-h-screen bg-background pb-8">
@@ -158,10 +157,10 @@ export default function Merch() {
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/10" />
           <div className="absolute inset-0 flex items-end p-5 md:p-10">
             <div className="max-w-xl">
-              <span className="text-white/75 text-[10px] font-bold uppercase tracking-widest">{hasAvailableMerch ? 'Available Now' : 'Coming Soon'}</span>
+              <span className="text-white/75 text-[10px] font-bold uppercase tracking-widest">NuVira Goods</span>
               <h1 className="mt-1 font-heading text-3xl font-bold text-white md:text-5xl">NuVira Merch</h1>
               <p className="mt-2 text-sm leading-relaxed text-white/85 md:text-base">
-                {hasAvailableMerch ? 'Event-ready essentials and limited wellness lifestyle drops.' : 'Reusable totes and limited lifestyle drops.'}
+                Apparel, everyday accessories, and drinkware.
               </p>
             </div>
           </div>

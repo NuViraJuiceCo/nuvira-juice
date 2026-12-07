@@ -12,7 +12,7 @@ import { PUBLIC_PRODUCT_FALLBACKS } from '../../src/lib/public-product-catalog.j
 import { buildProductSeoMetadata, buildProductStructuredData } from '../../src/lib/product-seo.js';
 import { socialShareImageForUrl } from '../../src/lib/social-share-images.js';
 import { ownRouteMetadata, renderPublicShareHtml, renderProductCrawlerHtml, productCrawlerSeoPages, renderProductCanonicalRedirect, renderReturnPolicyCrawlerHtml, renderDeliveryPolicyCrawlerHtml } from '../seo/product-crawler-pages.mjs';
-import { SITE_SIZE_LIMIT_BYTES, assertSiteSize, measureSiteSize } from '../release/verify-site-size.mjs';
+import { SITE_SIZE_LIMIT_BYTES, assertSiteSize, measureSiteSize, buildOutputDirectory } from '../release/verify-site-size.mjs';
 
 const root = process.cwd();
 const { Helmet, HelmetData, HelmetProvider } = helmetPackage;
@@ -79,6 +79,8 @@ test('site-size guard fails before publishing oversized packages and is mandator
   assert.equal(SITE_SIZE_LIMIT_BYTES, 49_000_000);
   for (const bytes of [0, 47_267_584, 49_000_000]) assert.equal(assertSiteSize(bytes), bytes);
   for (const bytes of [-1, NaN, 49_000_001, 50_000_000, 53_383_538]) assert.throws(() => assertSiteSize(bytes), /maximum permitted/);
+  assert.equal(buildOutputDirectory(['--mode', 'production']), path.resolve('dist'));
+  assert.equal(buildOutputDirectory(['output', '--mode=production']), path.resolve('output'));
   assert.equal(JSON.parse(read('package.json')).scripts.build, 'vite build && node scripts/release/verify-site-size.mjs');
 });
 test('route selection is exact, same-origin and tracking-query independent', () => {
