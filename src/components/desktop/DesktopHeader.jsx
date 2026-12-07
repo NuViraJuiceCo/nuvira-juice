@@ -11,7 +11,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import BrowserNavigationPanel from './BrowserNavigationPanel';
 
 const navigation = [
-  { to: '/shop', label: 'Shop Juices', matches: path => path === '/shop' || path.startsWith('/product/') },
+  { to: '/shop', label: 'Shop', matches: path => path === '/shop' || path === '/merch' || path.startsWith('/product/') },
   { to: '/#programs', label: 'Programs', matches: path => path.startsWith('/program/') },
   { to: '/rewards', label: 'Rewards', matches: path => path === '/rewards' },
   { to: '/about', label: 'Our Story', matches: path => path === '/about' || path === '/why-nuvira' },

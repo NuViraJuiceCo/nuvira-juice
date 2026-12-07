@@ -30,9 +30,9 @@ import { publicCatalogQueryOptions, PUBLIC_WEBSITE_PRODUCT_LIMIT } from '@/lib/p
 const ALL_CATEGORIES = [
   { key: 'all', label: 'All' },
   { key: 'juice', label: 'Juices' },
+  { key: 'merch', label: 'NuVira Goods' },
   { key: 'shot', label: 'Wellness Shots' },
   { key: 'bundle', label: 'Bundles' },
-  { key: 'merch', label: 'Merch' },
   { key: 'wellness_pack', label: 'Wellness' },
   { key: 'seasonal', label: 'Seasonal' },
 ];
@@ -250,7 +250,7 @@ export default function Shop({ seoActive = true }) {
         ) : (
           <div className="font-heading text-xl font-bold" aria-hidden="true">Shop</div>
         )}
-        <p className="text-xs text-muted-foreground">Fresh cold-pressed juices & more</p>
+        <p className="text-xs text-muted-foreground">Cold-pressed juices, wellness shots, and NuVira Goods</p>
       </div>
 
       {/* Search */}
@@ -270,10 +270,12 @@ export default function Shop({ seoActive = true }) {
       {/* Categories — only show tabs that have products (except "all") */}
       <div className="storefront-shop-filters flex gap-2 px-4 overflow-x-auto pb-3 no-scrollbar">
         {ALL_CATEGORIES.filter(cat => {
-          if (cat.key === 'all') return true;
+          if (cat.key === 'all' || cat.key === 'merch') return true;
           if (cat.key === 'seasonal') return products.some(p => p.is_seasonal || p.category === 'seasonal');
           return products.some(p => p.category === cat.key);
-        }).map(cat => (
+        }).map(cat => cat.key === 'merch' ? (
+          <Link key={cat.key} to="/merch" className="nuvira-filter-pill inline-flex shrink-0 min-h-11 items-center rounded-full border px-4 text-xs font-semibold text-foreground/75 hover:text-foreground">{cat.label}</Link>
+        ) : (
           <button
             key={cat.key}
             onClick={() => { setCategory(cat.key); setSearchParams({}); }}
