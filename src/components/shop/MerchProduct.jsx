@@ -3,6 +3,10 @@ import {Link,useSearchParams} from 'react-router-dom';
 import {base44} from '@/api/base44Client';
 import {useAuth} from '@/lib/AuthContext';
 import SEO from '@/components/SEO';
+import { ArrowLeft, Minus, Plus, ShoppingBag } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import products from '@/lib/merch-products.json';
 import EmbeddedPayment from '@/components/checkout/EmbeddedPayment';
 
 const money = cents => '$'+(cents/100).toFixed(2);
@@ -20,6 +24,7 @@ async function checkout(body) {
 function Purchase({variant, user}) {
   const [quote,setQuote]=useState(null),[payment,setPayment]=useState(null),[paid,setPaid]=useState(false);
   const [error,setError]=useState(''),[busy,setBusy]=useState(false),[unit,setUnit]=useState(variant.retailCents);
+  const [quantity,setQuantity]=useState(1),[shipping,setShipping]=useState(false);
   const attempt=useRef(crypto.randomUUID()), locked=useRef(false);
   const emailRef=useRef(''), nameRef=useRef('');
   useEffect(()=>{
@@ -35,7 +40,7 @@ function Purchase({variant, user}) {
     event.preventDefault();if(locked.current)return;
     locked.current=true;setBusy(true);setError('');
     const values=Object.fromEntries(new FormData(event.currentTarget));
-    const {email,quantity,...address}=values;
+    const {email,...address}=values;
     emailRef.current=user?.email || email;
     nameRef.current=address.firstName+' '+address.lastName;
     try {
@@ -51,15 +56,25 @@ function Purchase({variant, user}) {
   if(paid)return <p role="status" className="rounded-xl bg-muted p-5">Payment received. Your merchandise receipt will go to {emailRef.current}.</p>;
   return <div className="space-y-5">
     <p className="text-xl font-semibold">{money(unit)}{unit<variant.retailCents?' · Your at-cost price':''}</p>
-    <form onSubmit={submit} onChange={reset}><fieldset disabled={busy||!!payment} className="grid grid-cols-2 gap-3">
-      <legend className="mb-3 font-semibold">US shipping</legend>
-      <label className="col-span-2">Email<input className="block min-h-11 w-full rounded-md border p-2" name="email" type="email" required readOnly={!!user?.email} defaultValue={user?.email} autoComplete="email"/></label>
-      {fields.map(([name,label,autoComplete])=><label className={name.startsWith('address')?'col-span-2':''} key={name}>{label}
-        <input className="block min-h-11 w-full rounded-md border p-2" name={name} autoComplete={autoComplete} required={name!=='address2'} maxLength={name==='provinceCode'?2:160}/></label>)}
-      <label>Quantity<input className="block min-h-11 w-full rounded-md border p-2" type="number" name="quantity" defaultValue="1" min="1" max="99" required/></label>
+    <div className="flex flex-wrap items-end gap-3">
+      <div><p className="mb-2 text-xs font-semibold text-muted-foreground">Quantity</p>
+        <div className="flex items-center gap-1 rounded-xl bg-secondary p-1" role="group" aria-label="Quantity">
+          {[[-1,Minus,'Decrease'],[0,null,'Count'],[1,Plus,'Increase']].map(([delta,Icon,label])=>Icon ?
+            <button type="button" key={label} aria-label={label+' quantity'} disabled={busy || !!payment || quantity+delta<1 || quantity+delta>99}
+              className="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-background/60 disabled:opacity-40" onClick={()=>{reset();setQuantity(quantity+delta);}}><Icon size={15}/></button>
+            : <span key={label} aria-live="polite" className="w-6 text-center text-sm font-semibold">{quantity}</span>)}
+        </div></div>
+      {!shipping && <Button className="nuvira-gradient-button min-h-12 flex-1 gap-2 rounded-xl" onClick={()=>setShipping(true)}><ShoppingBag size={16}/>Buy now · {money(unit*quantity)}</Button>}
+    </div>
+    {shipping && <form onSubmit={submit} onChange={reset} className="rounded-2xl border border-border/60 bg-card p-4 sm:p-5">
+      <fieldset disabled={busy||!!payment} className="grid min-w-0 grid-cols-2 gap-3">
+      <legend className="mb-3 font-heading text-xl font-bold">Shipping details</legend>
+      <label className="col-span-2 text-sm font-semibold">Email<Input className="mt-1 min-h-11 rounded-xl" name="email" type="email" required readOnly={!!user?.email} defaultValue={user?.email} autoComplete="email"/></label>
+      {fields.map(([name,label,autoComplete])=><label className={'min-w-0 text-sm font-semibold '+(name.startsWith('address')?'col-span-2':'')} key={name}>{label}
+        <Input className="mt-1 min-h-11 rounded-xl" name={name} autoComplete={autoComplete} required={name!=='address2'} maxLength={name==='provinceCode'?2:160}/></label>)}
       {quote && <dl className="col-span-2 space-y-1">{[['Merchandise',quote.subtotalCents],[quote.shippingMethod,quote.shippingCents],['Estimated tax',quote.taxCents],['Total',quote.totalCents]].map(([label,cents])=><div key={label} className="flex justify-between"><dt>{label}</dt><dd>{money(cents)}</dd></div>)}</dl>}
-      {!payment && <button type="submit" className="col-span-2 min-h-12 rounded-md bg-primary px-5 font-semibold text-primary-foreground">{busy?'Checking…':quote?'Continue to payment':'Calculate shipping and tax'}</button>}
-    </fieldset></form>
+      {!payment && <button type="submit" className="nuvira-gradient-button col-span-2 min-h-12 rounded-xl px-5 font-semibold">{busy?'Checking…':quote?'Continue to payment':'Calculate shipping and tax'}</button>}
+    </fieldset></form>}
     {payment && <EmbeddedPayment clientSecret={payment.clientSecret} publishableKey={payment.publishableKey}
       total={quote.totalCents/100} customerName={nameRef.current} customerEmail={emailRef.current} isSubmitting={busy}
       setIsSubmitting={setBusy} onSuccess={()=>setPaid(true)} onError={setError}/>}
@@ -70,14 +85,48 @@ export default function MerchProduct({product}) {
   const {user}=useAuth();const [params,setParams]=useSearchParams();
   const variant=product.variants.find(v=>v.id===params.get('variant')) || product.variants[0];
   const path='/product/'+product.handle+'.html';
-  return <main className="mx-auto max-w-6xl px-5 py-6 md:px-8">
-    <SEO title={product.name} description={product.description} image={variant.image} canonicalPath={path}/>
-    <Link to="/merch" className="inline-block py-3 underline">NuVira Goods</Link>
-    <div className="grid items-start gap-7 md:grid-cols-2"><img className="aspect-square w-full rounded-xl bg-muted object-contain" src={variant.image} alt={product.name+' in '+variant.color}/>
-      <div className="space-y-5"><h1 className="font-heading text-3xl font-bold">{product.name}</h1><p>{product.description}</p>
-        <label className="block">Color and size<select className="mt-1 block min-h-12 w-full rounded-md border p-2" value={variant.id} onChange={e=>setParams({variant:e.target.value},{replace:true})}>
-          {product.variants.map(v=><option key={v.id} value={v.id}>{v.color} · {v.size}</option>)}</select></label>
-        <Purchase key={variant.sku+'-'+(user?.id || 'guest')} variant={variant} user={user}/>
-      </div></div>
-  </main>;
+  const colors = [...new Set(product.variants.map(item => item.color))];
+  const sizes = product.variants.filter(item => item.color === variant.color);
+  const chooseColor = color => {
+    const choices = product.variants.filter(item => item.color === color);
+    setParams({variant:(choices.find(item => item.size === variant.size) || choices[0]).id},{replace:true});
+  };
+  const descriptions = product.description.replace(/([.!?])(?=[A-Z])/g,'$1 ').split(/\s*\.\s*:\s*/).filter(Boolean);
+  const suggestions = ['Everyday Fleece Hoodie','Two-Tone Cap','Daily Tumbler','Heavyweight Logo Tee','Logo Crewneck']
+    .filter(name => name !== product.name).slice(0,4).map(name => products.find(item => item.name === name));
+  const selectClass = 'mt-1 block min-h-12 w-full rounded-xl border border-input bg-card px-3 text-base focus-visible:outline-primary';
+  return <div className="nv-product-page min-h-screen bg-background pb-12">
+    <SEO title={product.name} description={descriptions[0]} image={variant.image} canonicalPath={path}/>
+    <div className="px-4 pt-4 md:px-6"><Link to="/merch" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground"><ArrowLeft size={16}/>NuVira Goods</Link></div>
+    <main className="mx-auto w-full max-w-[1360px] md:px-6">
+      <h1 className="px-4 py-3 font-heading text-2xl font-bold leading-tight md:hidden">{product.name}</h1>
+      <div className="nv-product-overview lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(320px,0.68fr)] lg:items-start lg:gap-6">
+        <div className="nv-product-gallery md:px-4 xl:px-0">
+          <div className="relative flex h-[44vh] min-h-[260px] max-h-[620px] items-center justify-center overflow-hidden bg-secondary/50 md:rounded-[28px] md:border md:border-border/50 xl:h-[min(64vh,620px)] xl:min-h-[460px]">
+            <img src={variant.image} alt={product.name+' in '+variant.color} className="h-full w-full object-contain"/>
+          </div>
+          {colors.length>1 && <div className="flex flex-wrap gap-2 px-4 pt-3 md:px-0" aria-label="Product colors">{colors.map(color=><button type="button" key={color} onClick={()=>chooseColor(color)}
+            aria-label={'View '+color} aria-pressed={color===variant.color} className="h-16 w-16 overflow-hidden rounded-xl border bg-card aria-pressed:ring-2 aria-pressed:ring-primary">
+            <img src={product.variants.find(item=>item.color===color).image} alt="" className="h-full w-full object-contain"/></button>)}</div>}
+        </div>
+        <div className="nv-product-summary"><div className="nv-product-copy px-4 pt-5 md:px-8 lg:px-0 lg:pt-2"><div className="nv-product-buying space-y-5">
+          <h1 className="hidden font-heading text-3xl font-bold leading-tight md:block">{product.name}</h1>
+          <div className="grid grid-cols-2 gap-3">
+            <label className="text-sm font-semibold">Color<select className={selectClass} value={variant.color} onChange={e=>chooseColor(e.target.value)}>{colors.map(color=><option key={color}>{color}</option>)}</select></label>
+            <label className="text-sm font-semibold">Size<select className={selectClass} value={variant.id} onChange={e=>setParams({variant:e.target.value},{replace:true})}>{sizes.map(item=><option key={item.id} value={item.id}>{item.size}</option>)}</select></label>
+          </div>
+          <Purchase key={variant.sku+'-'+(user?.id || 'guest')} variant={variant} user={user}/>
+        </div></div></div>
+      </div>
+      <div className="nv-product-details mt-8 grid gap-4 px-4 md:px-8 xl:grid-cols-[minmax(0,0.68fr)_minmax(280px,0.32fr)] xl:px-0">
+        <section className="rounded-3xl border border-border/60 bg-card/70 p-5 md:p-6"><h2 className="font-heading text-2xl font-bold">About this piece</h2><p className="mt-3 text-sm leading-relaxed md:text-base">{descriptions[0]}</p></section>
+        {descriptions.length>1 && <section className="rounded-3xl border border-nuvira bg-nuvira-gradient-soft p-5 md:p-6"><h2 className="font-heading text-xl font-bold">Product details</h2><ul className="mt-3 list-disc space-y-1 pl-5 text-sm">{descriptions.slice(1).map((detail,i)=><li key={i}>{detail}</li>)}</ul></section>}
+      </div>
+      <section className="mt-8 px-4 md:px-8 xl:px-0"><h2 className="mb-3 font-heading text-xl font-bold">Pair it with</h2>
+        <div className="grid grid-cols-2 items-stretch gap-3 md:grid-cols-4">{suggestions.map(item=><Link key={item.handle} to={'/product/'+item.handle+'.html'} className="flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm">
+          <img className="aspect-square w-full bg-secondary/50 object-contain" src={item.image} alt="" loading="lazy"/>
+          <span className="px-3 pt-3 font-heading font-bold">{item.name}</span><span className="mt-auto px-3 pb-3 pt-1 text-sm">From {money(Math.min(...item.variants.map(v=>v.retailCents)))}</span></Link>)}</div>
+      </section>
+    </main>
+  </div>;
 }
