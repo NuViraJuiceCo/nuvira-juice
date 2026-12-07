@@ -76,6 +76,7 @@ function pageQueries(page, isNative, reads) {
     '@/lib/nativeRuntime': { isNativeAppRuntime: () => isNative },
     '@/hooks/useDesktopStorefront': { default: () => !isNative },
     '@/lib/publicCatalogQueries': catalog,
+    '@/lib/merch-products.json': { default: [] },
     '@/lib/public-products': { PUBLIC_PRODUCT_FALLBACKS: fallback },
     '@/lib/brandImages': { BRAND_IMAGES: { wordmark: '/synthetic-wordmark.webp' } },
     '@/lib/seo-slugs': { absoluteUrl: path => `https://example.test${path}`, productPath: () => '/synthetic' },

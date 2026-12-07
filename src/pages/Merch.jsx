@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Bell, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
@@ -16,6 +16,7 @@ import { BRAND_IMAGES, brandImageUrl } from '@/lib/brandImages';
 import { productPath } from '@/lib/seo-slugs';
 import { PUBLIC_PRODUCT_FALLBACKS } from '@/lib/public-products';
 import useDesktopStorefront from '@/hooks/useDesktopStorefront';
+import catalog from '@/lib/merch-products.json';
 import MerchCollection from '@/components/shop/MerchCollection';
 import DesktopMerch from '@/components/desktop/DesktopMerch';
 
@@ -126,7 +127,7 @@ export default function Merch() {
     if (isNativeAppRuntime()) toast.success(`${item.name} added to cart`);
   };
 
-  if (desktopWebsite) return <><SEO title="NuVira Goods" description="Shop NuVira Juice Co. goods, including reusable totes." image={brandImageUrl(TOTE_URL)} /><DesktopMerch items={merchItems} loadingItems={isLoadingMerch} onAdd={handleAddMerch} email={email} onEmail={setEmail} submitted={submitted} submitting={loading} onNotify={handleNotify}><MerchCollection /></DesktopMerch></>;
+  if (desktopWebsite) return <><SEO title="NuVira Goods" description="Shop NuVira Juice Co. goods, including reusable totes." image={brandImageUrl(TOTE_URL)} /><DesktopMerch items={merchItems} loadingItems={isLoadingMerch} onAdd={handleAddMerch} email={email} onEmail={setEmail} submitted={submitted} submitting={loading} onNotify={handleNotify}><MerchCollection items={merchItems} onAdd={handleAddMerch}/></DesktopMerch></>;
 
   return (
     <div className="min-h-screen bg-background pb-8">
@@ -136,15 +137,13 @@ export default function Merch() {
         image={brandImageUrl(TOTE_URL)}
       />
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-border/40 bg-background/95 px-4 py-3 backdrop-blur">
-        <Link to="/shop">
-          <button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors" aria-label="Back to shop">
+        <Link to="/shop" className="flex h-11 w-11 items-center justify-center rounded-full" aria-label="Back to shop">
             <ArrowLeft className="w-4 h-4" />
-          </button>
         </Link>
         <span className="font-heading text-base font-semibold">Merch</span>
       </header>
 
-      <main className="mx-auto max-w-7xl px-5 py-6 md:px-8 md:py-10 lg:px-12">
+      <main className="mx-auto max-w-7xl px-4 py-4 md:px-8 md:py-8">
         <div className="mb-8 hidden md:flex">
           <Link to="/shop" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">
             <ArrowLeft className="h-4 w-4" />
@@ -152,22 +151,8 @@ export default function Merch() {
           </Link>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl h-64 md:h-80">
-          <img src={TOTE_URL} alt="Large NuVira tote bag" className="w-full h-full object-cover object-[center_45%]" width="640" height="960" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/10" />
-          <div className="absolute inset-0 flex items-end p-5 md:p-10">
-            <div className="max-w-xl">
-              <span className="text-white/75 text-[10px] font-bold uppercase tracking-widest">NuVira Goods</span>
-              <h1 className="mt-1 font-heading text-3xl font-bold text-white md:text-5xl">NuVira Merch</h1>
-              <p className="mt-2 text-sm leading-relaxed text-white/85 md:text-base">
-                Apparel, everyday accessories, and drinkware.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <MerchCollection />
-        {!isLoadingMerch && merchItems.length === 0 && (
+        <MerchCollection items={merchItems} onAdd={handleAddMerch}/>
+        {!isLoadingMerch && merchItems.length === 0 && !catalog.length && (
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -204,75 +189,6 @@ export default function Merch() {
           </motion.div>
         )}
 
-        <div className="mt-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Shop</p>
-          {isLoadingMerch ? (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
-              {[1, 2].map(i => (
-                <div key={i} className="nuvira-premium-card aspect-[3/4] rounded-2xl animate-pulse" />
-              ))}
-            </div>
-          ) : merchItems.length === 0 ? (
-            <p className="text-xs text-muted-foreground text-center py-8">No items yet</p>
-          ) : (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
-              {merchItems.map((item, i) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 + i * 0.07 }}
-                  className="nuvira-premium-card overflow-hidden rounded-2xl"
-                >
-                  <Link to={item.path || '/shop?filter=merch'} className="block">
-                    {item.image_url && (
-                      <div className="aspect-square bg-secondary/50 overflow-hidden">
-                        <img src={item.image_url} alt={item.name} className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    )}
-                  </Link>
-                  <div className="p-3">
-                    <Link to={item.path || '/shop?filter=merch'} className="block">
-                      <p className="font-semibold text-sm mb-0.5 line-clamp-2">{item.name}</p>
-                      {item.description && (
-                        <p className="text-[10px] text-muted-foreground leading-relaxed mb-2 line-clamp-2">{item.description}</p>
-                      )}
-                      {item.sizes && item.sizes.length > 0 && (
-                        <p className="text-[10px] text-muted-foreground mb-2">Sizes: {item.sizes.join(', ')}</p>
-                      )}
-                    </Link>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-primary">${item.price.toFixed(2)}</span>
-                      <span className={`text-[9px] px-2 py-0.5 rounded-full font-medium ${item.is_available ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'}`}>
-                        {item.is_available ? 'Available' : 'Coming Soon'}
-                      </span>
-                    </div>
-                    <Button
-                      onClick={event => handleAddMerch(item, event.currentTarget)}
-                      disabled={!item.is_available}
-                      className="nuvira-gradient-button mt-3 h-9 w-full rounded-xl text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      <ShoppingBag className="w-3.5 h-3.5 mr-1.5" />
-                      Add
-                    </Button>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          className="mx-auto mt-8 max-w-2xl text-center"
-        >
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            NuVira merch is designed for the wellness lifestyle - minimal, intentional, and STL-rooted.
-            Everything drops in limited quantities.
-          </p>
-        </motion.div>
       </main>
     </div>
   );

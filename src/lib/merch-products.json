@@ -37,7 +37,12 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/17115594244232808133_2048.jpg?v=1796677453"
     ],
     "optionLabel": "Color",
-    "summary": "A 12-inch knit beanie with a folded cuff and embroidered NuVira logo."
+    "summary": "A 12-inch knit beanie with a folded cuff and embroidered NuVira logo.",
+    "specifications": {
+      "Material": "100% acrylic knit",
+      "Shape": "12-inch cuffed beanie",
+      "Finish": "Embroidered NuVira logo"
+    }
   },
   {
     "handle": "nuvira-foam-trucker-hat",
@@ -91,7 +96,12 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/2573451796897589295_2048.jpg?v=1796677578"
     ],
     "optionLabel": "Color",
-    "summary": "A foam-front trucker with an adjustable snap closure."
+    "summary": "A foam-front trucker with an adjustable snap closure.",
+    "specifications": {
+      "Construction": "Structured five-panel crown with a foam front and polyester mesh back",
+      "Visor": "Pre-curved with eight rows of stitching",
+      "Fit": "Adjustable snap closure"
+    }
   },
   {
     "handle": "nuvira-two-tone-cap",
@@ -139,7 +149,12 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1498022581415639250_2048.jpg?v=1796677594"
     ],
     "optionLabel": "Color",
-    "summary": "An unstructured five-panel cap with a flat peak and contrasting color."
+    "summary": "An unstructured five-panel cap with a flat peak and contrasting color.",
+    "specifications": {
+      "Material": "100% cotton, mid-weight fabric",
+      "Shape": "Unstructured five-panel crown with a flat peak",
+      "Fit": "Mid-profile with an adjustable snapback"
+    }
   },
   {
     "handle": "nuvira-everyday-fleece-hoodie",
@@ -298,7 +313,12 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/2265979038393454628_4096_gpu.jpg?v=1796677611"
     ],
     "optionLabel": "Color",
-    "summary": "A soft cotton-blend fleece hoodie for cool starts and the walk home."
+    "summary": "A soft cotton-blend fleece hoodie for cool starts and the walk home.",
+    "specifications": {
+      "Fabric": "8 oz cotton and polyester fleece, 50/50 blend",
+      "Fit": "Classic fit with ribbed cuffs",
+      "Details": "Double-lined hood, matching drawcord, and a front pouch pocket"
+    }
   },
   {
     "handle": "nuvira-press-apron",
@@ -319,7 +339,12 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15836891285388620057_2048.jpg?v=1796677612"
     ],
     "optionLabel": "Color",
-    "summary": "A full-length apron with waist ties and a three-section front pouch."
+    "summary": "A full-length apron with waist ties and a three-section front pouch.",
+    "specifications": {
+      "Fabric": "7.5 oz cotton and polyester blend",
+      "Fit": "Adjustable buckle at the neck and ties at the waist",
+      "Storage": "Three-section front pouch"
+    }
   },
   {
     "handle": "nuvira-micro-rib-baby-tee",
@@ -481,7 +506,12 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12727973062963823721_2048.jpg?v=1796677637"
     ],
     "optionLabel": "Color",
-    "summary": "A close-fitting, cropped tee in a fine micro-rib knit."
+    "summary": "A close-fitting, cropped tee in a fine micro-rib knit.",
+    "specifications": {
+      "Fabric": "5.3 oz knit, 52% cotton and 48% polyester",
+      "Fit": "Close-fitting, mid-length silhouette",
+      "Texture": "Fine 1×1 rib"
+    }
   },
   {
     "handle": "nuvira-daily-tumbler-20-oz",
@@ -505,7 +535,12 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/17836745452719727034_2048.jpg?v=1796677647"
     ],
     "optionLabel": "Color",
-    "summary": "A 20 oz insulated steel tumbler with a clear push-on lid."
+    "summary": "A 20 oz insulated steel tumbler with a clear push-on lid.",
+    "specifications": {
+      "Capacity": "20 fl oz (0.59 L)",
+      "Body": "Vacuum-insulated stainless steel with a glossy finish",
+      "Lid": "Clear push-on lid with a rubber gasket"
+    }
   },
   {
     "handle": "nuvira-logo-tee",
@@ -519,7 +554,7 @@
         "size": "S",
         "id": "68506265813082",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5610737769197509933_2048_gpu.jpg?v=1796681888",
-        "retailCents": null
+        "retailCents": 1413
       },
       {
         "sku": "24848203823656937892",
@@ -535,7 +570,7 @@
         "size": "S",
         "id": "68506265845850",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3218352956112332422_2048_gpu.jpg?v=1796681888",
-        "retailCents": null
+        "retailCents": 1413
       },
       {
         "sku": "10926364106552878949",
@@ -543,7 +578,7 @@
         "size": "M",
         "id": "68506265878618",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5610737769197509933_2048_gpu.jpg?v=1796681888",
-        "retailCents": null
+        "retailCents": 1413
       },
       {
         "sku": "86354574360356035058",
@@ -559,7 +594,7 @@
         "size": "M",
         "id": "68506265911386",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3218352956112332422_2048_gpu.jpg?v=1796681888",
-        "retailCents": null
+        "retailCents": 1413
       },
       {
         "sku": "22620344522725895997",
@@ -567,7 +602,7 @@
         "size": "L",
         "id": "68506265944154",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5610737769197509933_2048_gpu.jpg?v=1796681888",
-        "retailCents": null
+        "retailCents": 1413
       },
       {
         "sku": "12961318904842468474",
@@ -583,7 +618,7 @@
         "size": "L",
         "id": "68506265976922",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3218352956112332422_2048_gpu.jpg?v=1796681888",
-        "retailCents": null
+        "retailCents": 1413
       },
       {
         "sku": "92313395250940499896",
@@ -591,7 +626,7 @@
         "size": "XL",
         "id": "68506266009690",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5610737769197509933_2048_gpu.jpg?v=1796681888",
-        "retailCents": null
+        "retailCents": 1413
       },
       {
         "sku": "14225999008502701125",
@@ -607,7 +642,7 @@
         "size": "XL",
         "id": "68506266042458",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3218352956112332422_2048_gpu.jpg?v=1796681888",
-        "retailCents": null
+        "retailCents": 1413
       },
       {
         "sku": "19648365189847969849",
@@ -615,7 +650,7 @@
         "size": "2XL",
         "id": "68506266075226",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5610737769197509933_2048_gpu.jpg?v=1796681888",
-        "retailCents": null
+        "retailCents": 1733
       },
       {
         "sku": "18702864115803800873",
@@ -631,7 +666,7 @@
         "size": "2XL",
         "id": "68506266107994",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3218352956112332422_2048_gpu.jpg?v=1796681888",
-        "retailCents": null
+        "retailCents": 1733
       },
       {
         "sku": "20930345505616213086",
@@ -658,7 +693,12 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/7504918405921989313_2048_gpu.jpg?v=1796681895"
     ],
     "optionLabel": "Color",
-    "summary": "A full-length unisex jersey tee with the NuVira logo."
+    "summary": "A full-length unisex jersey tee with the NuVira logo.",
+    "specifications": {
+      "Fabric weight": "4.2 oz jersey",
+      "Fit": "Full-length unisex tee with a crew neck",
+      "Care": "Machine wash cold and tumble dry low"
+    }
   },
   {
     "handle": "nuvira-juice-glass",
@@ -682,20 +722,26 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/10828072910170380834_2048.jpg?v=1796677676"
     ],
     "optionLabel": "Style",
-    "summary": "A 16 oz tempered-glass sipper with a bamboo lid and straw. Hand wash only."
+    "summary": "A 16 oz tempered-glass sipper with a bamboo lid and straw. Hand wash only.",
+    "specifications": {
+      "Capacity": "16 fl oz (0.47 L)",
+      "Material": "Clear tempered glass",
+      "Included": "Bamboo lid and reusable straw",
+      "Care": "Hand wash only"
+    }
   },
   {
     "handle": "nuvira-heavyweight-logo-hoodie",
     "name": "Heavyweight Logo Hoodie",
     "description": "Stay warm, stay sharp. This classic-fit hoodie delivers heavyweight comfort with a fleece-lined hood, tear-away label, and durable double-needle stitching. Designed for everyday wear – at home or out and about – it’s a solid, breathable staple in any wardrobe.Disclaimer:- For sleeve-to-sleeve back prints, designs that fill the entire print area may be placed up to 2\" (5 cm) lower than the standard placement to fit the garment properly and keep the print quality consistent..: 70% Cotton, 30% Polyester. Fabric composition varies.: Heavy fabric (10oz/yd² (340 g/m²)).: Fleece lined hood.: Split stitch double-needle sewing on all seams.: 1x1 ribbing at cuffs and waistband.: Tear away label",
-    "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8297788267975578858_2048.jpg?v=1796677682",
+    "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
     "variants": [
       {
         "sku": "82734225798558714956",
         "color": "Bone",
         "size": "S",
         "id": "68505573851226",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8297788267975578858_2048.jpg?v=1796677682",
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
         "retailCents": 4266
       },
       {
@@ -703,23 +749,23 @@
         "color": "Sandstone",
         "size": "S",
         "id": "68506273644634",
-        "image": null,
-        "retailCents": null
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
+        "retailCents": 4268
       },
       {
         "sku": "33361046848551433262",
         "color": "White",
         "size": "S",
         "id": "68506273677402",
-        "image": null,
-        "retailCents": null
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
+        "retailCents": 4268
       },
       {
         "sku": "34003740100399885252",
         "color": "Bone",
         "size": "M",
         "id": "68505573883994",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8297788267975578858_2048.jpg?v=1796677682",
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
         "retailCents": 4266
       },
       {
@@ -727,23 +773,23 @@
         "color": "Sandstone",
         "size": "M",
         "id": "68506273710170",
-        "image": null,
-        "retailCents": null
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
+        "retailCents": 4268
       },
       {
         "sku": "21060116117682050850",
         "color": "White",
         "size": "M",
         "id": "68506273742938",
-        "image": null,
-        "retailCents": null
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
+        "retailCents": 4268
       },
       {
         "sku": "22963912994138390942",
         "color": "Bone",
         "size": "L",
         "id": "68505573916762",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8297788267975578858_2048.jpg?v=1796677682",
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
         "retailCents": 4266
       },
       {
@@ -751,23 +797,23 @@
         "color": "Sandstone",
         "size": "L",
         "id": "68506273775706",
-        "image": null,
-        "retailCents": null
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
+        "retailCents": 4268
       },
       {
         "sku": "27277920387380505342",
         "color": "White",
         "size": "L",
         "id": "68506273808474",
-        "image": null,
-        "retailCents": null
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
+        "retailCents": 4268
       },
       {
         "sku": "24043000987156820539",
         "color": "Bone",
         "size": "XL",
         "id": "68505573949530",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8297788267975578858_2048.jpg?v=1796677682",
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
         "retailCents": 4266
       },
       {
@@ -775,23 +821,23 @@
         "color": "Sandstone",
         "size": "XL",
         "id": "68506273841242",
-        "image": null,
-        "retailCents": null
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
+        "retailCents": 4268
       },
       {
         "sku": "77325040507895026138",
         "color": "White",
         "size": "XL",
         "id": "68506273874010",
-        "image": null,
-        "retailCents": null
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
+        "retailCents": 4268
       },
       {
         "sku": "33160224737695745887",
         "color": "Bone",
         "size": "2XL",
         "id": "68505573982298",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8297788267975578858_2048.jpg?v=1796677682",
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
         "retailCents": 4471
       },
       {
@@ -799,21 +845,73 @@
         "color": "Sandstone",
         "size": "2XL",
         "id": "68506273906778",
-        "image": null,
-        "retailCents": null
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
+        "retailCents": 4475
       },
       {
         "sku": "82376405825608086168",
         "color": "White",
         "size": "2XL",
         "id": "68506273939546",
-        "image": null,
-        "retailCents": null
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
+        "retailCents": 4475
       }
     ],
-    "gallery": [],
+    "gallery": [
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13754084404092378852_2048.jpg?v=1796682649",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8174019504501488982_2048.jpg?v=1796682649",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15725918304928199169_2048.jpg?v=1796682650",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/6709000585059800282_2048.jpg?v=1796682651",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/6696550367186672398_2048.jpg?v=1796682651",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13811478554893607468_2048.jpg?v=1796682653",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/11372585982632514985_2048.jpg?v=1796682653",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9354212922089551385_2048.jpg?v=1796682654",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5772668137458811023_2048.jpg?v=1796682655",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/18404440452372191618_2048.jpg?v=1796682655",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16160506310588564256_2048.jpg?v=1796682656",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13685604534416664696_2048.jpg?v=1796682657",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1031303943172205040_2048.jpg?v=1796682658",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/578903365317768104_2048.jpg?v=1796682658",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13986745030089179257_2048.jpg?v=1796682659",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13264103247037582296_2048.jpg?v=1796682659"
+    ],
     "optionLabel": "Color",
-    "summary": "A heavyweight, classic-fit hoodie with a fleece-lined hood and ribbed cuffs."
+    "summary": "A heavyweight, classic-fit hoodie with a fleece-lined hood and ribbed cuffs.",
+    "galleryByColor": {
+      "Bone": [
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13754084404092378852_2048.jpg?v=1796682649",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8174019504501488982_2048.jpg?v=1796682649",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15725918304928199169_2048.jpg?v=1796682650",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/6709000585059800282_2048.jpg?v=1796682651",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/6696550367186672398_2048.jpg?v=1796682651"
+      ],
+      "White": [
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13811478554893607468_2048.jpg?v=1796682653",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/11372585982632514985_2048.jpg?v=1796682653",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9354212922089551385_2048.jpg?v=1796682654",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5772668137458811023_2048.jpg?v=1796682655",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/18404440452372191618_2048.jpg?v=1796682655"
+      ],
+      "Sandstone": [
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16160506310588564256_2048.jpg?v=1796682656",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13685604534416664696_2048.jpg?v=1796682657",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1031303943172205040_2048.jpg?v=1796682658",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/578903365317768104_2048.jpg?v=1796682658",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13986745030089179257_2048.jpg?v=1796682659",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13264103247037582296_2048.jpg?v=1796682659"
+      ]
+    },
+    "specifications": {
+      "Fabric": "10 oz fleece (340 g/m²), cotton and polyester blend",
+      "Fit": "Classic fit with ribbed cuffs and waistband",
+      "Construction": "Fleece-lined hood and double-needle seams"
+    }
   },
   {
     "handle": "nuvira-logo-crewneck-comfort-colors-1566",
@@ -827,7 +925,7 @@
         "size": "S",
         "id": "68506273022042",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": null
+        "retailCents": 3910
       },
       {
         "sku": "79033003106245188125",
@@ -843,7 +941,7 @@
         "size": "M",
         "id": "68506273054810",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": null
+        "retailCents": 3910
       },
       {
         "sku": "27394033578308975325",
@@ -859,7 +957,7 @@
         "size": "L",
         "id": "68506273087578",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": null
+        "retailCents": 3910
       },
       {
         "sku": "16137931557312790554",
@@ -875,7 +973,7 @@
         "size": "XL",
         "id": "68506273120346",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": null
+        "retailCents": 3910
       },
       {
         "sku": "17213148526525402832",
@@ -891,7 +989,7 @@
         "size": "2XL",
         "id": "68506273153114",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": null
+        "retailCents": 4526
       },
       {
         "sku": "16070588157043079755",
@@ -907,7 +1005,7 @@
         "size": "3XL",
         "id": "68506273185882",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": null
+        "retailCents": 5352
       },
       {
         "sku": "43890473666588574235",
@@ -926,10 +1024,20 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15189555988977590938_2048.jpg?v=1796681960",
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/17443015056538015086_2048.jpg?v=1796681968",
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1415098859851837801_2048.jpg?v=1796681976",
-      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15278270858721858307_2048.jpg?v=1796681986"
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15278270858721858307_2048.jpg?v=1796681986",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8804168190567856101_2048.jpg?v=1796681994",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8388467078575193054_2048.jpg?v=1796682003",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13087316442674381559_2048.jpg?v=1796682008",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15137294792728091575_2048.jpg?v=1796682013",
+      "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9148365264307571803_2048.jpg?v=1796682020"
     ],
     "optionLabel": "Color",
-    "summary": "A garment-dyed fleece crewneck with a relaxed fit and a broken-in feel."
+    "summary": "A garment-dyed fleece crewneck with a relaxed fit and a broken-in feel.",
+    "specifications": {
+      "Fabric": "9.5 oz fleece, 80% ring-spun cotton and 20% polyester",
+      "Fit": "Relaxed crewneck",
+      "Finish": "Garment-dyed with a sewn-in twill label"
+    }
   },
   {
     "handle": "nuvira-heavyweight-logo-tee-as-colour-5080",
@@ -943,7 +1051,7 @@
         "size": "S",
         "id": "68506258505818",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": null
+        "retailCents": 3354
       },
       {
         "sku": "45879445681761537209",
@@ -959,7 +1067,7 @@
         "size": "S",
         "id": "68506258538586",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": null
+        "retailCents": 3354
       },
       {
         "sku": "10617110779982320036",
@@ -967,7 +1075,7 @@
         "size": "M",
         "id": "68506258571354",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": null
+        "retailCents": 3354
       },
       {
         "sku": "11442746464200219052",
@@ -983,7 +1091,7 @@
         "size": "M",
         "id": "68506258604122",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": null
+        "retailCents": 3354
       },
       {
         "sku": "39743178076369394538",
@@ -991,7 +1099,7 @@
         "size": "L",
         "id": "68506258636890",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": null
+        "retailCents": 3354
       },
       {
         "sku": "20130365097233035093",
@@ -1007,7 +1115,7 @@
         "size": "L",
         "id": "68506258669658",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": null
+        "retailCents": 3354
       },
       {
         "sku": "21515351787313585379",
@@ -1015,7 +1123,7 @@
         "size": "XL",
         "id": "68506258702426",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": null
+        "retailCents": 3354
       },
       {
         "sku": "25410857264768335923",
@@ -1031,7 +1139,7 @@
         "size": "XL",
         "id": "68506258735194",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": null
+        "retailCents": 3354
       },
       {
         "sku": "32070421040772889788",
@@ -1039,7 +1147,7 @@
         "size": "2XL",
         "id": "68506258767962",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": null
+        "retailCents": 3815
       },
       {
         "sku": "24998753420242475592",
@@ -1055,7 +1163,7 @@
         "size": "2XL",
         "id": "68506258800730",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": null
+        "retailCents": 3815
       },
       {
         "sku": "21163752572238824921",
@@ -1063,7 +1171,7 @@
         "size": "3XL",
         "id": "68506258833498",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": null
+        "retailCents": 3969
       },
       {
         "sku": "70862455341146690692",
@@ -1079,7 +1187,7 @@
         "size": "3XL",
         "id": "68506258866266",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": null
+        "retailCents": 3969
       }
     ],
     "gallery": [
@@ -1098,7 +1206,12 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3587291512345781940_2048.jpg?v=1796681886"
     ],
     "optionLabel": "Color",
-    "summary": "An oversized, 8.2 oz cotton tee with dropped shoulders and a boxy fit."
+    "summary": "An oversized, 8.2 oz cotton tee with dropped shoulders and a boxy fit.",
+    "specifications": {
+      "Fabric": "8.2 oz carded cotton (280 g/m²)",
+      "Fit": "Oversized and boxy with dropped shoulders",
+      "Finish": "Sewn-in label"
+    }
   },
   {
     "handle": "nuvira-women-s-heavyweight-crop-tee",
@@ -1112,7 +1225,7 @@
         "size": "S",
         "id": "68506272071770",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13859527514758772396_2048.jpg?v=1796681908",
-        "retailCents": null
+        "retailCents": 2263
       },
       {
         "sku": "12059687653734666667",
@@ -1136,7 +1249,7 @@
         "size": "M",
         "id": "68506272104538",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13859527514758772396_2048.jpg?v=1796681908",
-        "retailCents": null
+        "retailCents": 2263
       },
       {
         "sku": "26384851277057220098",
@@ -1144,7 +1257,7 @@
         "size": "M",
         "id": "68506272137306",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9587018346573963946_2048.jpg?v=1796681904",
-        "retailCents": null
+        "retailCents": 2263
       },
       {
         "sku": "59324929922566830505",
@@ -1152,7 +1265,7 @@
         "size": "L",
         "id": "68506272170074",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13859527514758772396_2048.jpg?v=1796681908",
-        "retailCents": null
+        "retailCents": 2263
       },
       {
         "sku": "33979232591976935796",
@@ -1168,7 +1281,7 @@
         "size": "L",
         "id": "68506272202842",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9587018346573963946_2048.jpg?v=1796681904",
-        "retailCents": null
+        "retailCents": 2263
       },
       {
         "sku": "73729681450710440515",
@@ -1176,7 +1289,7 @@
         "size": "XL",
         "id": "68506272235610",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13859527514758772396_2048.jpg?v=1796681908",
-        "retailCents": null
+        "retailCents": 2263
       },
       {
         "sku": "21212143903486489343",
@@ -1192,7 +1305,7 @@
         "size": "XL",
         "id": "68506272268378",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9587018346573963946_2048.jpg?v=1796681904",
-        "retailCents": null
+        "retailCents": 2263
       },
       {
         "sku": "21826733962289535223",
@@ -1200,7 +1313,7 @@
         "size": "2XL",
         "id": "68506272301146",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13859527514758772396_2048.jpg?v=1796681908",
-        "retailCents": null
+        "retailCents": 2535
       },
       {
         "sku": "36659898960480390898",
@@ -1216,7 +1329,7 @@
         "size": "2XL",
         "id": "68506272333914",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9587018346573963946_2048.jpg?v=1796681904",
-        "retailCents": null
+        "retailCents": 2535
       }
     ],
     "gallery": [
@@ -1228,6 +1341,12 @@
       "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8061609773989881874_2048.jpg?v=1796681921"
     ],
     "optionLabel": "Color",
-    "summary": "A 6 oz cotton crop tee with a rolled-forward shoulder and side seams."
+    "summary": "A 6 oz cotton crop tee with a rolled-forward shoulder and side seams.",
+    "specifications": {
+      "Fabric": "6 oz cotton",
+      "Fit": "Boxy, cropped silhouette",
+      "Construction": "Side seams, taped neck, and rolled-forward shoulders",
+      "Finish": "Garment-dyed"
+    }
   }
 ]

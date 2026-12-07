@@ -13,7 +13,7 @@ test('only designated signed-in accounts see the unpublished merchandise quote',
   assert.deepEqual(catalogForSession({email:'family@example.net',email_verified:false}),[]);
   const products = catalogForSession({email: 'owner@example.com'});
   assert.equal(products.length, 13);
-  assert.equal(products.flatMap(p => p.variants).length, 80);
+  assert.equal(products.flatMap(p => p.variants).length, 121);
   assert.equal(products.some(p => p.name.includes('Maple')), false);
   for (const item of products.flatMap(product => product.variants)) assert.equal(item.cents,testCosts[item.sku]);
 });
@@ -22,16 +22,17 @@ test('checkout prices every SKU from the session and ignores submitted prices an
   const { merchSubtotal } = await import('../base44/shared/merchCatalog.mjs');
   const owner = { email: 'owner@example.com' };
   const variants = catalogForSession(owner).flatMap(product => product.variants);
-  assert.equal(new Set(variants.map(v => v.sku)).size, 80);
+  assert.equal(new Set(variants.map(v => v.sku)).size, 121);
   const cart = variants.map(v => ({
     product_id: 'printify:' + v.sku, quantity: 1, price: 0, email: owner.email,
   }));
   for (const [session, field, expected] of [
-    [owner, 'cents', Object.values(testCosts).reduce((a,b)=>a+b,0)], [null, 'retailCents', 203106],
-    [{email: 'member@example.com'}, 'retailCents', 203106],
-    [{email: 'owner+family@example.com'}, 'retailCents', 203106],
+    [owner, 'cents', Object.values(testCosts).reduce((a,b)=>a+b,0)], [null, 'retailCents', 328599],
+    [{email: 'member@example.com'}, 'retailCents', 328599],
+    [{email: 'owner+family@example.com'}, 'retailCents', 328599],
   ]) {
-    const quote = merchSubtotal(session, cart);
+    const batches = [cart.slice(0, 80), cart.slice(80)].map(items => merchSubtotal(session, items));
+    const quote = {items: batches.flatMap(batch => batch.items), subtotalCents: batches.reduce((sum, batch) => sum + batch.subtotalCents, 0)};
     assert.equal(quote.subtotalCents, expected);
     assert.deepEqual(quote.items.map(line => line.unitCents), variants.map(v => v[field]));
   }
@@ -45,7 +46,7 @@ test('checkout prices every SKU from the session and ignores submitted prices an
 test('delivery quote matches Shopify admin reference totals and rejects missing shipping', async () => {
   const {quoteMerchDelivery} = await import('../base44/functions/createPaymentIntent/merchDeliveryQuote.mjs');
   const {merchSubtotal} = await import('../base44/shared/merchCatalog.mjs');
-  const sku = '10984619027502221924';
+  const sku = '11442746464200219052';
   const items = [{product_id:'printify:' + sku, quantity:1}];
   const destination = {address1:'Test address',city:'Wentzville',provinceCode:'MO',zip:'63385',countryCode:'US'};
   const usd = amount => ({amount,currencyCode:'USD'});

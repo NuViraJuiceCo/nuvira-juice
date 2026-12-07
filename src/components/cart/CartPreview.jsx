@@ -74,7 +74,7 @@ export default function CartPreview() {
               <div className="nv-cart-preview-subtotal" aria-live="polite" aria-atomic="true"><span>Subtotal</span><strong>{money(subtotal)}</strong></div>
               <p>Delivery, taxes, and any discounts are confirmed at checkout.</p>
             </>}
-            <Link to={items.length ? '/cart' : '/shop'} onClick={closeCartPreview} className="nv-cart-preview-primary">{items.length ? 'View Cart' : 'Shop Juices'}<ArrowRight size={19} aria-hidden="true" /></Link>
+            <Link to={items.length ? '/cart' : '/shop'} onClick={closeCartPreview} className="nv-cart-preview-primary">{items.length ? 'View Cart' : 'Browse the shop'}<ArrowRight size={19} aria-hidden="true" /></Link>
             <Dialog.Close className="nv-cart-preview-continue">Continue Shopping</Dialog.Close>
           </footer>
         </Dialog.Content>
