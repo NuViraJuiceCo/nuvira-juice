@@ -112,7 +112,9 @@ const catalog = [
 const variants = new Map(catalog.flatMap(product => product.variants.map(item => ['printify:' + item.sku, {product, item}])));
 function isCostAccount(user) {
   const email = user?.email?.trim().toLowerCase();
-  return Boolean(email && email === globalThis.Deno?.env.get('MERCH_OWNER_EMAIL')?.trim().toLowerCase());
+  if (!email || user.email_verified === false || user.is_verified === false) return false;
+  const allowed = (globalThis.Deno?.env.get('MERCH_COST_EMAILS') || '').split(',');
+  return allowed.some(address => address.trim().toLowerCase() === email);
 }
 function supplierPriceMap() {
   const prices = JSON.parse(globalThis.Deno.env.get('MERCH_SUPPLIER_CENTS') || '{}');

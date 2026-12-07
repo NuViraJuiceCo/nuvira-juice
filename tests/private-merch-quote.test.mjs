@@ -3,12 +3,14 @@ import test from 'node:test';
 import { catalogForSession, previewSelections } from '../base44/shared/merchCatalog.mjs';
 
 const testCosts = Object.fromEntries(previewSelections().flatMap(product => product.variants.map((variant,index) => [variant.sku, 1000+index])));
-globalThis.Deno = {env:{get:key => ({MERCH_OWNER_EMAIL:'owner@example.com',MERCH_SUPPLIER_CENTS:JSON.stringify(testCosts)})[key]}};
+globalThis.Deno = {env:{get:key => ({MERCH_COST_EMAILS:'owner@example.com, family@example.net',MERCH_SUPPLIER_CENTS:JSON.stringify(testCosts)})[key]}};
 
-test('only the designated account sees the unpublished merchandise quote', () => {
+test('only designated signed-in accounts see the unpublished merchandise quote', () => {
   for (const user of [null, {}, {email: 'customer@example.com'}, {email: 'owner+family@example.com'}]) {
     assert.deepEqual(catalogForSession(user), []);
   }
+  assert.equal(catalogForSession({email:' FAMILY@example.NET '}).length,13);
+  assert.deepEqual(catalogForSession({email:'family@example.net',email_verified:false}),[]);
   const products = catalogForSession({email: 'owner@example.com'});
   assert.equal(products.length, 13);
   assert.equal(products.flatMap(p => p.variants).length, 80);
