@@ -527,6 +527,10 @@ Deno.serve(async (req) => {
   if (webhookMode === 'live' && event?.livemode === false) {
     return Response.json({ error: 'live_webhook_rejected_test_event' }, { status: 400 });
   }
+  if (webhookMode === 'sandbox' && event?.livemode === false &&
+      event.data?.object?.metadata?.nuvira_merch === 'sandbox_v1' && event.type.startsWith('payment_intent.')) {
+    return await (await import('./merchPayment.ts')).handleMerchPayment(event, true);
+  }
   if (webhookMode === 'sandbox' && !isCheckoutProviderSandboxEvent(event)) {
     return Response.json({ error: 'sandbox_webhook_rejected_unmarked_event' }, { status: 400 });
   }
@@ -538,6 +542,11 @@ Deno.serve(async (req) => {
   try {
     if (webhookMode === 'sandbox') {
       return await handleCheckoutProviderSandboxEvent(base44, event);
+    }
+
+    if (event.data?.object?.metadata?.nuvira_merch === 'v1' && event.type.startsWith('payment_intent.')) {
+      if (stagingSafeMode) throw Error('Merchandise settlement disabled in staging');
+      return await (await import('./merchPayment.ts')).handleMerchPayment(event);
     }
 
     const rewardLedgerSecret = Deno.env.get('LOYALTY_LEDGER_SECRET')

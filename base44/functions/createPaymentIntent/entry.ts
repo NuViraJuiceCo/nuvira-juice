@@ -855,6 +855,40 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const submittedRequestBody = await req.json();
     const authenticatedUser = await base44.auth.me().catch(() => null);
+    const hasMerch = Array.isArray(submittedRequestBody?.items) && submittedRequestBody.items.some(
+      item => String(item?.product_id || '').startsWith('printify:')
+    );
+    if (hasMerch || ['preview_merch_subtotal','preview_merch_delivery'].includes(submittedRequestBody?.mode)) {
+      const headers = { 'Cache-Control': 'private, no-store' };
+      if (!['preview_merch_subtotal','preview_merch_delivery'].includes(submittedRequestBody.mode)) {
+        return Response.json({ error: 'Merchandise checkout is awaiting shipping and tax verification.' }, { status: 409, headers });
+      }
+      try {
+        const { merchSubtotal } = await import('../../shared/merchCatalog.mjs');
+        const quote = merchSubtotal(authenticatedUser, submittedRequestBody.items);
+        if (submittedRequestBody.mode === 'preview_merch_delivery') {
+          const host = String(Deno.env.get('SHOPIFY_STORE_URL') || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+          const token = Deno.env.get('SHOPIFY_API_TOKEN');
+          if (!token || !['nuvira-juice-company.myshopify.com', 'j01hk0-yw.myshopify.com'].includes(host))
+            throw new Error('NuVira Shopify connection unavailable');
+          const { quoteMerchDelivery } = await import('./merchDeliveryQuote.mjs');
+          const delivered = await quoteMerchDelivery(quote, submittedRequestBody.destination, async (query, variables) => {
+            const response = await fetch(`https://${host}/admin/api/2026-07/graphql.json`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': token },
+              body: JSON.stringify({query, variables}), signal: AbortSignal.timeout(10000)
+            });
+            if (!response.ok) throw new Error('Shopify unavailable');
+            const payload = await response.json();
+            if (payload.errors?.length || !payload.data) throw new Error('Shopify quote unavailable');
+            return payload.data;
+          });
+          return Response.json({quote: delivered, preview_only: true}, {headers});
+        }
+        return Response.json({ quote, preview_only: true }, { headers });
+      } catch {
+        return Response.json({ error: 'Check your merchandise selection and quantity.' }, { status: 400, headers });
+      }
+    }
     const sandboxRequested = submittedRequestBody?.internal_sandbox_checkout === true;
     const sandboxTestId = String(submittedRequestBody?.sandbox_test_id || '').trim();
     const internalSandboxCheckout = sandboxRequested

@@ -31,7 +31,7 @@ import {
   installDeliveryLiveActivityListeners,
 } from '@/lib/deliveryLiveActivity';
 
-const ProductDetail = React.lazy(() => import('@/pages/ProductDetail'));
+const ProductDetail = React.lazy(() => import('@/pages/ProductRoute'));
 const ColdPressedJuiceDelivery = React.lazy(() => import('@/pages/ColdPressedJuiceDelivery'));
 const FreshJuiceDeliveryStLouis = React.lazy(() => import('@/pages/FreshJuiceDeliveryStLouis'));
 const ColdPressedJuiceWentzville = React.lazy(() => import('@/pages/ColdPressedJuiceWentzville'));

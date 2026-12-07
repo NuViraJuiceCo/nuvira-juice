@@ -142,7 +142,12 @@ test('build emits six intended share surfaces without contaminating policy outpu
   const emitted = [];
   const bundle = { 'index.html': { type: 'asset', source: index } };
   productCrawlerSeoPages().generateBundle.call({ emitFile: file => emitted.push(file) }, {}, bundle);
-  assert.equal(emitted.length, 27); // 22 existing product + 4 policy + one supplemental shop
+  const merch = JSON.parse(fs.readFileSync('src/lib/merch-products.json','utf8'));
+  assert.equal(emitted.length, 27 + merch.length);
+  for (const product of merch) {
+    const page = emitted.find(file => file.fileName === 'product/'+product.handle+'.html');
+    assert.ok(page?.source.includes(product.image.replaceAll('&', '&amp;')));
+  }
   assert.equal(one(bundle['index.html'].source, 'property', 'og:image').content, socialShareImageForUrl('/').url);
   const template = renderProductCanonicalRedirect(index);
   for (const [name, renderer] of [['returns', renderReturnPolicyCrawlerHtml], ['delivery', renderDeliveryPolicyCrawlerHtml]]) {

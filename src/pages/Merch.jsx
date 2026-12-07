@@ -16,6 +16,7 @@ import { BRAND_IMAGES, brandImageUrl } from '@/lib/brandImages';
 import { productPath } from '@/lib/seo-slugs';
 import { PUBLIC_PRODUCT_FALLBACKS } from '@/lib/public-products';
 import useDesktopStorefront from '@/hooks/useDesktopStorefront';
+import MerchCollection from '@/components/shop/MerchCollection';
 import DesktopMerch from '@/components/desktop/DesktopMerch';
 
 const TOTE_URL = BRAND_IMAGES.toteBag;
@@ -126,7 +127,7 @@ export default function Merch() {
     if (isNativeAppRuntime()) toast.success(`${item.name} added to cart`);
   };
 
-  if (desktopWebsite) return <><SEO title="NuVira Goods" description="Shop NuVira Juice Co. goods, including reusable totes." image={brandImageUrl(TOTE_URL)} /><DesktopMerch items={merchItems} loadingItems={isLoadingMerch} onAdd={handleAddMerch} email={email} onEmail={setEmail} submitted={submitted} submitting={loading} onNotify={handleNotify} /></>;
+  if (desktopWebsite) return <><SEO title="NuVira Goods" description="Shop NuVira Juice Co. goods, including reusable totes." image={brandImageUrl(TOTE_URL)} /><DesktopMerch items={merchItems} loadingItems={isLoadingMerch} onAdd={handleAddMerch} email={email} onEmail={setEmail} submitted={submitted} submitting={loading} onNotify={handleNotify} /><MerchCollection /></>;
 
   return (
     <div className="min-h-screen bg-background pb-8">
@@ -166,6 +167,7 @@ export default function Merch() {
           </div>
         </div>
 
+        <MerchCollection />
         {!isLoadingMerch && merchItems.length === 0 && (
           <motion.div
             initial={{ opacity: 0, y: 15 }}

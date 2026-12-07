@@ -1,0 +1,145 @@
+// Supplier SKUs and USD cents verified in the NuVira Printify account.
+export const verifiedOn = '2026-12-07';
+const variant = (sku, color, size, retailCents) => ({ sku, color, size, retailCents });
+const catalog = [
+  { id: '6b171296808026197a0949ed', name: "Embroidered Cuff Beanie", variants: [
+    variant('24355053061850864508', 'White', 'One size', 1756),
+    variant('99518160192535987626', 'Olive', 'One size', 1756),
+  ] },
+  { id: '6b171327051b3d71a90188f8', name: "Foam Trucker Hat", variants: [
+    variant('26059816190578857107', 'Black', 'One size', 1734),
+    variant('39683129711634781932', 'Dark Green / White / Dark Green', 'One size', 1734),
+    variant('20738305763589480464', 'White', 'One size', 1734),
+  ] },
+  { id: '6b1713e3adf6457ecb0f091d', name: "Two-Tone Cap", variants: [
+    variant('16087895868899075653', 'Natural / Black', 'One size', 1915),
+    variant('18973654305435738601', 'Natural / Walnut', 'One size', 1915),
+    variant('10246454410084932082', 'Natural / Army', 'One size', 1915),
+    variant('33199199535998860243', 'Natural / Forest', 'One size', 1915),
+  ] },
+  { id: '6b1715a314e2ac1d7e095bc9', name: "Everyday Fleece Hoodie", variants: [
+    variant('24623625753853113188', 'White', 'S', 2168),
+    variant('32754320437440915183', 'White', 'M', 2168),
+    variant('16226312211994309012', 'White', 'L', 2168),
+    variant('31548498903709843781', 'White', 'XL', 2168),
+    variant('19034718324913424274', 'White', '2XL', 2374),
+    variant('21614192454376915372', 'White', '3XL', 2493),
+    variant('25563362955920059357', 'White', '4XL', 2543),
+    variant('20475432855800479319', 'White', '5XL', 2543),
+    variant('25102288102705276878', 'Black', 'S', 2168),
+    variant('11322873682936814412', 'Black', 'M', 2168),
+    variant('61165122467256595098', 'Black', 'L', 2168),
+    variant('11935366311765829321', 'Black', 'XL', 2168),
+    variant('32817566763344066575', 'Black', '2XL', 2374),
+    variant('32846114075258229049', 'Black', '3XL', 2493),
+    variant('59158933591405035168', 'Black', '4XL', 2543),
+    variant('13153243259321850537', 'Black', '5XL', 2543),
+  ] },
+  { id: '6b1716a62bb5cb4aa4094d4c', name: "Press Apron", variants: [
+    variant('29301289810040028608', 'Black', 'One size', 1596),
+  ] },
+  { id: '6b171740063c076f50072ccc', name: "Micro-Rib Baby Tee", variants: [
+    variant('25923622963069217885', 'Solid White Blend', 'XS', 1820),
+    variant('30897970443918836722', 'Solid White Blend', 'S', 1820),
+    variant('21139470801945870593', 'Solid White Blend', 'M', 1820),
+    variant('16902408795051189277', 'Solid White Blend', 'L', 1820),
+    variant('18062639040532043805', 'Solid White Blend', 'XL', 1896),
+    variant('99951280533737208993', 'Solid White Blend', '2XL', 1820),
+    variant('67306084176535506321', 'Solid Black Blend', 'XS', 1820),
+    variant('32299953349093315787', 'Solid Black Blend', 'S', 1820),
+    variant('32376733957149974053', 'Solid Black Blend', 'M', 1896),
+    variant('33631198994887280041', 'Solid Black Blend', 'L', 1896),
+    variant('18376859834182033841', 'Solid Black Blend', 'XL', 1820),
+    variant('13308258604467982437', 'Solid Black Blend', '2XL', 1820),
+    variant('28279861877249535946', 'Solid Natural Blend', 'XS', 1820),
+    variant('29087666063800759447', 'Solid Natural Blend', 'S', 1820),
+    variant('23068915781754662464', 'Solid Natural Blend', 'M', 1896),
+    variant('13798854316620129021', 'Solid Natural Blend', 'L', 1820),
+    variant('21404764819581873283', 'Solid Natural Blend', 'XL', 1820),
+    variant('16243977062565552122', 'Solid Natural Blend', '2XL', 1896),
+  ] },
+  { id: '6b171798f01d23ba9d0f37e2', name: "Daily Tumbler", variants: [
+    variant('93532828007155968388', 'Standard', '20 oz', 2164),
+  ] },
+  { id: '6b170c30cd42c6d53600cb1a', name: "Logo Tee", variants: [
+    variant('24848203823656937892', 'White', 'S', 1411),
+    variant('86354574360356035058', 'White', 'M', 1411),
+    variant('12961318904842468474', 'White', 'L', 1411),
+    variant('14225999008502701125', 'White', 'XL', 1411),
+    variant('18702864115803800873', 'White', '2XL', 1731),
+    variant('20930345505616213086', 'White', '3XL', 2026),
+  ] },
+  { id: '6b170e7c051b3d71a9017f81', name: "Juice Glass", variants: [
+    variant('13929762257962698115', 'With lid and straw', '16 oz', 2133),
+  ] },
+  { id: '6b170e58c195ccefc101fca3', name: "Heavyweight Logo Hoodie", variants: [
+    variant('82734225798558714956', 'Bone', 'S', 4266),
+    variant('34003740100399885252', 'Bone', 'M', 4266),
+    variant('22963912994138390942', 'Bone', 'L', 4266),
+    variant('24043000987156820539', 'Bone', 'XL', 4266),
+    variant('33160224737695745887', 'Bone', '2XL', 4471),
+  ] },
+  { id: '6b170dfecd42c6d53600ce32', name: "Logo Crewneck", variants: [
+    variant('79033003106245188125', 'White', 'S', 3911),
+    variant('27394033578308975325', 'White', 'M', 3911),
+    variant('16137931557312790554', 'White', 'L', 3911),
+    variant('17213148526525402832', 'White', 'XL', 3911),
+    variant('16070588157043079755', 'White', '2XL', 4528),
+    variant('43890473666588574235', 'White', '3XL', 5354),
+  ] },
+  { id: '6b170dd9c195ccefc101fbc3', name: "Heavyweight Logo Tee", variants: [
+    variant('45879445681761537209', 'White', 'S', 3354),
+    variant('11442746464200219052', 'White', 'M', 3354),
+    variant('20130365097233035093', 'White', 'L', 3354),
+    variant('25410857264768335923', 'White', 'XL', 3354),
+    variant('24998753420242475592', 'White', '2XL', 3815),
+    variant('70862455341146690692', 'White', '3XL', 3969),
+    variant('15198039813533930344', 'Ecru', 'S', 3354),
+    variant('10984619027502221924', 'Ecru', 'M', 3354),
+    variant('26093603558824883514', 'Ecru', 'L', 3354),
+    variant('16206539271126148088', 'Ecru', 'XL', 3354),
+    variant('28178409352742886590', 'Ecru', '2XL', 3815),
+    variant('28860511456646505103', 'Ecru', '3XL', 3969),
+  ] },
+  { id: '6b170d87f01d23ba9d0f2746', name: "Women’s Heavyweight Crop Tee", variants: [
+    variant('12059687653734666667', 'Faded Bone', 'S', 2263),
+    variant('27628840886551523872', 'Faded Bone', 'M', 2263),
+    variant('33979232591976935796', 'Faded Bone', 'L', 2263),
+    variant('21212143903486489343', 'Faded Bone', 'XL', 2263),
+    variant('36659898960480390898', 'Faded Bone', '2XL', 2535),
+  ] },
+];
+const variants = new Map(catalog.flatMap(product => product.variants.map(item => ['printify:' + item.sku, {product, item}])));
+function isCostAccount(user) {
+  const email = user?.email?.trim().toLowerCase();
+  return Boolean(email && email === globalThis.Deno?.env.get('MERCH_OWNER_EMAIL')?.trim().toLowerCase());
+}
+function supplierPriceMap() {
+  const prices = JSON.parse(globalThis.Deno.env.get('MERCH_SUPPLIER_CENTS') || '{}');
+  for (const {item} of variants.values()) {
+    if (!Number.isSafeInteger(prices[item.sku]) || prices[item.sku] <= 0) throw Error('Supplier pricing unavailable.');
+  }
+  return prices;
+}
+export function catalogForSession(user) {
+  if (!isCostAccount(user)) return [];
+  const prices = supplierPriceMap();
+  return catalog.map(product => ({...product, variants:product.variants.map(item => ({...item,cents:prices[item.sku]}))}));
+}
+export function merchSubtotal(user, items) {
+  if (!Array.isArray(items) || !items.length || items.length > 80) throw new Error('Invalid merchandise cart.');
+  const costs = isCostAccount(user) ? supplierPriceMap() : null;
+  const lines = items.map(({ product_id, quantity }) => {
+    const match = variants.get(product_id);
+    if (!match || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 99)
+      throw new Error('Check your merchandise selection and quantity.');
+    const {product, item} = match;
+    const unitCents = costs ? costs[item.sku] : item.retailCents;
+    return { product_id, quantity, title: product.name, color: item.color, size: item.size, unitCents };
+  });
+  return { items: lines, subtotalCents: lines.reduce((sum, line) => sum + line.quantity * line.unitCents, 0) };
+}
+
+export function previewSelections() {
+  return catalog.map(({id,name,variants}) => ({id,name,variants:variants.map(({sku,color,size}) => ({sku,color,size}))}));
+}

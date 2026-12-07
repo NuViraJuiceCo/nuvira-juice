@@ -219,6 +219,19 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
+    const view = new URL(req.url).searchParams.get('view');
+    if (req.method === 'GET' && view === 'merch-feed') {
+      const { merchFeed } = await import('./merchFeed.ts');
+      return merchFeed(req);
+    }
+    if (view === 'merch-preview' || body.action === 'merch-preview') {
+      const { privateMerchQuote } = await import('./privateMerchQuote.ts');
+      return privateMerchQuote(req, body);
+    }
+    if (body.action === 'merch-checkout') {
+      const { checkoutMerch } = await import('./checkoutMerch.ts');
+      return checkoutMerch(req, body);
+    }
     const requestedItems = parseCartItems(body.cart || body.items);
 
     if (requestedItems.length === 0) {

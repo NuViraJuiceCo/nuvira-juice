@@ -22,10 +22,11 @@
     "release:verify-open-critical-prs": "node scripts/release/verify-open-critical-prs.mjs",
     "release:verify-source": "node scripts/release/verify-native-release-source.mjs",
     "release:generate-manifest": "node scripts/release/generate-native-release-manifest.mjs",
-    "test:g50c": "node scripts/migration/run-g50c-release-source-ci-gate-tests.mjs"
+    "test:g50c": "node scripts/migration/run-g50c-release-source-ci-gate-tests.mjs",
+    "prebuild": "npm audit --audit-level=low"
   },
   "dependencies": {
-    "@base44/sdk": "^0.8.64",
+    "@base44/sdk": "0.8.52",
     "@base44/vite-plugin": "^1.0.56",
     "@capacitor-firebase/messaging": "^8.2.0",
     "@capacitor/android": "8.4.3",
@@ -99,7 +100,7 @@
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.171.0",
     "vaul": "^1.1.2",
-    "zod": "^3.24.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.19.0",
@@ -123,6 +124,14 @@
   },
   "overrides": {
     "postcss-selector-parser": "7.1.6",
-    "source-map-js": "1.2.2"
+    "source-map-js": "1.2.2",
+    "@grpc/grpc-js": "1.14.7",
+    "ws": "8.23.1",
+    "@capacitor/cli": {
+      "tar": "8.1.5"
+    },
+    "rimraf": {
+      "glob": "15.0.2"
+    }
   }
 }
