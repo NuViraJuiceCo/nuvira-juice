@@ -1,6 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { availableCreditBalance } from '@/lib/creditBalance';
 import SEO from '@/components/SEO';
+import {isPrintifyLine, goodsRequestItems} from '@/lib/bagFulfillment';
+import ShippedGoodsCheckout from '@/components/checkout/ShippedGoodsCheckout';
+import useShippedBagQuote from '@/components/checkout/useShippedBagQuote';
 import CheckoutExperience, { CheckoutAction, CheckoutAddress, CheckoutRewardNotice } from '@/components/checkout/CheckoutExperience';
 import OrderItemThumbnail from '@/components/orders/OrderItemThumbnail';
 import FirstOrderOffer from '@/components/shop/FirstOrderOffer';
@@ -108,12 +111,23 @@ const isEligibleBagReturnSourceOrder = (order) => {
 
 
 export default function Checkout() {
+  const {items,clearCart}=useCart();
+  const {user}=useAuth();
+  const navigate=useNavigate();
+  const {receiptHandoff,handoffToReceipt}=useCheckoutReceiptHandoff({clearCart,navigate});
+  if (receiptHandoff) return <p role="status">Payment received. Your receipt will arrive by email.</p>;
+  if (items.length && items.every(isPrintifyLine)) return <ShippedGoodsCheckout
+    key={JSON.stringify([user?.id, goodsRequestItems(items)])} user={user} items={items}
+    onPaid={()=>{toast.success('Payment received. Your receipt will arrive by email.');handoffToReceipt('/merch',{clearPurchasedCart: true});}}/>;
   return <CheckoutFlow />;
 }
 
 function CheckoutFlow() {
   const navigate = useNavigate();
-  const { items, subtotal, clearCart, clearEarnedRewardItems, trackCheckoutStarted } = useCart();
+  const { items:bagItems, clearCart, clearEarnedRewardItems, trackCheckoutStarted } = useCart();
+  const items=React.useMemo(()=>bagItems.filter(item=>!isPrintifyLine(item)),[bagItems]);
+  const shippedItems=React.useMemo(()=>bagItems.filter(isPrintifyLine),[bagItems]);
+  const subtotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
   const { receiptHandoff, handoffToReceipt } = useCheckoutReceiptHandoff({ clearCart, navigate });
 
   // Safety net 1: if Stripe redirected back to /checkout with session_id in URL
@@ -162,6 +176,8 @@ function CheckoutFlow() {
   const [lastName, setLastName] = useState('');
   const [checkoutEmail, setCheckoutEmail] = useState(user?.email || '');
   const [address, setAddress] = useState({ street: '', city: '', state: '', zip: '' });
+  const shipped=useShippedBagQuote(shippedItems,address,user);
+  const shippedAmount=shipped.quote ? shipped.quote.totalCents/100 : shippedItems.reduce((sum,item)=>sum+item.price*item.quantity,0);
   const [phone, setPhone] = useState('');
   const [prefilled, setPrefilled] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -512,8 +528,8 @@ function CheckoutFlow() {
     ? Math.min(checkoutCode.amount, merchandiseTotalBeforePromotion)
     : 0;
   const checkoutCodeDiscount = referralDiscount + promotionDiscount;
-  const totalBeforePromotion = merchandiseTotalBeforePromotion + deliveryFee;
-  const total = Math.max(0, merchandiseTotalBeforePromotion - checkoutCodeDiscount) + deliveryFee;
+  const totalBeforePromotion = merchandiseTotalBeforePromotion + deliveryFee + shippedAmount;
+  const total = Math.max(0, merchandiseTotalBeforePromotion - checkoutCodeDiscount) + deliveryFee + shippedAmount;
 
   React.useEffect(() => {
     if (!checkoutCode) return;
@@ -729,6 +745,11 @@ function CheckoutFlow() {
       return;
     }
 
+    if (shippedItems.length && !shipped.quote) {
+      toast.error('Confirm your shipping estimate before continuing.');
+      return;
+    }
+
     // Verify health advisory acknowledgment
     if (!healthAdvisoryAcknowledged) {
       toast.error('Please acknowledge the health advisory before placing your order.');
@@ -933,6 +954,7 @@ function CheckoutFlow() {
           mode: 'prepare_route_review', customer_acknowledged_hold: routeAcknowledged === true,
         } : {}),
         items,
+        ...(shippedItems.length ? {items:bagItems,bag_version:1,expected_shipped_cents:shipped.quote.totalCents} : {}),
         subtotal,
         delivery_fee: deliveryFee,
         // The backend applies public promotion codes itself. Sending the
@@ -991,6 +1013,9 @@ function CheckoutFlow() {
 
       if (!checkoutAttemptInFlightRef.current || checkoutCustomerIdentityRef.current !== `${user?.id || ''}:${user?.email || ''}`) return;
 
+      if (shippedItems.length && res.data?.shippedGoods?.totalCents !== shipped.quote.totalCents) {
+        throw Error('The merchandise total changed. Review your bag before paying.');
+      }
       if (res.data?.checkoutKind === 'reward_no_payment' && res.data.checkoutCompleted === true
         && res.data.effectiveTotal === 0 && typeof res.data.orderNumber === 'string'
         && /^cs_[A-Za-z0-9_]+$/.test(res.data.checkoutSessionId || '') && !isGuestCheckout) {
@@ -1213,7 +1238,7 @@ function CheckoutFlow() {
 
   return (
     <CheckoutExperience
-      items={items}
+      items={bagItems}
       total={clientSecret ? paymentTotal : total}
       paymentReady={Boolean(clientSecret)}
       rewardOnly={Boolean(rewardCheckoutSessionId)}
@@ -1222,7 +1247,7 @@ function CheckoutFlow() {
       contactReady={contactReady}
       contactSummary={contactReady ? [buildCustomerName(firstName, lastName), normalizedCustomerEmail].join(' · ') : ''}
       deliverySummary={selectedDeliveryOption ? selectedDeliveryLabel : ''}
-      deliveryReady={deliveryReady}
+      deliveryReady={deliveryReady && (!shippedItems.length || !!shipped.quote)}
       deliveryMessage={!checkoutMinimum.meetsMinimum ? checkoutMinimum.error : validatingAddress ? 'Checking your delivery address…' : rewardValidationError ? 'Review the selected reward above to continue with delivery.' : addressValidationError || zoneEligibility?.customer_message || 'Enter your address and choose an available delivery window to continue.'}
       rewardNotice={<CheckoutRewardNotice reward={activeReward} error={rewardValidationError} hasRewardItems={items.some(isEarnedRewardItem)}
         locked={rewardSelectionLocked} checking={validatingAddress} onRemove={handleRemoveCheckoutReward}
@@ -1237,6 +1262,7 @@ function CheckoutFlow() {
 {/* Order Summary */}
       <div className="mx-4 bg-secondary/40 rounded-xl p-4 mb-5">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Order Summary</h3>
+        {shippedItems.length>0 && <h4 className="mb-2 font-semibold">Local NuVira delivery</h4>}
         {items.map(item => (
           <div key={item.cart_line_key || item.product_id} className="nv-checkout-item">
             <OrderItemThumbnail item={item} /><span className="text-foreground/80">{item.quantity}x {item.title}</span>
@@ -1286,6 +1312,12 @@ function CheckoutFlow() {
             <span>Delivery</span>
             <span>{zoneEligibility ? (deliveryFee > 0 ? `$${deliveryFee.toFixed(2)}` : 'Free') : 'Calculated after address'}</span>
           </div>
+          {shippedItems.length>0 && <section className="my-3 border-y py-3" aria-label="Shipped merchandise">
+            <h4 className="font-semibold">Ships separately from Printify</h4>
+            {shippedItems.map(item=><p key={item.product_id} className="mt-1 text-sm">{item.quantity} × {item.title} · {item.size}</p>)}
+            {shipped.quote ? <dl className="mt-2 text-sm">{[['Merchandise',shipped.quote.subtotalCents],['Shipping',shipped.quote.shippingCents],['Estimated tax',shipped.quote.taxCents]].map(([label,value])=><div key={label} className="flex justify-between"><dt>{label}</dt><dd>${(value/100).toFixed(2)}</dd></div>)}</dl>
+            : <p role="status">{shipped.error || 'Shipping and tax calculated for your delivery address.'} {shipped.error && <button type="button" className="underline" onClick={shipped.retry}>Retry estimate</button>}</p>}
+          </section>}
           <div className="flex justify-between text-sm font-bold mt-1.5">
             <span>Total</span><span>${(clientSecret ? paymentTotal : total).toFixed(2)}</span>
           </div>

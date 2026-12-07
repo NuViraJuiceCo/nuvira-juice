@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { transformSync } from 'esbuild';
+import * as bagFulfillment from '../../src/lib/bagFulfillment.js';
 import * as rewardSelection from '../../src/lib/rewardSelection.js';
 import { orderMinimumGuidance } from '../../src/lib/orderMinimumGuidance.js';
 
@@ -40,10 +41,12 @@ const hooks = { ...React, default: React,
 const track = name => (...args) => tracking.push({ name, args });
 const { CartProvider } = load('src/lib/cartContext.jsx', {
   react: hooks,
+  '@/lib/AuthContext': {useAuth:()=>({user:null})},
   '@/api/base44Client': { base44: { functions: { invoke: track('journey') } } },
   '@/lib/googleAnalytics': { trackGoogleAddToCart: track('google-add'), trackGoogleRemoveFromCart: track('google-remove'), trackGoogleBeginCheckout: track('google-checkout') },
   '@/lib/metaPixel': { trackMetaAddToCart: track('meta-add'), trackMetaInitiateCheckout: track('meta-checkout') },
   '@/lib/snapPixel': { trackSnapAddToCart: track('snap-add'), trackSnapStartCheckout: track('snap-checkout') },
+  '@/lib/bagFulfillment': bagFulfillment,
   '@/lib/rewardSelection': rewardSelection,
 }, { window: mockWindow, document: mockDocument });
 const cart = () => { stateIndex = 0; refIndex = 0; return CartProvider({ children: null }).props.value; };
@@ -127,6 +130,7 @@ const Preview = load('src/components/cart/CartPreview.jsx', {
   'lucide-react': Object.fromEntries(['ArrowRight','Check','Minus','Plus','ShoppingBag','Trash2','X'].map(name => [name, empty])),
   '@/lib/cartContext': { useCart: () => currentCart },
   '@/lib/orderMinimumGuidance': { orderMinimumGuidance },
+  '@/lib/bagFulfillment': bagFulfillment,
   '@/lib/rewardSelection': rewardSelection,
   '@/components/shop/ProductPhoto': { default: empty },
   '@/styles/cart-preview.css': {},

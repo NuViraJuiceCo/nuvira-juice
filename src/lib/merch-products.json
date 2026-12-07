@@ -11,7 +11,7 @@
         "size": "One size",
         "id": "68505497141338",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3313706577060244004_2048.jpg?v=1796677387",
-        "retailCents": 1756
+        "retailCents": 1800
       },
       {
         "sku": "24355053061850864508",
@@ -19,7 +19,7 @@
         "size": "One size",
         "id": "68505497174106",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8812688025061160246_2048.jpg?v=1796677373",
-        "retailCents": 1756
+        "retailCents": 1800
       }
     ],
     "gallery": [
@@ -56,7 +56,7 @@
         "size": "One size",
         "id": "68505501794394",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/17528053716622658625_2048.jpg?v=1796677458",
-        "retailCents": 1734
+        "retailCents": 1800
       },
       {
         "sku": "20738305763589480464",
@@ -64,7 +64,7 @@
         "size": "One size",
         "id": "68505501827162",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1093702553521651711_2048.jpg?v=1796677469",
-        "retailCents": 1734
+        "retailCents": 1800
       },
       {
         "sku": "39683129711634781932",
@@ -72,7 +72,7 @@
         "size": "One size",
         "id": "68505501859930",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/2248950793728237632_2048.jpg?v=1796677464",
-        "retailCents": 1734
+        "retailCents": 1800
       }
     ],
     "gallery": [
@@ -115,7 +115,7 @@
         "size": "One size",
         "id": "68505505562714",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3032113158921345917_2048.jpg?v=1796677590",
-        "retailCents": 1915
+        "retailCents": 2000
       },
       {
         "sku": "16087895868899075653",
@@ -123,7 +123,7 @@
         "size": "One size",
         "id": "68505505595482",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/4398648095068573124_2048.jpg?v=1796677582",
-        "retailCents": 1915
+        "retailCents": 2000
       },
       {
         "sku": "33199199535998860243",
@@ -131,7 +131,7 @@
         "size": "One size",
         "id": "68505505628250",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1498022581415639250_2048.jpg?v=1796677594",
-        "retailCents": 1915
+        "retailCents": 2000
       },
       {
         "sku": "18973654305435738601",
@@ -139,7 +139,7 @@
         "size": "One size",
         "id": "68505505661018",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3695036128097737_2048.jpg?v=1796677587",
-        "retailCents": 1915
+        "retailCents": 2000
       }
     ],
     "gallery": [
@@ -168,7 +168,7 @@
         "size": "S",
         "id": "68505507233882",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9349045546526431015_4096_gpu.jpg?v=1796677595",
-        "retailCents": 2168
+        "retailCents": 2200
       },
       {
         "sku": "25102288102705276878",
@@ -176,7 +176,7 @@
         "size": "S",
         "id": "68505507266650",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/7161018543259461784_4096_gpu.jpg?v=1796677596",
-        "retailCents": 2168
+        "retailCents": 2200
       },
       {
         "sku": "32754320437440915183",
@@ -184,7 +184,7 @@
         "size": "M",
         "id": "68505507299418",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9349045546526431015_4096_gpu.jpg?v=1796677595",
-        "retailCents": 2168
+        "retailCents": 2200
       },
       {
         "sku": "11322873682936814412",
@@ -192,7 +192,7 @@
         "size": "M",
         "id": "68505507332186",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/7161018543259461784_4096_gpu.jpg?v=1796677596",
-        "retailCents": 2168
+        "retailCents": 2200
       },
       {
         "sku": "16226312211994309012",
@@ -200,7 +200,7 @@
         "size": "L",
         "id": "68505507364954",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9349045546526431015_4096_gpu.jpg?v=1796677595",
-        "retailCents": 2168
+        "retailCents": 2200
       },
       {
         "sku": "61165122467256595098",
@@ -208,7 +208,7 @@
         "size": "L",
         "id": "68505507397722",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/7161018543259461784_4096_gpu.jpg?v=1796677596",
-        "retailCents": 2168
+        "retailCents": 2200
       },
       {
         "sku": "31548498903709843781",
@@ -216,7 +216,7 @@
         "size": "XL",
         "id": "68505507430490",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9349045546526431015_4096_gpu.jpg?v=1796677595",
-        "retailCents": 2168
+        "retailCents": 2200
       },
       {
         "sku": "11935366311765829321",
@@ -224,7 +224,7 @@
         "size": "XL",
         "id": "68505507463258",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/7161018543259461784_4096_gpu.jpg?v=1796677596",
-        "retailCents": 2168
+        "retailCents": 2200
       },
       {
         "sku": "19034718324913424274",
@@ -232,7 +232,7 @@
         "size": "2XL",
         "id": "68505507496026",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9349045546526431015_4096_gpu.jpg?v=1796677595",
-        "retailCents": 2374
+        "retailCents": 2400
       },
       {
         "sku": "32817566763344066575",
@@ -240,7 +240,7 @@
         "size": "2XL",
         "id": "68505507528794",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/7161018543259461784_4096_gpu.jpg?v=1796677596",
-        "retailCents": 2374
+        "retailCents": 2400
       },
       {
         "sku": "21614192454376915372",
@@ -248,7 +248,7 @@
         "size": "3XL",
         "id": "68505507561562",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9349045546526431015_4096_gpu.jpg?v=1796677595",
-        "retailCents": 2493
+        "retailCents": 2500
       },
       {
         "sku": "32846114075258229049",
@@ -256,7 +256,7 @@
         "size": "3XL",
         "id": "68505507594330",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/7161018543259461784_4096_gpu.jpg?v=1796677596",
-        "retailCents": 2493
+        "retailCents": 2500
       },
       {
         "sku": "25563362955920059357",
@@ -264,7 +264,7 @@
         "size": "4XL",
         "id": "68505507627098",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9349045546526431015_4096_gpu.jpg?v=1796677595",
-        "retailCents": 2543
+        "retailCents": 2600
       },
       {
         "sku": "59158933591405035168",
@@ -272,7 +272,7 @@
         "size": "4XL",
         "id": "68505507659866",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/7161018543259461784_4096_gpu.jpg?v=1796677596",
-        "retailCents": 2543
+        "retailCents": 2600
       },
       {
         "sku": "20475432855800479319",
@@ -280,7 +280,7 @@
         "size": "5XL",
         "id": "68505507692634",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9349045546526431015_4096_gpu.jpg?v=1796677595",
-        "retailCents": 2543
+        "retailCents": 2600
       },
       {
         "sku": "13153243259321850537",
@@ -288,7 +288,7 @@
         "size": "5XL",
         "id": "68505507725402",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/7161018543259461784_4096_gpu.jpg?v=1796677596",
-        "retailCents": 2543
+        "retailCents": 2600
       }
     ],
     "gallery": [
@@ -332,7 +332,7 @@
         "size": "One size",
         "id": "68505512869978",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15836891285388620057_2048.jpg?v=1796677612",
-        "retailCents": 1596
+        "retailCents": 1600
       }
     ],
     "gallery": [
@@ -358,7 +358,7 @@
         "size": "XS",
         "id": "68505521586266",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8797716679518606727_2048.jpg?v=1796677621",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "28279861877249535946",
@@ -366,7 +366,7 @@
         "size": "XS",
         "id": "68505521619034",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5744866954289918657_2048.jpg?v=1796677627",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "25923622963069217885",
@@ -374,7 +374,7 @@
         "size": "XS",
         "id": "68505521651802",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/14338236672286020888_2048.jpg?v=1796677617",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "32299953349093315787",
@@ -382,7 +382,7 @@
         "size": "S",
         "id": "68505521684570",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8797716679518606727_2048.jpg?v=1796677621",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "29087666063800759447",
@@ -390,7 +390,7 @@
         "size": "S",
         "id": "68505521717338",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5744866954289918657_2048.jpg?v=1796677627",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "30897970443918836722",
@@ -398,7 +398,7 @@
         "size": "S",
         "id": "68505521750106",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/14338236672286020888_2048.jpg?v=1796677617",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "32376733957149974053",
@@ -406,7 +406,7 @@
         "size": "M",
         "id": "68505521782874",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8797716679518606727_2048.jpg?v=1796677621",
-        "retailCents": 1896
+        "retailCents": 1900
       },
       {
         "sku": "23068915781754662464",
@@ -414,7 +414,7 @@
         "size": "M",
         "id": "68505521815642",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5744866954289918657_2048.jpg?v=1796677627",
-        "retailCents": 1896
+        "retailCents": 1900
       },
       {
         "sku": "21139470801945870593",
@@ -422,7 +422,7 @@
         "size": "M",
         "id": "68505521848410",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/14338236672286020888_2048.jpg?v=1796677617",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "33631198994887280041",
@@ -430,7 +430,7 @@
         "size": "L",
         "id": "68505521881178",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8797716679518606727_2048.jpg?v=1796677621",
-        "retailCents": 1896
+        "retailCents": 1900
       },
       {
         "sku": "13798854316620129021",
@@ -438,7 +438,7 @@
         "size": "L",
         "id": "68505521913946",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5744866954289918657_2048.jpg?v=1796677627",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "16902408795051189277",
@@ -446,7 +446,7 @@
         "size": "L",
         "id": "68505521946714",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/14338236672286020888_2048.jpg?v=1796677617",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "18376859834182033841",
@@ -454,7 +454,7 @@
         "size": "XL",
         "id": "68505521979482",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8797716679518606727_2048.jpg?v=1796677621",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "21404764819581873283",
@@ -462,7 +462,7 @@
         "size": "XL",
         "id": "68505522012250",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5744866954289918657_2048.jpg?v=1796677627",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "18062639040532043805",
@@ -470,7 +470,7 @@
         "size": "XL",
         "id": "68505522045018",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/14338236672286020888_2048.jpg?v=1796677617",
-        "retailCents": 1896
+        "retailCents": 1900
       },
       {
         "sku": "13308258604467982437",
@@ -478,7 +478,7 @@
         "size": "2XL",
         "id": "68505522077786",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8797716679518606727_2048.jpg?v=1796677621",
-        "retailCents": 1820
+        "retailCents": 1900
       },
       {
         "sku": "16243977062565552122",
@@ -486,7 +486,7 @@
         "size": "2XL",
         "id": "68505522110554",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5744866954289918657_2048.jpg?v=1796677627",
-        "retailCents": 1896
+        "retailCents": 1900
       },
       {
         "sku": "99951280533737208993",
@@ -494,7 +494,7 @@
         "size": "2XL",
         "id": "68505522143322",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/14338236672286020888_2048.jpg?v=1796677617",
-        "retailCents": 1820
+        "retailCents": 1900
       }
     ],
     "gallery": [
@@ -525,7 +525,7 @@
         "size": "20oz",
         "id": "68505540919386",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/4698881590850296027_2048.jpg?v=1796677640",
-        "retailCents": 2164
+        "retailCents": 2200
       }
     ],
     "gallery": [
@@ -554,7 +554,7 @@
         "size": "S",
         "id": "68506265813082",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5610737769197509933_2048_gpu.jpg?v=1796681888",
-        "retailCents": 1413
+        "retailCents": 1500
       },
       {
         "sku": "24848203823656937892",
@@ -562,7 +562,7 @@
         "size": "S",
         "id": "68505553338458",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13949737164934423613_2048_gpu.jpg?v=1796681887",
-        "retailCents": 1411
+        "retailCents": 1500
       },
       {
         "sku": "21346029844541840577",
@@ -570,7 +570,7 @@
         "size": "S",
         "id": "68506265845850",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3218352956112332422_2048_gpu.jpg?v=1796681888",
-        "retailCents": 1413
+        "retailCents": 1500
       },
       {
         "sku": "10926364106552878949",
@@ -578,7 +578,7 @@
         "size": "M",
         "id": "68506265878618",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5610737769197509933_2048_gpu.jpg?v=1796681888",
-        "retailCents": 1413
+        "retailCents": 1500
       },
       {
         "sku": "86354574360356035058",
@@ -586,7 +586,7 @@
         "size": "M",
         "id": "68505553371226",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13949737164934423613_2048_gpu.jpg?v=1796681887",
-        "retailCents": 1411
+        "retailCents": 1500
       },
       {
         "sku": "16961183377863099552",
@@ -594,7 +594,7 @@
         "size": "M",
         "id": "68506265911386",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3218352956112332422_2048_gpu.jpg?v=1796681888",
-        "retailCents": 1413
+        "retailCents": 1500
       },
       {
         "sku": "22620344522725895997",
@@ -602,7 +602,7 @@
         "size": "L",
         "id": "68506265944154",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5610737769197509933_2048_gpu.jpg?v=1796681888",
-        "retailCents": 1413
+        "retailCents": 1500
       },
       {
         "sku": "12961318904842468474",
@@ -610,7 +610,7 @@
         "size": "L",
         "id": "68505553403994",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13949737164934423613_2048_gpu.jpg?v=1796681887",
-        "retailCents": 1411
+        "retailCents": 1500
       },
       {
         "sku": "23253296458276409430",
@@ -618,7 +618,7 @@
         "size": "L",
         "id": "68506265976922",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3218352956112332422_2048_gpu.jpg?v=1796681888",
-        "retailCents": 1413
+        "retailCents": 1500
       },
       {
         "sku": "92313395250940499896",
@@ -626,7 +626,7 @@
         "size": "XL",
         "id": "68506266009690",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5610737769197509933_2048_gpu.jpg?v=1796681888",
-        "retailCents": 1413
+        "retailCents": 1500
       },
       {
         "sku": "14225999008502701125",
@@ -634,7 +634,7 @@
         "size": "XL",
         "id": "68505553436762",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13949737164934423613_2048_gpu.jpg?v=1796681887",
-        "retailCents": 1411
+        "retailCents": 1500
       },
       {
         "sku": "48869740274597913071",
@@ -642,7 +642,7 @@
         "size": "XL",
         "id": "68506266042458",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3218352956112332422_2048_gpu.jpg?v=1796681888",
-        "retailCents": 1413
+        "retailCents": 1500
       },
       {
         "sku": "19648365189847969849",
@@ -650,7 +650,7 @@
         "size": "2XL",
         "id": "68506266075226",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/5610737769197509933_2048_gpu.jpg?v=1796681888",
-        "retailCents": 1733
+        "retailCents": 1800
       },
       {
         "sku": "18702864115803800873",
@@ -658,7 +658,7 @@
         "size": "2XL",
         "id": "68505553469530",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13949737164934423613_2048_gpu.jpg?v=1796681887",
-        "retailCents": 1731
+        "retailCents": 1800
       },
       {
         "sku": "17593757508694962942",
@@ -666,7 +666,7 @@
         "size": "2XL",
         "id": "68506266107994",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/3218352956112332422_2048_gpu.jpg?v=1796681888",
-        "retailCents": 1733
+        "retailCents": 1800
       },
       {
         "sku": "20930345505616213086",
@@ -674,7 +674,7 @@
         "size": "3XL",
         "id": "68505553502298",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13949737164934423613_2048_gpu.jpg?v=1796681887",
-        "retailCents": 2026
+        "retailCents": 2100
       }
     ],
     "gallery": [
@@ -712,7 +712,7 @@
         "size": "16oz",
         "id": "68505562644570",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/17567407181598594457_2048.jpg?v=1796677664",
-        "retailCents": 2133
+        "retailCents": 2200
       }
     ],
     "gallery": [
@@ -742,7 +742,7 @@
         "size": "S",
         "id": "68505573851226",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
-        "retailCents": 4266
+        "retailCents": 4300
       },
       {
         "sku": "10487510644004969254",
@@ -750,7 +750,7 @@
         "size": "S",
         "id": "68506273644634",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
-        "retailCents": 4268
+        "retailCents": 4300
       },
       {
         "sku": "33361046848551433262",
@@ -758,7 +758,7 @@
         "size": "S",
         "id": "68506273677402",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
-        "retailCents": 4268
+        "retailCents": 4300
       },
       {
         "sku": "34003740100399885252",
@@ -766,7 +766,7 @@
         "size": "M",
         "id": "68505573883994",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
-        "retailCents": 4266
+        "retailCents": 4300
       },
       {
         "sku": "26150614901169995072",
@@ -774,7 +774,7 @@
         "size": "M",
         "id": "68506273710170",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
-        "retailCents": 4268
+        "retailCents": 4300
       },
       {
         "sku": "21060116117682050850",
@@ -782,7 +782,7 @@
         "size": "M",
         "id": "68506273742938",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
-        "retailCents": 4268
+        "retailCents": 4300
       },
       {
         "sku": "22963912994138390942",
@@ -790,7 +790,7 @@
         "size": "L",
         "id": "68505573916762",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
-        "retailCents": 4266
+        "retailCents": 4300
       },
       {
         "sku": "18901105948725852625",
@@ -798,7 +798,7 @@
         "size": "L",
         "id": "68506273775706",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
-        "retailCents": 4268
+        "retailCents": 4300
       },
       {
         "sku": "27277920387380505342",
@@ -806,7 +806,7 @@
         "size": "L",
         "id": "68506273808474",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
-        "retailCents": 4268
+        "retailCents": 4300
       },
       {
         "sku": "24043000987156820539",
@@ -814,7 +814,7 @@
         "size": "XL",
         "id": "68505573949530",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
-        "retailCents": 4266
+        "retailCents": 4300
       },
       {
         "sku": "22876635046134900913",
@@ -822,7 +822,7 @@
         "size": "XL",
         "id": "68506273841242",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
-        "retailCents": 4268
+        "retailCents": 4300
       },
       {
         "sku": "77325040507895026138",
@@ -830,7 +830,7 @@
         "size": "XL",
         "id": "68506273874010",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
-        "retailCents": 4268
+        "retailCents": 4300
       },
       {
         "sku": "33160224737695745887",
@@ -838,7 +838,7 @@
         "size": "2XL",
         "id": "68505573982298",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/669936536923591687_2048.jpg?v=1796682647",
-        "retailCents": 4471
+        "retailCents": 4500
       },
       {
         "sku": "24294688159155854210",
@@ -846,7 +846,7 @@
         "size": "2XL",
         "id": "68506273906778",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8742680677218702176_2048.jpg?v=1796682648",
-        "retailCents": 4475
+        "retailCents": 4500
       },
       {
         "sku": "82376405825608086168",
@@ -854,7 +854,7 @@
         "size": "2XL",
         "id": "68506273939546",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13162611037200416247_2048.jpg?v=1796682648",
-        "retailCents": 4475
+        "retailCents": 4500
       }
     ],
     "gallery": [
@@ -925,7 +925,7 @@
         "size": "S",
         "id": "68506273022042",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": 3910
+        "retailCents": 4000
       },
       {
         "sku": "79033003106245188125",
@@ -933,7 +933,7 @@
         "size": "S",
         "id": "68505577259098",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
-        "retailCents": 3911
+        "retailCents": 4000
       },
       {
         "sku": "90819737252083284979",
@@ -941,7 +941,7 @@
         "size": "M",
         "id": "68506273054810",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": 3910
+        "retailCents": 4000
       },
       {
         "sku": "27394033578308975325",
@@ -949,7 +949,7 @@
         "size": "M",
         "id": "68505577291866",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
-        "retailCents": 3911
+        "retailCents": 4000
       },
       {
         "sku": "70363670131782789336",
@@ -957,7 +957,7 @@
         "size": "L",
         "id": "68506273087578",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": 3910
+        "retailCents": 4000
       },
       {
         "sku": "16137931557312790554",
@@ -965,7 +965,7 @@
         "size": "L",
         "id": "68505577324634",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
-        "retailCents": 3911
+        "retailCents": 4000
       },
       {
         "sku": "16051297533979693400",
@@ -973,7 +973,7 @@
         "size": "XL",
         "id": "68506273120346",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": 3910
+        "retailCents": 4000
       },
       {
         "sku": "17213148526525402832",
@@ -981,7 +981,7 @@
         "size": "XL",
         "id": "68505577357402",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
-        "retailCents": 3911
+        "retailCents": 4000
       },
       {
         "sku": "11509912476288226527",
@@ -989,7 +989,7 @@
         "size": "2XL",
         "id": "68506273153114",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": 4526
+        "retailCents": 4600
       },
       {
         "sku": "16070588157043079755",
@@ -997,7 +997,7 @@
         "size": "2XL",
         "id": "68505577390170",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
-        "retailCents": 4528
+        "retailCents": 4600
       },
       {
         "sku": "15821101448867881005",
@@ -1005,7 +1005,7 @@
         "size": "3XL",
         "id": "68506273185882",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
-        "retailCents": 5352
+        "retailCents": 5400
       },
       {
         "sku": "43890473666588574235",
@@ -1013,7 +1013,7 @@
         "size": "3XL",
         "id": "68505577422938",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
-        "retailCents": 5354
+        "retailCents": 5400
       }
     ],
     "gallery": [
@@ -1043,151 +1043,151 @@
     "handle": "nuvira-heavyweight-logo-tee-as-colour-5080",
     "name": "Heavyweight Logo Tee",
     "description": "Oversized means comfort in style and this shirt passes the coziness test with flying colors. Made with 100% carded cotton, it feels like a heavy, warm hug that is perfect for colder days. Meanwhile the dropped shoulders along with the boxy fit, make it the perfect choice for any casual setting. .: 100% carded cotton .: Heather colors: 85% Cotton, 15% Viscose.: Medium-heavy fabric (8.2 oz /yd² (280 g/m²)).: Oversized fit.: Sewn-in label",
-    "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/4142979936054186609_2048.jpg?v=1796681848",
+    "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/120667/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
     "variants": [
       {
         "sku": "66580539862731194335",
         "color": "Black",
         "size": "S",
         "id": "68506258505818",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102264/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "45879445681761537209",
         "color": "White",
         "size": "S",
         "id": "68505473679450",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/4142979936054186609_2048.jpg?v=1796681848",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102276/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "33056782659687883150",
         "color": "Faded Black",
         "size": "S",
         "id": "68506258538586",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/120667/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "10617110779982320036",
         "color": "Black",
         "size": "M",
         "id": "68506258571354",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102264/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "11442746464200219052",
         "color": "White",
         "size": "M",
         "id": "68505473744986",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/4142979936054186609_2048.jpg?v=1796681848",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102276/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "11392898504587701347",
         "color": "Faded Black",
         "size": "M",
         "id": "68506258604122",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/120667/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "39743178076369394538",
         "color": "Black",
         "size": "L",
         "id": "68506258636890",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102264/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "20130365097233035093",
         "color": "White",
         "size": "L",
         "id": "68505473810522",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/4142979936054186609_2048.jpg?v=1796681848",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102276/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "25205878421418776726",
         "color": "Faded Black",
         "size": "L",
         "id": "68506258669658",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/120667/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "21515351787313585379",
         "color": "Black",
         "size": "XL",
         "id": "68506258702426",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102264/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "25410857264768335923",
         "color": "White",
         "size": "XL",
         "id": "68505473876058",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/4142979936054186609_2048.jpg?v=1796681848",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102276/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "13867386370511519312",
         "color": "Faded Black",
         "size": "XL",
         "id": "68506258735194",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": 3354
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/120667/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3400
       },
       {
         "sku": "32070421040772889788",
         "color": "Black",
         "size": "2XL",
         "id": "68506258767962",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": 3815
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102264/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3900
       },
       {
         "sku": "24998753420242475592",
         "color": "White",
         "size": "2XL",
         "id": "68505473941594",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/4142979936054186609_2048.jpg?v=1796681848",
-        "retailCents": 3815
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102276/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3900
       },
       {
         "sku": "67516536343158125448",
         "color": "Faded Black",
         "size": "2XL",
         "id": "68506258800730",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": 3815
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/120667/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 3900
       },
       {
         "sku": "21163752572238824921",
         "color": "Black",
         "size": "3XL",
         "id": "68506258833498",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
-        "retailCents": 3969
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102264/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 4000
       },
       {
         "sku": "70862455341146690692",
         "color": "White",
         "size": "3XL",
         "id": "68505474007130",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/4142979936054186609_2048.jpg?v=1796681848",
-        "retailCents": 3969
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102276/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 4000
       },
       {
         "sku": "17438554340405975201",
         "color": "Faded Black",
         "size": "3XL",
         "id": "68506258866266",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
-        "retailCents": 3969
+        "image": "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/120667/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "retailCents": 4000
       }
     ],
     "gallery": [
@@ -1211,6 +1211,26 @@
       "Fabric": "8.2 oz carded cotton (280 g/m²)",
       "Fit": "Oversized and boxy with dropped shoulders",
       "Finish": "Sewn-in label"
+    },
+    "galleryByColor": {
+      "White": [
+        "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102276/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/4142979936054186609_2048.jpg?v=1796681848",
+        "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102276/98723/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-back&t=1796684028530&s=1200",
+        "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102276/98647/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-closeup&t=1796684028530&s=1200"
+      ],
+      "Black": [
+        "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102264/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/16771734475258917719_2048.jpg?v=1796681852",
+        "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102264/98723/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-back&t=1796684028530&s=1200",
+        "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/102264/98647/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-closeup&t=1796684028530&s=1200"
+      ],
+      "Faded Black": [
+        "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/120667/98645/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-front&t=1796684028530&s=1200",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12840998659892128091_2048.jpg?v=1796681855",
+        "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/120667/98723/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-back&t=1796684028530&s=1200",
+        "https://images.printify.com/mockup/6b170dd9c195ccefc101fbc3/120667/98647/nuvira-heavyweight-logo-tee-as-colour-5080.jpg?camera_label=person-closeup&t=1796684028530&s=1200"
+      ]
     }
   },
   {
@@ -1225,7 +1245,7 @@
         "size": "S",
         "id": "68506272071770",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13859527514758772396_2048.jpg?v=1796681908",
-        "retailCents": 2263
+        "retailCents": 2300
       },
       {
         "sku": "12059687653734666667",
@@ -1233,7 +1253,7 @@
         "size": "S",
         "id": "68505578602586",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/10857109902707099634_2048.jpg?v=1796681900",
-        "retailCents": 2263
+        "retailCents": 2300
       },
       {
         "sku": "27628840886551523872",
@@ -1241,7 +1261,7 @@
         "size": "M",
         "id": "68505578635354",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/10857109902707099634_2048.jpg?v=1796681900",
-        "retailCents": 2263
+        "retailCents": 2300
       },
       {
         "sku": "12499661885331360540",
@@ -1249,7 +1269,7 @@
         "size": "M",
         "id": "68506272104538",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13859527514758772396_2048.jpg?v=1796681908",
-        "retailCents": 2263
+        "retailCents": 2300
       },
       {
         "sku": "26384851277057220098",
@@ -1257,7 +1277,7 @@
         "size": "M",
         "id": "68506272137306",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9587018346573963946_2048.jpg?v=1796681904",
-        "retailCents": 2263
+        "retailCents": 2300
       },
       {
         "sku": "59324929922566830505",
@@ -1265,7 +1285,7 @@
         "size": "L",
         "id": "68506272170074",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13859527514758772396_2048.jpg?v=1796681908",
-        "retailCents": 2263
+        "retailCents": 2300
       },
       {
         "sku": "33979232591976935796",
@@ -1273,7 +1293,7 @@
         "size": "L",
         "id": "68505578668122",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/10857109902707099634_2048.jpg?v=1796681900",
-        "retailCents": 2263
+        "retailCents": 2300
       },
       {
         "sku": "19455358250837573473",
@@ -1281,7 +1301,7 @@
         "size": "L",
         "id": "68506272202842",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9587018346573963946_2048.jpg?v=1796681904",
-        "retailCents": 2263
+        "retailCents": 2300
       },
       {
         "sku": "73729681450710440515",
@@ -1289,7 +1309,7 @@
         "size": "XL",
         "id": "68506272235610",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13859527514758772396_2048.jpg?v=1796681908",
-        "retailCents": 2263
+        "retailCents": 2300
       },
       {
         "sku": "21212143903486489343",
@@ -1297,7 +1317,7 @@
         "size": "XL",
         "id": "68505578700890",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/10857109902707099634_2048.jpg?v=1796681900",
-        "retailCents": 2263
+        "retailCents": 2300
       },
       {
         "sku": "27815380470202257861",
@@ -1305,7 +1325,7 @@
         "size": "XL",
         "id": "68506272268378",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9587018346573963946_2048.jpg?v=1796681904",
-        "retailCents": 2263
+        "retailCents": 2300
       },
       {
         "sku": "21826733962289535223",
@@ -1313,7 +1333,7 @@
         "size": "2XL",
         "id": "68506272301146",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13859527514758772396_2048.jpg?v=1796681908",
-        "retailCents": 2535
+        "retailCents": 2600
       },
       {
         "sku": "36659898960480390898",
@@ -1321,7 +1341,7 @@
         "size": "2XL",
         "id": "68505578733658",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/10857109902707099634_2048.jpg?v=1796681900",
-        "retailCents": 2535
+        "retailCents": 2600
       },
       {
         "sku": "24441883443983681627",
@@ -1329,7 +1349,7 @@
         "size": "2XL",
         "id": "68506272333914",
         "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9587018346573963946_2048.jpg?v=1796681904",
-        "retailCents": 2535
+        "retailCents": 2600
       }
     ],
     "gallery": [

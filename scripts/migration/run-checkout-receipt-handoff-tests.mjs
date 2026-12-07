@@ -20,8 +20,8 @@ check(checkout.includes('if (items.length === 0 && !checkoutStartLocked)'), 'Nor
 check(checkout.includes('Opening your order…') && checkout.includes('aria-live="polite"'), 'Handoff has accessible neutral copy, not a paid claim');
 check(!/\bclearCart\(/.test(checkout), 'All purchased-cart clears are owned by the handoff controller');
 check(!/\bnavigate\((?:`|')\/(?:order-confirmation|zone3-review-submitted)/.test(checkout.replace(/onClick=\{\(\) => navigate\(`\/zone3-review-submitted[^\n]+/, '')), 'Success destinations use the handoff controller');
-check(calls.length === 10, 'All ten receipt/route branches are covered');
-check(calls.filter(call => call.arguments[1]?.getText(tree).includes('clearPurchasedCart: true')).length === 7, 'Only seven purchased-cart branches clear, not reload/recovery');
+check(calls.length === 11, 'All eleven receipt/route branches are covered');
+check(calls.filter(call => call.arguments[1]?.getText(tree).includes('clearPurchasedCart: true')).length === 8, 'Only eight purchased-cart branches clear, not reload/recovery');
 check(calls.filter(call => call.arguments[1]?.getText(tree).includes('replace: true')).length === 2, 'Stripe/PWA returns preserve replacement navigation');
 const recoveredStart = checkout.indexOf('onReceipt={async');
 const recovered = checkout.slice(recoveredStart, checkout.indexOf('if (items.length === 0', recoveredStart));

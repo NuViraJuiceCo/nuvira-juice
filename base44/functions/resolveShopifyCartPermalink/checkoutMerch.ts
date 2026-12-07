@@ -5,7 +5,7 @@ import { merchShopifyClient } from '../../shared/merchShopify.ts';
 import { prepareMerchDelivery } from '../createPaymentIntent/merchDeliveryQuote.mjs';
 
 const reply = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'private, no-store'}});
-const draftFields = 'id tags status totalPriceSet { presentmentMoney {amount currencyCode} }';
+import { prepareMerchDraft } from '../../shared/merchDraft.ts';
 export async function checkoutMerch(req: Request, body) {
   if (req.method !== 'POST') return reply({error:'POST required'},405);
   const session = await createClientFromRequest(req).auth.me().catch(() => null);
@@ -38,25 +38,8 @@ export async function checkoutMerch(req: Request, body) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
         !draftInput.shippingAddress.firstName || !draftInput.shippingAddress.lastName ||
         !/^[0-9a-f-]{36}$/i.test(body.attempt || '')) throw Error();
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(
-      [sandbox,body.attempt,session?.id || null,email,draftInput,quote.totalCents])));
-    const tag = 'nv-merch-' + Array.from(new Uint8Array(digest).slice(0,20), n => n.toString(16).padStart(2,'0')).join('');
-    stage = "find_draft";
-    const matches = await graphql(`query($q:String!) {draftOrders(first:2,query:$q){nodes{${draftFields}}}}`,{q:'tag:'+tag});
-    if (matches.draftOrders.nodes.length > 1) throw Error();
-    let draft = matches.draftOrders.nodes[0];
-    if (!draft) {
-    stage = "create_draft";
-      const created = await graphql(`mutation($input:DraftOrderInput!){draftOrderCreate(input:$input){
-        draftOrder{${draftFields}} userErrors{message}}}`,{input:{...draftInput,email,tags:[tag,sandbox?'nuvira-merch-sandbox':'nuvira-merch'],
-          sessionToken:tag}});
-      if (created.draftOrderCreate.userErrors.length) throw Error("Shopify draft: "+created.draftOrderCreate.userErrors.map(e=>e.message).join(", "));
-      draft = created.draftOrderCreate.draftOrder;
-    }
-    stage = "validate_draft";
-    const money = draft?.totalPriceSet?.presentmentMoney;
-    if (!draft?.tags.includes(tag) || draft.status !== 'OPEN' || money?.currencyCode !== 'USD' ||
-        Math.round(Number(money.amount)*100) !== quote.totalCents) throw Error();
+    const draft = await prepareMerchDraft({graphql,sandbox,attempt:body.attempt,owner:session?.id || null,email,draftInput,totalCents:quote.totalCents});
+    const tag = draft.tag;
     stage = "payment_config";
     const key = Deno.env.get(sandbox ? 'STRIPE_SANDBOX_SECRET_KEY' : 'STRIPE_SECRET_KEY');
     if (sandbox && !/^(sk|rk)_test_/.test(key || '')) throw Error();

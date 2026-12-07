@@ -541,6 +541,8 @@ Deno.serve(async (req) => {
 
   try {
     if (webhookMode === 'sandbox') {
+      if (event.data?.object?.metadata?.shipped_goods && event.type === 'payment_intent.succeeded')
+        await (await import('./merchPayment.ts')).handleMerchPayment(event,true);
       return await handleCheckoutProviderSandboxEvent(base44, event);
     }
 
@@ -1007,6 +1009,7 @@ Deno.serve(async (req) => {
           customer_email: customerEmail || '',
           customer_name: resolvedCustomerName,
           items: resolvedItems,
+          ...(orderData.shipped_goods ? {shipped_goods: orderData.shipped_goods} : {}),
           subtotal: orderData.subtotal || 0,
           delivery_fee: orderData.delivery_fee || 0,
           total: orderData.total || 0,
@@ -1374,6 +1377,10 @@ Deno.serve(async (req) => {
         await assertRouteCaptureApproved(base44.asServiceRole.entities, current);
       }
 
+      if (meta.shipped_goods) {
+        if (stagingSafeMode || !existingOrders.length || !checkoutData?.shipped_goods) throw Error('Mixed fulfillment receipt unavailable');
+        await (await import('./merchPayment.ts')).handleMerchPayment(event);
+      }
       if (existingOrders.length > 0) {
         const order = existingOrders[0];
 

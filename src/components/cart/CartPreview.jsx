@@ -1,3 +1,4 @@
+import {isPrintifyLine} from '@/lib/bagFulfillment';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -48,13 +49,14 @@ export default function CartPreview() {
                     <div className="nv-cart-preview-photo"><ProductPhoto product={item} thumbnail alt="" width="80" height="96" loading="lazy" fallback={<ShoppingBag size={28} aria-hidden="true" />} /></div>
                     <div className="nv-cart-preview-item-info">
                       <h3>{item.title}</h3>
+                      {items.some(isPrintifyLine) && <p className="text-xs text-muted-foreground">{isPrintifyLine(item) ? 'Ships from Printify' : 'Local NuVira delivery'}</p>}
                       {item.size && <p className="nv-cart-preview-item-size">{item.size}</p>}
                       <strong>{money(item.price * item.quantity)}</strong>
                       <div className="nv-cart-preview-item-controls">
                         {fixedQuantity ? <span className="nv-cart-preview-fixed">Qty {item.quantity} · Reward</span> : <div className="nv-cart-preview-stepper" role="group" aria-label={`${item.title} quantity`}>
                           <button type="button" onClick={() => updateQuantity(key, item.quantity - 1)} aria-label={`Decrease ${item.title} quantity`} title="Decrease quantity"><Minus size={15} aria-hidden="true" /></button>
                           <output aria-label={`${item.title} quantity`}>{item.quantity}</output>
-                          <button type="button" disabled={item.quantity >= 100} onClick={() => updateQuantity(key, item.quantity + 1)} aria-label={`Increase ${item.title} quantity`} title="Increase quantity"><Plus size={15} aria-hidden="true" /></button>
+                          <button type="button" disabled={item.quantity >= (isPrintifyLine(item) ? 99 : 100)} onClick={() => updateQuantity(key, item.quantity + 1)} aria-label={`Increase ${item.title} quantity`} title="Increase quantity"><Plus size={15} aria-hidden="true" /></button>
                         </div>}
                         <button type="button" className="nv-cart-preview-remove" onClick={() => removeItem(key)} aria-label={`Remove ${item.title}`} title={`Remove ${item.title}`}><Trash2 size={17} aria-hidden="true" /></button>
                       </div>

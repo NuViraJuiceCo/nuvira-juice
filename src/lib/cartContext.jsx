@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import {useAuth} from '@/lib/AuthContext';
+import {goodsRequestItems,isPrintifyLine} from '@/lib/bagFulfillment';
 import { base44 } from '@/api/base44Client';
 import { trackGoogleAddToCart, trackGoogleBeginCheckout, trackGoogleRemoveFromCart } from '@/lib/googleAnalytics';
 import { trackMetaAddToCart, trackMetaInitiateCheckout } from '@/lib/metaPixel';
@@ -73,6 +75,19 @@ function storeCart(items) {
 
 export function CartProvider({ children }) {
   const [items, setItems] = useState(readStoredCart);
+  const {user}=useAuth();
+  const [accountPrices,setAccountPrices]=useState(null);
+  const pricingKey=JSON.stringify([user?.id,user?.email,goodsRequestItems(items)]);
+  useEffect(()=>{
+    if (!user?.id || !items.some(isPrintifyLine)) return;
+    let active=true;
+    base44.functions.invoke('merchCheckout',{mode:'subtotal',items:goodsRequestItems(items)}).then(({data})=>{
+      if (active && data?.quote?.items) setAccountPrices({key:pricingKey,byId:new Map(data.quote.items.map(line=>[line.product_id,line.unitCents/100]))});
+    }).catch(()=>{});
+    return ()=>{active=false;};
+  },[pricingKey]);
+  const displayed=accountPrices?.key===pricingKey ? items.map(item=>accountPrices.byId.has(item.product_id) ?
+    {...item, price:accountPrices.byId.get(item.product_id)} : item) : items;
   const [cartPreview, setCartPreview] = useState(null);
   const previewTriggerRef = useRef(null);
   const cartTrackingTimerRef = useRef(null);
@@ -123,7 +138,7 @@ export function CartProvider({ children }) {
           (i.cart_line_key || i.product_id) === nextLineKey
             ? (extra.isBirthdayReward === true ? { ...i, title: product.title, image_url: product.image_url,
               category: product.category, size: product.size, price: 0, quantity: 1, ...extra }
-              : { ...i, quantity: i.quantity + quantity })
+              : { ...i, quantity: isPrintifyLine(i) ? Math.min(99,i.quantity+quantity) : i.quantity + quantity })
             : i
         );
       }
@@ -157,6 +172,7 @@ export function CartProvider({ children }) {
       return;
     }
     const existing = items.find(i => (i.cart_line_key || i.product_id) === lineKey);
+    if (isPrintifyLine(existing) && quantity>99) return;
     if (isEarnedRewardItem(existing)) return; // Awarded quantity is fixed; removal remains available.
     if (existing?.isBirthdayReward) return;
     if (existing && quantity < existing.quantity) {
@@ -190,12 +206,12 @@ export function CartProvider({ children }) {
     if (items.length > 0) void trackSnapStartCheckout(items, subtotal);
   };
 
-  const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  const subtotal = displayed.reduce((sum, i) => sum + i.price * i.quantity, 0);
   const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
     <CartContext.Provider value={{
-      items, addItem, removeItem, updateQuantity, updateBundleComposition, clearCart,
+      items:displayed, addItem, removeItem, updateQuantity, updateBundleComposition, clearCart,
       cartPreview, openCartPreview, closeCartPreview, restoreCartPreviewFocus,
       setEarnedRewardItem, setEarnedRewardSelection, clearEarnedRewardItems, trackCheckoutStarted, subtotal, itemCount
     }}>

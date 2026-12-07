@@ -1,9 +1,10 @@
-// Shopify serves these crops from the same product photo at the requested width.
+// Request a smaller copy of the same supplier photo for thumbnails.
 export function merchImageProps(src, widths, sizes) {
-  if (!src?.startsWith('https://cdn.shopify.com/')) return { src };
+  const printify = src?.startsWith('https://images.printify.com/mockup/');
+  if (!printify && !src?.startsWith('https://cdn.shopify.com/')) return { src };
   const candidates = widths.map(width => {
     const resized = new URL(src);
-    resized.searchParams.set('width', width);
+    resized.searchParams.set(printify ? 's' : 'width', width);
     return resized.href + ' ' + width + 'w';
   });
   return { src, srcSet: candidates.join(', '), sizes };

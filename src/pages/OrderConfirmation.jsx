@@ -376,7 +376,7 @@ export default function OrderConfirmation() {
           <Truck className="w-5 h-5 text-primary shrink-0" />
           <div>
             <p className="text-sm font-semibold text-primary">
-              Estimated delivery
+              {order.shipped_goods ? 'Estimated local delivery' : 'Estimated delivery'}
             </p>
             <p className="text-xs text-muted-foreground">
               {order.estimated_delivery_date
@@ -399,12 +399,25 @@ export default function OrderConfirmation() {
            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
              Order Summary
            </h3>
+          {order.shipped_goods && <h4 className="mb-2 text-sm font-semibold">Local NuVira delivery</h4>}
           {order.items?.map((item, i) => (
             <div key={i} className="flex justify-between text-sm mb-1">
               <span>{item.quantity}x {item.title}</span>
               <span className="font-medium">${(item.price * item.quantity).toFixed(2)}</span>
             </div>
           ))}
+          {order.shipped_goods && <>
+            <div className="flex justify-between text-sm"><span>Local delivery</span><span>${Number(order.delivery_fee || 0).toFixed(2)}</span></div>
+            <h4 className="my-2 border-t pt-3 text-sm font-semibold">Ships from Printify</h4>
+            {order.shipped_goods.items?.map(item => (
+              <div key={item.product_id} className="mb-1 flex justify-between gap-4 text-sm">
+                <span>{item.quantity} × {item.title}<small className="block text-muted-foreground">{[item.color, item.size].filter(Boolean).join(' · ')}</small></span>
+                <span>${(item.unitCents * item.quantity / 100).toFixed(2)}</span>
+              </div>
+            ))}
+            <div className="flex justify-between text-sm"><span>Merchandise shipping</span><span>${(order.shipped_goods.shippingCents / 100).toFixed(2)}</span></div>
+            <div className="flex justify-between text-sm"><span>Merchandise tax</span><span>${(order.shipped_goods.taxCents / 100).toFixed(2)}</span></div>
+          </>}
           <div className="border-t border-border/50 mt-2 pt-2 flex justify-between text-sm font-bold">
             <span>Total</span>
             <span>${order.total?.toFixed(2)}</span>

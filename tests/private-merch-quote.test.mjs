@@ -27,9 +27,9 @@ test('checkout prices every SKU from the session and ignores submitted prices an
     product_id: 'printify:' + v.sku, quantity: 1, price: 0, email: owner.email,
   }));
   for (const [session, field, expected] of [
-    [owner, 'cents', Object.values(testCosts).reduce((a,b)=>a+b,0)], [null, 'retailCents', 328599],
-    [{email: 'member@example.com'}, 'retailCents', 328599],
-    [{email: 'owner+family@example.com'}, 'retailCents', 328599],
+    [owner, 'cents', Object.values(testCosts).reduce((a,b)=>a+b,0)], [null, 'retailCents', 335200],
+    [{email: 'member@example.com'}, 'retailCents', 335200],
+    [{email: 'owner+family@example.com'}, 'retailCents', 335200],
   ]) {
     const batches = [cart.slice(0, 80), cart.slice(80)].map(items => merchSubtotal(session, items));
     const quote = {items: batches.flatMap(batch => batch.items), subtotalCents: batches.reduce((sum, batch) => sum + batch.subtotalCents, 0)};
@@ -50,7 +50,7 @@ test('delivery quote matches Shopify admin reference totals and rejects missing 
   const items = [{product_id:'printify:' + sku, quantity:1}];
   const destination = {address1:'Test address',city:'Wentzville',provinceCode:'MO',zip:'63385',countryCode:'US'};
   const usd = amount => ({amount,currencyCode:'USD'});
-  for (const [user,price,tax,total] of [[null,'33.54','3.26','41.75'],[{email:'owner@example.com'},(testCosts[sku]/100).toFixed(2),'1.00',((testCosts[sku]+595)/100).toFixed(2)]]) {
+  for (const [user,price,tax,total] of [[null,'34.00','3.30','42.25'],[{email:'owner@example.com'},(testCosts[sku]/100).toFixed(2),'1.00',((testCosts[sku]+595)/100).toFixed(2)]]) {
     const quote = merchSubtotal(user,items);
     let ship = true;
     async function graphql(query, args) {
