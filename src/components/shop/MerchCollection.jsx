@@ -7,7 +7,7 @@ export default function MerchCollection() {
     {products.map(product => <Link key={product.handle} to={'/product/'+product.handle+'.html'} className="flex flex-col rounded-lg focus-visible:outline">
       <img src={product.image} alt={product.name} loading="lazy" className="aspect-square w-full rounded-lg bg-muted object-contain"/>
       <h2 className="mt-3 font-semibold">{product.name}</h2>
-      <span className="mt-auto pt-1 text-sm">From ${(Math.min(...product.variants.map(v=>v.retailCents))/100).toFixed(2)}</span>
+      <span className="mt-auto pt-1 text-sm">From ${(Math.min(...product.variants.filter(v=>v.retailCents).map(v=>v.retailCents))/100).toFixed(2)}</span>
     </Link>)}
   </section>;
 }

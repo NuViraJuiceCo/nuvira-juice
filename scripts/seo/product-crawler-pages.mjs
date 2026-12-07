@@ -265,7 +265,7 @@ export function productCrawlerSeoPages() {
       this.emitFile({ type: 'asset', fileName: 'shop/index.html', source: renderPublicShareHtml(canonicalIndexHtml, '/shop') });
 
       for (const item of JSON.parse(readFileSync(new URL('../../src/lib/merch-products.json',import.meta.url),'utf8'))) {
-        const variant = item.variants[0];
+        const variant = item.variants.find(v=>v.retailCents);
         const product = {id:variant.id, slug:item.handle, title:item.name, seo_title:item.name,
           category:'merch',image_url:item.image,description:item.description,price:variant.retailCents/100};
         this.emitFile({type:'asset',fileName:'product/'+item.handle+'.html',source:renderProductCrawlerHtml(canonicalIndexHtml,product)});

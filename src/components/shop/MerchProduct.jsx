@@ -7,6 +7,7 @@ import { ArrowLeft, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import products from '@/lib/merch-products.json';
+import MerchGallery from './MerchGallery';
 import EmbeddedPayment from '@/components/checkout/EmbeddedPayment';
 
 const money = cents => '$'+(cents/100).toFixed(2);
@@ -83,7 +84,9 @@ function Purchase({variant, user}) {
 }
 export default function MerchProduct({product}) {
   const {user}=useAuth();const [params,setParams]=useSearchParams();
-  const variant=product.variants.find(v=>v.id===params.get('variant')) || product.variants[0];
+  const requestedVariant = params.get('variant');
+  const selectedVariant = product.variants.find(item=>item.id===requestedVariant);
+  const variant=selectedVariant || product.variants.find(item=>item.retailCents) || product.variants[0];
   const path='/product/'+product.handle+'.html';
   const colors = [...new Set(product.variants.map(item => item.color))];
   const sizes = product.variants.filter(item => item.color === variant.color);
@@ -92,7 +95,13 @@ export default function MerchProduct({product}) {
     setParams({variant:(choices.find(item => item.size === variant.size) || choices[0]).id},{replace:true});
   };
   const descriptions = product.description.replace(/([.!?])(?=[A-Z])/g,'$1 ').split(/\s*\.\s*:\s*/).filter(Boolean);
-  const suggestions = ['Everyday Fleece Hoodie','Two-Tone Cap','Daily Tumbler','Heavyweight Logo Tee','Logo Crewneck']
+  const drinkware = ['Daily Tumbler','Juice Glass','Press Apron'];
+  const pairings = drinkware.includes(product.name)
+    ? ['Juice Glass','Press Apron','Daily Tumbler','Embroidered Cuff Beanie','Logo Tee']
+    : /Hoodie|Crewneck/.test(product.name)
+      ? ['Heavyweight Logo Tee','Embroidered Cuff Beanie','Daily Tumbler','Two-Tone Cap','Logo Tee']
+      : ['Everyday Fleece Hoodie','Two-Tone Cap','Daily Tumbler','Heavyweight Logo Tee','Logo Crewneck'];
+  const suggestions = pairings
     .filter(name => name !== product.name).slice(0,4).map(name => products.find(item => item.name === name));
   const selectClass = 'mt-1 block min-h-12 w-full rounded-xl border border-input bg-card px-3 text-base focus-visible:outline-primary';
   return <div className="nv-product-page min-h-screen bg-background pb-12">
@@ -101,21 +110,20 @@ export default function MerchProduct({product}) {
     <main className="mx-auto w-full max-w-[1360px] md:px-6">
       <h1 className="px-4 py-3 font-heading text-2xl font-bold leading-tight md:hidden">{product.name}</h1>
       <div className="nv-product-overview lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(320px,0.68fr)] lg:items-start lg:gap-6">
-        <div className="nv-product-gallery md:px-4 xl:px-0">
-          <div className="relative flex h-[44vh] min-h-[260px] max-h-[620px] items-center justify-center overflow-hidden bg-secondary/50 md:rounded-[28px] md:border md:border-border/50 xl:h-[min(64vh,620px)] xl:min-h-[460px]">
-            <img src={variant.image} alt={product.name+' in '+variant.color} className="h-full w-full object-contain"/>
-          </div>
-          {colors.length>1 && <div className="flex flex-wrap gap-2 px-4 pt-3 md:px-0" aria-label="Product colors">{colors.map(color=><button type="button" key={color} onClick={()=>chooseColor(color)}
-            aria-label={'View '+color} aria-pressed={color===variant.color} className="h-16 w-16 overflow-hidden rounded-xl border bg-card aria-pressed:ring-2 aria-pressed:ring-primary">
-            <img src={product.variants.find(item=>item.color===color).image} alt="" className="h-full w-full object-contain"/></button>)}</div>}
-        </div>
+        <MerchGallery key={product.handle+variant.id} product={product} variant={variant}/>
         <div className="nv-product-summary"><div className="nv-product-copy px-4 pt-5 md:px-8 lg:px-0 lg:pt-2"><div className="nv-product-buying space-y-5">
           <h1 className="hidden font-heading text-3xl font-bold leading-tight md:block">{product.name}</h1>
+          {requestedVariant && !selectedVariant && <p role="status" className="rounded-xl bg-secondary p-3 text-sm">The original selection is no longer available. Check the options below before ordering.</p>}
+          <p className="max-w-prose leading-relaxed text-muted-foreground">{product.summary}</p>
           <div className="grid grid-cols-2 gap-3">
-            <label className="text-sm font-semibold">Color<select className={selectClass} value={variant.color} onChange={e=>chooseColor(e.target.value)}>{colors.map(color=><option key={color}>{color}</option>)}</select></label>
-            <label className="text-sm font-semibold">Size<select className={selectClass} value={variant.id} onChange={e=>setParams({variant:e.target.value},{replace:true})}>{sizes.map(item=><option key={item.id} value={item.id}>{item.size}</option>)}</select></label>
+            <label className="text-sm font-semibold">{product.optionLabel}{colors.length>1 ?
+              <select className={selectClass} value={variant.color} onChange={e=>chooseColor(e.target.value)}>{colors.map(color=><option key={color}>{color}</option>)}</select> :
+              <span className="mt-1 block font-normal">{variant.color}</span>}</label>
+            <label className="text-sm font-semibold">Size{sizes.length>1 ?
+              <select className={selectClass} value={variant.id} onChange={e=>setParams({variant:e.target.value},{replace:true})}>{sizes.map(item=><option key={item.id} value={item.id}>{item.size}</option>)}</select> :
+              <span className="mt-1 block font-normal">{variant.size}</span>}</label>
           </div>
-          <Purchase key={variant.sku+'-'+(user?.id || 'guest')} variant={variant} user={user}/>
+          {variant.outOfStock ? <p role="status">Out of stock in this selection.</p> : variant.retailCents ? <Purchase key={variant.sku+'-'+(user?.id || 'guest')} variant={variant} user={user}/> : <p role="status" className="rounded-xl bg-secondary p-4 text-sm">Pricing for this selection is being confirmed.</p>}
         </div></div></div>
       </div>
       <div className="nv-product-details mt-8 grid gap-4 px-4 md:px-8 xl:grid-cols-[minmax(0,0.68fr)_minmax(280px,0.32fr)] xl:px-0">
@@ -125,7 +133,7 @@ export default function MerchProduct({product}) {
       <section className="mt-8 px-4 md:px-8 xl:px-0"><h2 className="mb-3 font-heading text-xl font-bold">Pair it with</h2>
         <div className="grid grid-cols-2 items-stretch gap-3 md:grid-cols-4">{suggestions.map(item=><Link key={item.handle} to={'/product/'+item.handle+'.html'} className="flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm">
           <img className="aspect-square w-full bg-secondary/50 object-contain" src={item.image} alt="" loading="lazy"/>
-          <span className="px-3 pt-3 font-heading font-bold">{item.name}</span><span className="mt-auto px-3 pb-3 pt-1 text-sm">From {money(Math.min(...item.variants.map(v=>v.retailCents)))}</span></Link>)}</div>
+          <span className="px-3 pt-3 font-heading font-bold">{item.name}</span><span className="mt-auto px-3 pb-3 pt-1 text-sm">From {money(Math.min(...item.variants.filter(v=>v.retailCents).map(v=>v.retailCents)))}</span></Link>)}</div>
       </section>
     </main>
   </div>;
