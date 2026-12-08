@@ -64,7 +64,8 @@ const imports = {
   '@/components/SEO': { default: () => null },
   react: React,
   'react-router-dom': {
-    Link: ({ to, children, ...props }) => React.createElement('a', { href: to, ...props }, children),
+    Link: ({ to, state, children, ...props }) => React.createElement('a', { href: to, ...props }, children),
+    useLocation: () => ({ state: null }),
     useNavigate: () => () => {},
   },
   'framer-motion': { motion },
