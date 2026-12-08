@@ -7,6 +7,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { motion, AnimatePresence } from 'framer-motion';
+import { GoodsCard } from '@/components/shop/MerchCollection';
+import goods from '@/lib/merch-products.json';
 import ProductCard from '@/components/shop/ProductCard';
 import ProgramCards from '@/components/home/ProgramCards';
 import BrowserProgramDiscovery from '@/components/program/BrowserProgramDiscovery';
@@ -30,16 +32,17 @@ import { publicCatalogQueryOptions, PUBLIC_WEBSITE_PRODUCT_LIMIT } from '@/lib/p
 const ALL_CATEGORIES = [
   { key: 'all', label: 'All' },
   { key: 'juice', label: 'Juices' },
+  { key: 'merch', label: 'NuVira Goods' },
   { key: 'shot', label: 'Wellness Shots' },
   { key: 'bundle', label: 'Bundles' },
-  { key: 'merch', label: 'Merch' },
   { key: 'wellness_pack', label: 'Wellness' },
   { key: 'seasonal', label: 'Seasonal' },
 ];
 
 export default function Shop({ seoActive = true }) {
   const [category, setCategory] = useState('all');
-  const [search, setSearch] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [search, setSearch] = useState(searchParams.get('q') || '');
   const [measurementRevision, setMeasurementRevision] = useState(0);
   const trackedGoogleListsRef = useRef(new Set());
   const trackedGoogleSearchesRef = useRef(new Set());
@@ -48,15 +51,11 @@ export default function Shop({ seoActive = true }) {
   const isNative = isNativeAppRuntime();
   const showWebsiteSeoLinks = seoActive && !isNativeAppRuntime();
 
-  const [searchParams, setSearchParams] = useSearchParams();
   const filterParam = searchParams.get('filter');
 
-  // Always reset to "all" tab when navigating to the shop page
-  useEffect(() => {
-    setCategory('all');
-    setSearch('');
-  }, []);
-
+  const goodsMatches = search.trim() && category==='all' && !filterParam
+    ? goods.filter(item=>('NuVira Goods merch '+item.name+' '+item.summary+' '+item.variants.map(v=>v.color).join(' ')).toLowerCase().includes(search.trim().toLowerCase()))
+    : [];
   const { data: products = [], isLoading, refetch } = useQuery({
     queryKey: ['products'],
     queryFn: async () => {
@@ -97,7 +96,7 @@ export default function Shop({ seoActive = true }) {
 
     // Search
     if (search.trim()) {
-      const q = search.toLowerCase();
+      const q = search.trim().toLowerCase();
       const escapedQuery = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const wordBoundaryRegex = new RegExp(`\\b${escapedQuery}`, 'i');
       result = result.filter(p => {
@@ -250,7 +249,7 @@ export default function Shop({ seoActive = true }) {
         ) : (
           <div className="font-heading text-xl font-bold" aria-hidden="true">Shop</div>
         )}
-        <p className="text-xs text-muted-foreground">Fresh cold-pressed juices & more</p>
+        <p className="text-xs text-muted-foreground">Cold-pressed juices, wellness shots, and NuVira Goods</p>
       </div>
 
       {/* Search */}
@@ -270,12 +269,15 @@ export default function Shop({ seoActive = true }) {
       {/* Categories — only show tabs that have products (except "all") */}
       <div className="storefront-shop-filters flex gap-2 px-4 overflow-x-auto pb-3 no-scrollbar">
         {ALL_CATEGORIES.filter(cat => {
-          if (cat.key === 'all') return true;
+          if (cat.key === 'all' || cat.key === 'merch') return true;
           if (cat.key === 'seasonal') return products.some(p => p.is_seasonal || p.category === 'seasonal');
           return products.some(p => p.category === cat.key);
-        }).map(cat => (
+        }).map(cat => cat.key === 'merch' ? (
+          <Link key={cat.key} to="/merch" className="nuvira-filter-pill inline-flex shrink-0 min-h-11 items-center rounded-full border px-4 text-xs font-semibold text-foreground/75 hover:text-foreground">{cat.label}</Link>
+        ) : (
           <button
             key={cat.key}
+            aria-pressed={category===cat.key}
             onClick={() => { setCategory(cat.key); setSearchParams({}); }}
             className={`shrink-0 min-h-11 px-4 rounded-full border text-xs font-semibold transition-all ${
               category === cat.key
@@ -288,23 +290,12 @@ export default function Shop({ seoActive = true }) {
         ))}
       </div>
 
-      {/* Programs — show when not searching/filtering */}
-      {!search.trim() && category === 'all' && !filterParam && (
-        <div className="storefront-shop-programs mb-6">
-          {!isNative ? <BrowserProgramDiscovery collection /> : <>
-          <div className="px-5 mb-3">
-            <h2 className="font-heading text-base font-bold">Juice Programs</h2>
-            <p className="text-[11px] text-muted-foreground">{programCollectionSummary()}</p>
-          </div>
-          <ProgramCards />
+      {isNative && !search.trim() && category === 'all' && !filterParam && (
           <div className="px-4 mt-5 mb-1">
-            <h2 className="font-heading text-base font-bold">Quick Options</h2>
+            <h2 className="font-heading text-base font-bold">Juices &amp; shots</h2>
             <p className="text-[11px] text-muted-foreground">Build your own mix. Order minimums apply.</p>
           </div>
-          </>}
-        </div>
       )}
-
       {/* Product Grid */}
       <div className="storefront-shop-results px-5">
         {isLoading ? (
@@ -313,15 +304,15 @@ export default function Shop({ seoActive = true }) {
               <div key={i} className="bg-secondary/50 rounded-xl aspect-[3/4] animate-pulse" />
             ))}
           </div>
-        ) : filtered.length === 0 ? (
+        ) : filtered.length === 0 && !goodsMatches.length ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <p role="status" className="text-lg font-heading font-semibold mb-1">{search.trim() ? 'No Matching Products' : 'Nothing Here Yet'}</p>
-            <p className="text-muted-foreground text-sm mb-5">{search.trim() ? 'Try another search or browse all juices.' : 'Explore the rest of the collection.'}</p>
+            <p className="text-muted-foreground text-sm mb-5">{search.trim() ? 'Try another search or browse all products.' : 'Explore the rest of the collection.'}</p>
             <button
               onClick={() => { setSearch(''); setCategory('all'); setSearchParams({}); }}
               className="min-h-11 px-6 bg-primary text-primary-foreground rounded-full text-sm font-semibold"
             >
-              Shop All Juices
+              Browse all products
             </button>
           </div>
         ) : (
@@ -338,9 +329,25 @@ export default function Shop({ seoActive = true }) {
                 </motion.div>
               ))}
             </AnimatePresence>
+            {goodsMatches.map(product=><GoodsCard key={product.handle} product={product}/>)}
           </div>
         )}
       </div>
+      {/* Programs — show when not searching/filtering */}
+      {!search.trim() && category === 'all' && !filterParam && (
+        <div className="storefront-shop-programs mb-6">
+          {!isNative ? <BrowserProgramDiscovery collection /> : <>
+          <div className="px-5 mb-3">
+            <h2 className="font-heading text-base font-bold">Juice Programs</h2>
+            <p className="text-[11px] text-muted-foreground">{programCollectionSummary()}</p>
+          </div>
+          <ProgramCards />
+
+          </>}
+        </div>
+      )}
+
+
 
       {showWebsiteSeoLinks && (
         <section className="hidden px-5 pt-8 pb-2 md:block">

@@ -28,13 +28,14 @@ test('program and merch images expose intrinsic dimensions', () => {
   const programs = read('src/lib/program-catalog.js');
   const cards = read('src/components/home/ProgramCards.jsx');
   const teaser = read('src/components/home/MerchTeaser.jsx');
-  const merch = read('src/pages/Merch.jsx');
+  const merch = read('src/components/shop/MerchCollection.jsx');
   assert.equal((programs.match(/imageWidth: 720/g) || []).length, 3);
   assert.equal((programs.match(/imageHeight:/g) || []).length, 3);
   assert.equal((cards.match(/width=\{program\.imageWidth\}/g) || []).length, 2);
   assert.equal((cards.match(/height=\{program\.imageHeight\}/g) || []).length, 2);
   assert.match(teaser, /width="640"[\s\S]*?height="960"/);
-  assert.match(merch, /width="640" height="960"/);
+  assert.match(merch, /width="720" height="720"/);
+  assert.match(merch, /width="500" height="500"/);
 });
 
 test('home navigation and discovery controls meet a 44px target floor', () => {

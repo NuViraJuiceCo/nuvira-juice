@@ -107,7 +107,7 @@
   [data-desktop-brand="true"] .storefront-product-card > :first-child { border-radius: 0; background: #e8ede8; aspect-ratio: 1; }
   [data-desktop-brand="true"] .storefront-product-card-copy { padding: 18px 18px 20px; }
   [data-desktop-brand="true"] .storefront-product-card-copy > p:first-child { font-family: var(--font-heading); font-size: 25px; font-weight: var(--nv-title-weight); line-height: 1.2; }
-  [data-desktop-brand="true"] .storefront-product-card button { background: #fff; color: #082d20; border: 1px solid #ffffffa6; width: 42px; height: 42px; bottom: 12px; right: 12px; box-shadow: 0 4px 16px #082d2026, inset 0 1px 0 #fff; }
+  [data-desktop-brand="true"] .storefront-product-card button { background: #fff; color: #082d20; border: 1px solid #ffffffa6; width: 44px; height: 44px; bottom: 12px; right: 12px; box-shadow: 0 4px 16px #082d2026, inset 0 1px 0 #fff; }
   [data-desktop-brand="true"] .storefront-product-card button:hover { background: #dcefe4; }
   [data-desktop-brand="true"] .storefront-product-card > a { border-radius: 16px; }
   [data-desktop-brand="true"] .storefront-product-card:focus-within { outline: 2px solid #087840; outline-offset: 6px; }
@@ -254,7 +254,8 @@
   [data-desktop-brand="true"] .nv-brand-footer-base > div { display: flex; flex-wrap: wrap; gap: 12px 24px; }
   [data-desktop-brand="true"] .storefront-shop { grid-template-columns: minmax(0,1fr) minmax(260px,340px); row-gap: 24px; }
   [data-desktop-brand="true"] .storefront-shop-heading { padding: 8px 0 0 !important; }
-  [data-desktop-brand="true"] .storefront-shop-heading > :first-child { font-size: 46px; font-weight: var(--nv-title-weight); }
+  [data-desktop-brand="true"] .storefront-shop-heading > :first-child { font-size: 46px; line-height: 1.08; font-weight: var(--nv-title-weight); }
+  [data-desktop-brand="true"] .storefront-shop-heading > p { margin-top: 8px; font-size: 14px; line-height: 1.45; }
   [data-desktop-brand="true"] .storefront-shop-search { padding-inline: 0; }
   [data-desktop-brand="true"] .storefront-shop-search input { border-radius: 999px; border: 1px solid #dce3da; background: #f7f9f5; font-size: 12px; }
   [data-desktop-brand="true"] .storefront-shop-filters { padding: 0 0 20px; border-bottom: 1px solid #dce3da; }

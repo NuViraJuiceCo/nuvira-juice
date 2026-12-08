@@ -41,7 +41,7 @@ vm.runInNewContext(transformSync(source, { loader: 'jsx', format: 'cjs' }).code,
 });
 const Panel = module.exports.default;
 const navigation = [
-  { to: '/shop', label: 'Shop Juices', matches: path => path === '/shop' },
+  { to: '/shop', label: 'Shop', matches: path => path === '/shop' },
   { to: '/#programs', label: 'Programs', matches: path => path.startsWith('/program/') },
   { to: '/rewards', label: 'Rewards', matches: path => path === '/rewards' },
 ];

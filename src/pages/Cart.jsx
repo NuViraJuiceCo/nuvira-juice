@@ -1,3 +1,4 @@
+import {isPrintifyLine} from '@/lib/bagFulfillment';
 import React, { useState, useEffect } from 'react';
 import SEO from '@/components/SEO';
 import CartSummarySurface from '@/components/cart/CartSummarySurface';
@@ -168,6 +169,9 @@ function CartContent() {
   const deliveryText = earliestOption
     ? `Delivered ${earliestOption.delivery_day_name}, ${new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Chicago' }).format(new Date(earliestOption.delivery_date + 'T12:00:00'))}`
     : 'Next available batch';
+  const hasLocalItems = items.some(item => !isPrintifyLine(item));
+  const hasShippedItems = items.some(isPrintifyLine);
+  const hasBeverages = items.some(item => ['juice', 'shot', 'bundle'].includes(item.category));
   const minimumStatus = orderMinimumStatus(items);
   const meetsMinimum = minimumStatus.meetsMinimum;
   const minimumGuidance = orderMinimumGuidance(items);
@@ -201,7 +205,7 @@ function CartContent() {
       {/* Content Scrollable Area */}
       <div className="nv-cart-content space-y-3 px-5 pt-4">
         {/* Subscriber Perks Banner */}
-        {activeSubscription?.plan && (
+        {hasBeverages && activeSubscription?.plan && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="border border-primary/30 rounded-2xl p-3.5 shadow-sm" style={{ background: `linear-gradient(135deg, rgba(11,61,46,0.12) 0%, rgba(14,90,67,0.08) 100%)` }}>
             <div className="flex items-center gap-3">
               <span className="text-base">⭐</span>
@@ -217,7 +221,7 @@ function CartContent() {
         )}
 
         {/* Active Tier Reward Banner */}
-        {activeReward && !isValidatingReward && (
+        {hasBeverages && activeReward && !isValidatingReward && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="border border-primary/30 rounded-2xl p-3.5 shadow-sm" style={{ background: `linear-gradient(135deg, rgba(11,61,46,0.12) 0%, rgba(14,90,67,0.08) 100%)` }}>
             <div className="flex items-center gap-3">
               <span className="text-lg">{activeReward.icon || '🎁'}</span>
@@ -231,7 +235,7 @@ function CartContent() {
         )}
 
         {/* Birthday Reward Banner */}
-        {(birthdayActive || rewardInCart || birthdayEligibility.status === 'checkout_in_progress') && (
+        {hasBeverages && (birthdayActive || rewardInCart || birthdayEligibility.status === 'checkout_in_progress') && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-pink-500/10 border border-pink-500/30 rounded-2xl p-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3 flex-1 min-w-0">
@@ -252,15 +256,15 @@ function CartContent() {
           </motion.div>
         )}
 
-        <OrderMinimumBuilder />
+        {hasBeverages && <OrderMinimumBuilder />}
 
-        <FirstOrderOffer />
+        {hasBeverages && <FirstOrderOffer />}
 
         {/* Delivery area check prompt — only shown if ZIP not yet checked */}
-        <CartDeliveryCheckPrompt />
+        {hasLocalItems && <CartDeliveryCheckPrompt />}
 
         {/* Production Alert */}
-        {productionInfo && (
+        {hasBeverages && productionInfo && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-cyan-500/10 border border-cyan-500/30 rounded-2xl p-3.5 flex items-center gap-3">
             <Zap className="w-4 h-4 text-cyan-500 shrink-0 fill-cyan-400" />
             <p className="text-xs font-semibold text-cyan-600 dark:text-cyan-400">{productionInfo.label}</p>
@@ -270,7 +274,7 @@ function CartContent() {
         {/* Delivery Estimate */}
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-primary/8 rounded-2xl p-3.5 flex items-center gap-3 border border-primary/20">
           <Truck className="w-4 h-4 text-primary shrink-0" />
-          <p className="text-xs font-semibold text-primary">{deliveryText}</p>
+          <p className="text-xs font-semibold text-primary">{hasLocalItems ? deliveryText : 'Your merchandise ships directly from Printify.'}</p>
         </motion.div>
 
         {/* Cart Items Section */}
@@ -303,6 +307,7 @@ function CartContent() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold truncate">{item.title}</p>
+                      {hasShippedItems && <p className="text-xs text-muted-foreground">{isPrintifyLine(item) ? 'Ships from Printify' : 'Local NuVira delivery'}</p>}
                       {item.size && <p className="text-[10px] text-foreground/55">{item.size}</p>}
                       <p className="text-sm font-bold mt-1 text-primary">${(item.price * item.quantity).toFixed(2)}</p>
                     </div>
@@ -319,7 +324,7 @@ function CartContent() {
                           <Minus className="w-3 h-3" />
                         </button>
                         <span className="text-xs font-semibold w-4 text-center">{item.quantity}</span>
-                        <button type="button" onClick={() => updateQuantity(item.cart_line_key || item.product_id, item.quantity + 1)} aria-label={`Increase ${item.title} quantity`} className="hover:opacity-60">
+                        <button type="button" disabled={isPrintifyLine(item) && item.quantity >= 99} onClick={() => updateQuantity(item.cart_line_key || item.product_id, item.quantity + 1)} aria-label={`Increase ${item.title} quantity`} className="hover:opacity-60">
                           <Plus className="w-3 h-3" />
                         </button>
                       </div>}
@@ -384,7 +389,7 @@ function CartContent() {
         </div>
 
         {/* AOV Upsell */}
-        {subtotal > 0 && subtotal < 144 && (
+        {hasBeverages && subtotal > 0 && subtotal < 144 && (
           <div className="nv-cart-recommendations">
             <p className="text-xs font-semibold uppercase tracking-widest text-foreground/50 mb-3 px-0.5">Complete Your Routine</p>
             <div className="nv-cart-recommendation-grid space-y-3">
@@ -451,16 +456,17 @@ function CartContent() {
               <span>${subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-xs text-foreground/60">
-              <span>Delivery</span>
-              <span>{effectiveDeliveryFee === 0 ? <span className="text-primary font-semibold">Free</span> : <span>from $3.99</span>}</span>
+              <span>{hasLocalItems ? 'Local delivery' : 'Shipping'}</span>
+              <span>{!hasLocalItems ? 'Calculated at checkout' : effectiveDeliveryFee === 0 ? <span className="text-primary font-semibold">Free</span> : <span>from $3.99</span>}</span>
             </div>
+            {hasLocalItems && hasShippedItems && <div className="flex justify-between text-xs text-foreground/60"><span>Merchandise shipping</span><span>Calculated at checkout</span></div>}
             {meetsMinimum && <div className="flex justify-between text-sm font-bold text-foreground pt-1 border-t border-border/30">
               <span>Total</span>
               <span>${subtotal.toFixed(2)}+</span>
             </div>}
           </div>
           {/* Health Advisory Note */}
-          {meetsMinimum && <div className="text-[10px] text-foreground/60 leading-relaxed py-2 border-t border-border/20 pt-2">
+          {hasBeverages && meetsMinimum && <div className="text-[10px] text-foreground/60 leading-relaxed py-2 border-t border-border/20 pt-2">
             If pregnant, nursing, immunocompromised, elderly, purchasing for a child, or managing a medical condition, consult your healthcare provider.
           </div>}
           <Button

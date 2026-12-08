@@ -1,0 +1,16 @@
+{
+  "excluded_browser_packages": [
+    "braces",
+    "micromatch",
+    "chokidar",
+    "fast-glob",
+    "find-yarn-workspace-root",
+    "patch-package",
+    "tailwindcss",
+    "tailwindcss-animate",
+    "@grpc/grpc-js",
+    "@firebase/firestore",
+    "@firebase/firestore-compat",
+    "firebase"
+  ]
+}

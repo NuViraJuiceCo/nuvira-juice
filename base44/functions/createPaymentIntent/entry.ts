@@ -296,6 +296,7 @@ function sanitizeGuestConfirmationOrder(order) {
       price: Number(item?.price || 0),
       quantity: Number(item?.quantity || 0),
     })) : [],
+    ...(order.shipped_goods ? {shipped_goods: order.shipped_goods, delivery_fee: Number(order.delivery_fee || 0)} : {}),
     total: Number(order.total || 0),
     status: order.status,
     payment_status: order.payment_status,
@@ -855,6 +856,43 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const submittedRequestBody = await req.json();
     const authenticatedUser = await base44.auth.me().catch(() => null);
+    const hasMerch = Array.isArray(submittedRequestBody?.items) && submittedRequestBody.items.some(
+      item => String(item?.product_id || '').startsWith('printify:')
+    );
+    const mixedCheckout = hasMerch && submittedRequestBody.bag_version === 1 &&
+      submittedRequestBody.items.some(item => !String(item?.product_id || '').startsWith('printify:')) &&
+      (!submittedRequestBody.mode || submittedRequestBody.mode === 'prepare_route_review');
+    if ((hasMerch && !mixedCheckout) || ['preview_merch_subtotal','preview_merch_delivery'].includes(submittedRequestBody?.mode)) {
+      const headers = { 'Cache-Control': 'private, no-store' };
+      if (!['preview_merch_subtotal','preview_merch_delivery'].includes(submittedRequestBody.mode)) {
+        return Response.json({ error: 'Merchandise checkout is awaiting shipping and tax verification.' }, { status: 409, headers });
+      }
+      try {
+        const { merchSubtotal } = await import('../../shared/merchCatalog.mjs');
+        const quote = merchSubtotal(authenticatedUser, submittedRequestBody.items);
+        if (submittedRequestBody.mode === 'preview_merch_delivery') {
+          const host = String(Deno.env.get('SHOPIFY_STORE_URL') || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+          const token = Deno.env.get('SHOPIFY_API_TOKEN');
+          if (!token || !['nuvira-juice-company.myshopify.com', 'j01hk0-yw.myshopify.com'].includes(host))
+            throw new Error('NuVira Shopify connection unavailable');
+          const { quoteMerchDelivery } = await import('./merchDeliveryQuote.mjs');
+          const delivered = await quoteMerchDelivery(quote, submittedRequestBody.destination, async (query, variables) => {
+            const response = await fetch(`https://${host}/admin/api/2026-07/graphql.json`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': token },
+              body: JSON.stringify({query, variables}), signal: AbortSignal.timeout(10000)
+            });
+            if (!response.ok) throw new Error('Shopify unavailable');
+            const payload = await response.json();
+            if (payload.errors?.length || !payload.data) throw new Error('Shopify quote unavailable');
+            return payload.data;
+          });
+          return Response.json({quote: delivered, preview_only: true}, {headers});
+        }
+        return Response.json({ quote, preview_only: true }, { headers });
+      } catch {
+        return Response.json({ error: 'Check your merchandise selection and quantity.' }, { status: 400, headers });
+      }
+    }
     const sandboxRequested = submittedRequestBody?.internal_sandbox_checkout === true;
     const sandboxTestId = String(submittedRequestBody?.sandbox_test_id || '').trim();
     const internalSandboxCheckout = sandboxRequested
@@ -929,6 +967,13 @@ Deno.serve(async (req) => {
       ? normalizeCheckoutProviderSandboxRequest(submittedRequestBody, sandboxTestId)
       : submittedRequestBody;
 
+    const shippedLines = mixedCheckout ? requestBody.items.filter(item=>String(item.product_id).startsWith('printify:')) : [];
+    if (mixedCheckout) {
+      if (!internalSandboxCheckout && Deno.env.get('MERCH_PAYMENTS_ENABLED') !== 'true') {
+        return Response.json({error:'Merchandise payments are currently unavailable.'},{status:503});
+      }
+      requestBody.items = requestBody.items.filter(item=>!String(item.product_id).startsWith('printify:'));
+    }
     const {
       mode, discount_code, eligible_subtotal,
       items, delivery_fee,
@@ -1438,10 +1483,25 @@ Deno.serve(async (req) => {
     const discountCodes = [
       promotion.code,
     ].filter(Boolean);
-    const effectiveTotal = Math.max(
+    let shipped = null;
+    if (mixedCheckout) {
+      const {merchSubtotal} = await import('../../shared/merchCatalog.mjs');
+      const {merchShopifyClient} = await import('../../shared/merchShopify.ts');
+      const {prepareMerchDelivery} = await import('./merchDeliveryQuote.mjs');
+      const graphql = await merchShopifyClient();
+      const destination = {address1:normalizedAddress.line1,address2:normalizedAddress.line2,city:normalizedAddress.city,
+        provinceCode:normalizedAddress.state,zip:normalizedAddress.postalCode,countryCode:'US',
+        firstName:checkoutFirstName,lastName:checkoutLastName};
+      const {quote,draftInput} = await prepareMerchDelivery(merchSubtotal(internalSandboxCheckout ? null : authenticatedUser,shippedLines),destination,graphql);
+      if (requestBody.expected_shipped_cents !== quote.totalCents) {
+        return Response.json({error:'Shipping or pricing changed. Review the updated bag total.'},{status:409});
+      }
+      shipped = {graphql,quote,draftInput};
+    }
+    const effectiveTotal = Math.round(100 * (Math.max(
       0,
       merchandiseTotalBeforePromotion - appliedCheckoutCodeDiscount
-    ) + effectiveDeliveryFee;
+    ) + effectiveDeliveryFee + (shipped?.quote.totalCents || 0)/100)) / 100;
 
     // The provider requires identical parameters for an idempotent retry. A
     // fresh timestamp-based order number made every later retry incompatible.
@@ -1541,6 +1601,7 @@ Deno.serve(async (req) => {
     // the first persisted CheckoutSession remains the authoritative snapshot.
     const checkoutContextHash = await sha256Hex(JSON.stringify({
       version: 1, items: normalizedItems, subtotal: authoritativeSubtotal,
+      ...(shipped ? {shipped:shipped.quote} : {}),
       total: effectiveTotal, delivery_fee: effectiveDeliveryFee,
       customer_email: normalizedCustomerEmail, customer_name, phone: normalizedPhone,
       address: normalizedAddress, fulfillment_type: fulfillment_type || 'delivery',
@@ -1626,6 +1687,13 @@ Deno.serve(async (req) => {
       delete intentMetadata.meta_capi_test_enabled;
     }
 
+    if (shipped) {
+      const {prepareMerchDraft} = await import('../../shared/merchDraft.ts');
+      const draft = await prepareMerchDraft({graphql:shipped.graphql,sandbox:internalSandboxCheckout,attempt:checkout_idempotency_key,
+        owner:authenticatedUser?.id || null,email:normalizedCustomerEmail,draftInput:shipped.draftInput,totalCents:shipped.quote.totalCents});
+      intentMetadata.shipped_goods = [draft.id,draft.tag,shipped.quote.totalCents].join('|');
+      if (!internalSandboxCheckout) delete intentMetadata.sandbox_test_id;
+    }
     if (Object.keys(intentMetadata).length > 50) {
       throw new Error('CHECKOUT_PROVIDER_METADATA_LIMIT_EXCEEDED');
     }
@@ -1849,6 +1917,7 @@ Deno.serve(async (req) => {
         customer_email:           normalizedCustomerEmail,
         customer_name,
         items: normalizedItems,
+        ...(shipped ? {shipped_goods: shipped.quote} : {}),
         subtotal:                 authoritativeSubtotal,
         delivery_fee:             effectiveDeliveryFee,
         total:                    effectiveTotal,
@@ -1958,6 +2027,7 @@ Deno.serve(async (req) => {
           address_postal_code: normalizedAddress.postalCode,
           address_country: 'US',
           items: normalizedItems, subtotal: authoritativeSubtotal,
+          ...(shipped ? {shipped_goods:shipped.quote} : {}),
           delivery_fee:              effectiveDeliveryFee,
           total:                     effectiveTotal,
           fulfillment_type:          fulfillment_type || 'delivery',
@@ -2200,6 +2270,7 @@ Deno.serve(async (req) => {
     }
     return Response.json({
       ...reviewResult,
+      ...(shipped ? {shippedGoods:shipped.quote} : {}),
       clientSecret:         paymentIntent.client_secret,
       paymentIntentId:      paymentIntent.id,
       publishableKey:       internalSandboxCheckout

@@ -186,7 +186,7 @@ assert.match(header, /preloadPublicNavigation/);
 assert.match(header, /preloadMemberNavigation/);
 assert.match(header, /navigationIntent\('\/account', Boolean\(user\?\.email\)\)/);
 assert.match(header, /navigationIntent\('\/rewards', Boolean\(user\?\.email\)\)/);
-for (const label of ['Shop Juices', 'Programs', 'Rewards', 'Our Story', 'Events & Catering']) {
+for (const label of ['Shop', 'Programs', 'Rewards', 'Our Story', 'Events & Catering']) {
   assert.ok(header.includes(`label: '${label}'`), `Title Case navigation: ${label}`);
 }
 let headerUser = null;
@@ -235,7 +235,7 @@ for (const user of [null, { email: 'member@example.test' }, { email: 'admin@exam
     const element = Header();
     const mainNav = findHeaderElement(element, item => item.props?.['aria-label'] === 'Main navigation');
     const links = React.Children.toArray(mainNav.props.children);
-    assert.deepEqual(links.map(link => link.props.children), ['Shop Juices', 'Programs', 'Rewards', 'Our Story', 'Events & Catering']);
+    assert.deepEqual(links.map(link => link.props.children), ['Shop', 'Programs', 'Rewards', 'Our Story', 'Events & Catering']);
     const rewardsLink = links[2];
     assert.equal(rewardsLink.props.to, '/rewards');
     assert.equal(rewardsLink.props['aria-current'], path === '/rewards' ? 'page' : undefined);

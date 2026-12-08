@@ -10,6 +10,14 @@ const useBase44Plugin = process.env.DISABLE_BASE44_VITE_PLUGIN !== 'true';
 // https://vite.dev/config/
 export default defineConfig({
   logLevel: 'error', // Suppress warnings, only show errors
+  server: {
+    proxy: process.env.VITE_BASE44_APP_BASE_URL ? {
+      '^/api/functions/getCustomerAccountDashboardData$': {
+        target: process.env.VITE_BASE44_APP_BASE_URL,
+        changeOrigin: true,
+      },
+    } : {},
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

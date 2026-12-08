@@ -66,3 +66,28 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
 }
+
+// Forward links delivered to a scene through the same Capacitor and delivery
+// handlers used by app-delegate launches on earlier iOS versions.
+final class NuViraSceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        (UIApplication.shared.delegate as? AppDelegate)?.window = window
+        self.scene(scene, openURLContexts: options.urlContexts)
+        for activity in options.userActivities { self.scene(scene, continue: activity) }
+    }
+
+    func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
+        guard let delegate = UIApplication.shared.delegate as? AppDelegate else { return }
+        for context in contexts {
+            var options: [UIApplication.OpenURLOptionsKey: Any] = [.openInPlace: context.options.openInPlace]
+            if let source = context.options.sourceApplication { options[.sourceApplication] = source }
+            _ = delegate.application(.shared, open: context.url, options: options)
+        }
+    }
+
+    func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+        _ = (UIApplication.shared.delegate as? AppDelegate)?.application(.shared, continue: userActivity) { _ in }
+    }
+}
