@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
@@ -137,7 +138,7 @@ export default function AccountSettings() {
   const content = (
     <>
       {!desktop && <div className="flex items-center gap-3 px-4 py-3 border-b border-border/40">
-        <button onClick={() => navigate(-1)} aria-label="Go back" className="w-11 h-11 flex items-center justify-center -ml-2 active:bg-secondary rounded-lg transition-colors">
+        <button onClick={() => customerBack(navigate, '/account')} aria-label="Go back" className="w-11 h-11 flex items-center justify-center -ml-2 active:bg-secondary rounded-lg transition-colors">
           <ArrowLeft className="w-5 h-5 text-foreground" />
         </button>
         <h1 className="font-heading text-lg font-bold">Settings</h1>

@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import {isPrintifyLine} from '@/lib/bagFulfillment';
 import React, { useState, useEffect } from 'react';
 import SEO from '@/components/SEO';
@@ -199,7 +200,7 @@ function CartContent() {
   return (
     <div className="nv-cart-page nv-purchase-theme" data-desktop-checkout={desktop ? 'true' : undefined}>
       <div className="nv-cart-header">
-        <PurchaseHeader desktop={desktop} onBack={() => navigate('/shop')} backLabel="Back to shop"
+        <PurchaseHeader desktop={desktop} onBack={() => customerBack(navigate, '/shop', true)} backLabel="Back to shop"
           title="Your bag" description="Review your items before checkout." />
       </div>
       <div className="nv-cart-content space-y-3">

@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React from 'react';
 import { availableCreditBalance } from '@/lib/creditBalance';
 import { useNavigate, Link } from 'react-router-dom';
@@ -114,7 +115,7 @@ export default function ReturnReward() {
         <div className="relative px-5 pb-10">
           <button
             aria-label="Go back"
-            onClick={() => navigate(-1)}
+            onClick={() => customerBack(navigate, '/rewards')}
             className="w-9 h-9 bg-white/15 backdrop-blur-sm rounded-full flex items-center justify-center mb-6"
           >
             <ArrowLeft className="w-4 h-4 text-white" />

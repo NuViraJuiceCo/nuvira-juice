@@ -1,3 +1,4 @@
+import CustomerBackLink from '@/components/layout/CustomerBackLink';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Clock, ShoppingBag } from 'lucide-react';
@@ -11,11 +12,11 @@ export default function Subscribe() {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border/40 flex items-center gap-3 px-4 py-3">
-        <Link to="/account">
+        <CustomerBackLink to="/account">
           <button type="button" aria-label="Go back" className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors">
             <ArrowLeft className="w-4 h-4" />
           </button>
-        </Link>
+        </CustomerBackLink>
         <span className="font-heading text-base font-semibold">Subscribe & Save</span>
       </div>
 

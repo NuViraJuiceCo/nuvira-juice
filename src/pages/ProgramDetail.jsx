@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
@@ -327,7 +328,7 @@ export default function ProgramDetail() {
       >
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => customerBack(navigate, '/#programs')}
           className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors"
           aria-label="Go back"
         >

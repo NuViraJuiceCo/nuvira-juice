@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import SEO from '@/components/SEO';
@@ -380,7 +381,7 @@ export default function ProductDetail() {
       />
 
       <div className="hidden md:flex items-center gap-2 px-6 pt-5 pb-3">
-        <button onClick={() => navigate(-1)} className="inline-flex min-h-11 min-w-11 items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors">
+        <button onClick={() => customerBack(navigate, '/shop')} className="inline-flex min-h-11 min-w-11 items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back
         </button>
       </div>
@@ -423,7 +424,7 @@ export default function ProductDetail() {
             )}
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/55 via-black/12 to-transparent pointer-events-none" />
             <button
-              onClick={() => navigate(-1)}
+              onClick={() => customerBack(navigate, '/shop')}
               className="md:hidden absolute left-4 w-11 h-11 bg-card/90 text-foreground backdrop-blur-md rounded-full flex items-center justify-center shadow-lg"
               style={{ top: 'max(1rem, env(safe-area-inset-top))' }}
               aria-label="Go back"

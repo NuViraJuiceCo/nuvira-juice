@@ -1,5 +1,7 @@
+import CustomerBackLink from '@/components/layout/CustomerBackLink';
+import { customerBack } from '@/lib/customerBackNavigation';
 import React, {useEffect, useRef, useState} from 'react';
-import {Link, useNavigate} from 'react-router-dom';
+import { useNavigate} from 'react-router-dom';
 import useDesktopStorefront from '@/hooks/useDesktopStorefront';
 import PurchaseHeader from './PurchaseHeader';
 import './checkout-experience.css';
@@ -70,9 +72,9 @@ export default function ShippedGoodsCheckout({items, user, onPaid}) {
     <div className="ship-wrap">
       {desktop ? <>
       <header className="ship-brand"><img src={BRAND_IMAGES.wordmark} alt="NuVira Juice Company" /><span><LockKeyhole size={15} /> Secure checkout</span></header>
-      <Link className="ship-back" to="/cart"><ArrowLeft size={16} /> Back to bag</Link>
+      <CustomerBackLink className="ship-back" to="/cart"><ArrowLeft size={16} /> Back to bag</CustomerBackLink>
       <h1>Checkout</h1>
-      </> : <PurchaseHeader onBack={() => navigate('/cart')} disabled={busy} backLabel="Back to cart"
+      </> : <PurchaseHeader onBack={() => customerBack(navigate, '/cart', true)} disabled={busy} backLabel="Back to cart"
         title="Checkout" description="Shipping and payment for your merchandise." />}
       <div className="ship-layout">
         <aside className="ship-summary" aria-label="Order summary">

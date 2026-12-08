@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React from 'react';
 import SEO from '@/components/SEO';
 import { useNavigate } from 'react-router-dom';
@@ -76,7 +77,7 @@ export default function Connect() {
       <SEO title="Connect With Us" description="Follow NuVira Juice Co on Instagram, TikTok, and Facebook. Fresh content, drops, events & STL community vibes." />
       {/* Header */}
       <div className="flex items-center gap-3 px-4 pt-4 pb-3">
-        <button type="button" aria-label="Go back" onClick={() => navigate(-1)} className="w-9 h-9 bg-secondary rounded-full flex items-center justify-center">
+        <button type="button" aria-label="Go back" onClick={() => customerBack(navigate, '/account')} className="w-9 h-9 bg-secondary rounded-full flex items-center justify-center">
           <ArrowLeft className="w-4 h-4" />
         </button>
         <h1 className="font-heading text-xl font-bold">Connect With Us</h1>

@@ -1,3 +1,4 @@
+import CustomerBackLink from '@/components/layout/CustomerBackLink';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, Pause, SkipForward, Plus, CreditCard, XCircle, Info } from 'lucide-react';
@@ -256,11 +257,11 @@ export default function SubscriptionManagement() {
     <div className="min-h-screen bg-background pb-8">
       {/* Header with safe-area top padding */}
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border/40 flex items-center gap-3 px-4 py-3" style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}>
-        <Link to="/account">
+        <CustomerBackLink to="/account">
           <button type="button" aria-label="Go back" className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors">
             <ArrowLeft className="w-4 h-4" />
           </button>
-        </Link>
+        </CustomerBackLink>
         <span className="font-heading text-base font-semibold">My Subscriptions</span>
       </div>
 

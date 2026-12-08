@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -70,7 +71,7 @@ export default function Partner() {
     <div className="nv-partner-page min-h-screen bg-background pb-10">
       {/* Header */}
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border/40 flex items-center gap-3 px-4 py-3">
-        <button onClick={() => navigate(-1)} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors">
+        <button onClick={() => customerBack(navigate, '/account')} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors">
           <ArrowLeft className="w-4 h-4" />
         </button>
         <span className="font-heading text-base font-semibold">Partner With Us</span>

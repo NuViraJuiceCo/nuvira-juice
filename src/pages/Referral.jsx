@@ -1,6 +1,6 @@
+import CustomerBackLink from '@/components/layout/CustomerBackLink';
 import React, { useState } from 'react';
 import SEO from '@/components/SEO';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Gift, Copy, Share2, Users, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -82,11 +82,11 @@ export default function Referral() {
       <SEO title="Refer & Earn" description={REFERRAL_OFFER.summary} />
       {/* Header */}
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border/40 flex items-center gap-3 px-4 py-3">
-        <Link to="/account">
+        <CustomerBackLink to="/account">
           <button aria-label="Back to account" className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors">
             <ArrowLeft className="w-4 h-4" />
           </button>
-        </Link>
+        </CustomerBackLink>
         <span className="font-heading text-base font-semibold">Refer & Earn</span>
       </div>
 

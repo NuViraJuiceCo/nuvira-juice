@@ -75,6 +75,7 @@ const harnesses = [
   'scripts/migration/run-public-catalog-freshness-tests.mjs',
   'scripts/migration/run-product-detail-catalog-reuse-tests.mjs',
   'scripts/migration/run-website-image-delivery-tests.mjs',
+  'tests/customer-back.test.mjs',
   'scripts/migration/run-customer-dashboard-cache-tests.mjs',
   'scripts/migration/run-customer-dashboard-invalidation-tests.mjs',
   'scripts/migration/run-dashboard-parallel-reads-tests.mjs',

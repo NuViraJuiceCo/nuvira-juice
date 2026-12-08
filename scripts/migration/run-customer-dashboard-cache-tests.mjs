@@ -61,6 +61,7 @@ function subscriptionText({ rows = [], loading = false, error = false } = {}) {
     useState: value => [value, noop], useEffect: noop, useRef: value => ({ current: value }),
   };
   const imports = {
+    '@/components/layout/CustomerBackLink': { default: noop },
     '@/components/CustomerDialog': { default: noop },
     react: { ...react, default: react },
     '@/api/base44Client': { base44: {} },

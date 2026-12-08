@@ -1,3 +1,4 @@
+import CustomerBackLink from '@/components/layout/CustomerBackLink';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Calendar, CheckCircle2, GlassWater, Leaf, MapPin, Truck } from 'lucide-react';
@@ -549,13 +550,13 @@ export default function LocalSeoLanding({ pageKey }) {
 
       <header className="safe-area-top sticky top-0 z-20 border-b border-border/50 bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-          <Link
+          <CustomerBackLink
             to="/shop"
             aria-label="Back to shop"
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-border/60 bg-card text-foreground transition-colors hover:bg-muted"
           >
             <ArrowLeft className="h-4 w-4" />
-          </Link>
+          </CustomerBackLink>
           <div className="min-w-0 flex-1">
             <p className="truncate font-heading text-base font-semibold leading-tight">NuVira Local</p>
             <p className="truncate text-[11px] font-semibold uppercase text-muted-foreground">{isDeliveryShopping ? 'Cold-pressed juice · Local delivery' : 'Fresh juice, delivery, and events'}</p>
