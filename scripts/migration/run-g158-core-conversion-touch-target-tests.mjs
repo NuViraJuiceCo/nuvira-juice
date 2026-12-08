@@ -23,8 +23,8 @@ const tests = [
   }],
   ['empty-cart action uses one accessible 44px control', () => {
     const source = read('src/pages/Cart.jsx');
-    assert.match(source, /<Button asChild className="h-11 min-h-11 rounded-full px-6 nuvira-gradient-button">[\s\S]{0,100}<Link to="\/shop">Browse Juices<\/Link>/);
-    assert.doesNotMatch(source, /<Link to="\/shop">\s*<Button[^>]*>Browse Juices/);
+    assert.match(source, /<Button asChild className="h-11 min-h-11 rounded-full px-6 nuvira-gradient-button">[\s\S]{0,100}<Link to="\/shop">Browse the shop<\/Link>/);
+    assert.doesNotMatch(source, /<Link to="\/shop">\s*<Button[^>]*>Browse the shop/);
   }],
 ];
 
