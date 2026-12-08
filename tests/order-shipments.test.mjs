@@ -24,3 +24,22 @@ test('mixed shipments progress independently from local juice and the stocked to
   assert.equal(isCustomerOrderClosed({ ...order, shipped_goods: { ...order.shipped_goods, shipment_status: 'delivered' } }), true);
   assert.equal(isCustomerOrderClosed({ items, status: 'delivered' }), true);
 });
+
+test('imported size-first variants use the purchased color photo', async () => {
+  const { default: catalog } = await import('../src/lib/merch-products.json', { with: { type: 'json' } });
+  const product = catalog.find(p => p.name === 'Micro-Rib Baby Tee');
+  const natural = product.variants.find(v => v.size === 'S' && v.color === 'Solid Natural Blend');
+  const shipment = orderShipments({items: [{title: product.name, size: 'S / Solid Natural Blend'}]});
+  assert.equal(shipment.merch[0].photo, natural.image);
+});
+
+test('a locally stocked tote has neutral pickup and delivery wording', async () => {
+  const { getCustomerOrderJourney } = await import('../src/lib/customer-order-journey.js');
+  const order = {items: [{title: 'Large NuVira Tote Bag'}], shipped_goods: {items: [{title: 'Logo Tee'}]}};
+  const { localTotesOnly } = orderShipments(order);
+  assert.ok(localTotesOnly);
+  for (const fulfillmentType of ['pickup', 'delivery']) {
+    const journey = getCustomerOrderJourney({status:'pending', fulfillmentType, localTotesOnly});
+    assert.doesNotMatch(JSON.stringify([journey.statusLabel, journey.statusDescription, ...journey.stages.map(s => s.label + s.description)]), /juice|fresh|bottl|pressing/i);
+  }
+});

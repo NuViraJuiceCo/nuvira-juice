@@ -217,6 +217,7 @@ function OrderTrackerContent() {
     status: currentStatus,
     fulfillmentType: trackerFulfillmentType,
     fallbackLabel: detail?.customer_visible_status,
+    localTotesOnly: shipment.localTotesOnly,
   });
 
   // Resolve customer name
@@ -480,7 +481,7 @@ function OrderTrackerContent() {
         ? etaData.eta_window
         : (displayOrder.assigned_delivery_date || displayOrder.estimated_delivery_date)
           ? formatLocalDate(displayOrder.assigned_delivery_date || displayOrder.estimated_delivery_date)
-          : displayOrder.delivery_window_label || 'Next fresh batch';
+          : (shipment.localTotesOnly ? 'Timing to be confirmed' : displayOrder.delivery_window_label || 'Next fresh batch');
   const fulfillmentMomentLabelTitle = journey.normalizedStatus === 'delivered'
     ? 'Delivered on'
     : journey.normalizedStatus === 'picked_up'
@@ -538,7 +539,7 @@ function OrderTrackerContent() {
       <section className={`mx-auto w-[calc(100%-2rem)] max-w-5xl rounded-2xl border border-[#1d4635] bg-[#0b1d16] p-5 shadow-[0_20px_50px_rgba(0,0,0,0.24)] sm:p-6 ${isOnRoute ? 'mt-4' : '-mt-6'}`}>
         <div className="flex items-end justify-between gap-3 mb-5">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-200/55">{shipment.merch.length ? 'Local juice order' : 'Freshness journey'}</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-200/55">{shipment.localTotesOnly ? 'Local tote order' : shipment.merch.length ? 'Local juice order' : 'Freshness journey'}</p>
             <p className="mt-0.5 font-heading text-xl font-bold text-white">
               {currentIndex >= 0 ? `Step ${currentIndex + 1} of ${stages.length}` : 'Processing your order'}
             </p>
@@ -630,8 +631,8 @@ function OrderTrackerContent() {
                       <p className="text-sm font-semibold">{stage.label}</p>
                       <p className="shrink-0 text-[10px] text-emerald-50/40">{timestamp || (stage.state === 'current' ? 'Current' : 'Completed')}</p>
                     </div>
-                    {(event?.message || stage.state === 'current') && (
-                      <p className="mt-0.5 text-xs text-emerald-50/50">{event?.message || journey.statusDescription}</p>
+                    {((!shipment.localTotesOnly && event?.message) || stage.state === 'current') && (
+                      <p className="mt-0.5 text-xs text-emerald-50/50">{(!shipment.localTotesOnly && event?.message) || journey.statusDescription}</p>
                     )}
                   </div>
                 </div>
