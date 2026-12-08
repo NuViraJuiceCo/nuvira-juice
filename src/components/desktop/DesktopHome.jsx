@@ -90,7 +90,7 @@ export default function DesktopHome({ products, lastOrder, hasMember }) {
         </div>
       </section>
 
-      <section className="nv-brand-perks nv-brand-width"><div><p className="nv-brand-eyebrow">Stay Connected</p><h2>More From NuVira</h2></div><Link to="/rewards"><span>Rewards</span><p>Make every order count.</p><ArrowUpRight size={20} aria-hidden="true" /></Link><Link to="/return-reward"><span>Return + Reward</span><p>A fresh reason to return.</p><ArrowUpRight size={20} aria-hidden="true" /></Link><Link to="/shop?category=merch"><span>NuVira Goods</span><p>Take the good with you.</p><ArrowUpRight size={20} aria-hidden="true" /></Link></section>
+      <section className="nv-brand-perks nv-brand-width"><div><p className="nv-brand-eyebrow">Stay Connected</p><h2>More From NuVira</h2></div><Link to="/rewards"><span>Rewards</span><p>Make every order count.</p><ArrowUpRight size={20} aria-hidden="true" /></Link><Link to="/return-reward"><span>Return + Reward</span><p>A fresh reason to return.</p><ArrowUpRight size={20} aria-hidden="true" /></Link><Link to="/shop?category=apparel"><span>Apparel</span><p>Take the good with you.</p><ArrowUpRight size={20} aria-hidden="true" /></Link></section>
 
     </div>
   );

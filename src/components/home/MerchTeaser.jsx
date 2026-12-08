@@ -12,7 +12,7 @@ export default function MerchTeaser() {
       transition={{ delay: 0.25 }}
       className="nv-home-merch mx-5 mt-6"
     >
-      <Link to="/shop?category=merch">
+      <Link to="/product/large-nuvira-tote-bag.html">
         <div className="nv-home-merch-card relative bg-foreground rounded-2xl overflow-hidden flex min-h-[132px] items-stretch justify-between">
           <img
             src={BRAND_IMAGES.toteBag}
@@ -35,7 +35,7 @@ export default function MerchTeaser() {
             </div>
           </div>
           <div className="nv-home-merch-action relative z-10 flex items-end gap-1 p-5 text-primary-foreground/80">
-            <span className="text-xs font-medium">Preview</span>
+            <span className="text-xs font-medium">View tote</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </div>
         </div>

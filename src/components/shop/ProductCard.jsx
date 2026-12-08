@@ -129,7 +129,7 @@ export default function ProductCard({ product, compact = false }) {
     >
       <div className="relative aspect-square overflow-hidden bg-secondary/50">
         {cardImage ? (
-          <ProductPhoto product={product} thumbnail src={cardImage} alt="" className="relative h-full w-full object-cover" width="400" height="400" loading="lazy" decoding="async" />
+          <ProductPhoto product={product} thumbnail src={cardImage} alt="" className="relative h-full w-full object-cover" style={cardImage === '/images/brand/nuvira-tote-bag.webp' ? { transform: 'scale(1.35)' } : undefined} width="400" height="400" loading="lazy" decoding="async" />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-5xl" aria-hidden="true">{fallbackIcon}</div>
         )}

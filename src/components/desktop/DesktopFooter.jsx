@@ -12,7 +12,7 @@ export default function DesktopFooter() {
           <p>Real. Living. Nutrition.</p>
           <span>Rooted in Wentzville, Missouri.<br />Made for your everyday.</span>
         </div>
-        <nav aria-label="Footer shop"><h2>Shop</h2><Link to="/shop">Juices & Shots</Link><Link to="/#programs">Juice Programs</Link><Link to="/shop?category=merch">NuVira Goods</Link><Link to="/rewards">Rewards</Link></nav>
+        <nav aria-label="Footer shop"><h2>Shop</h2><Link to="/shop">All products</Link><Link to="/#programs">Juice Programs</Link><Link to="/shop?category=apparel">Apparel</Link><Link to="/rewards">Rewards</Link></nav>
         <nav aria-label="Footer NuVira"><h2>NuVira</h2><Link to="/about">Our Story</Link><Link to="/why-nuvira">The NuVira Difference</Link><Link to="/events">In the Community</Link><Link to="/juice-catering-st-louis">Events & Catering</Link></nav>
         <nav aria-label="Footer customer care"><h2>Customer Care</h2><Link to="/delivery.html">Delivery & Service Areas</Link><Link to="/support">FAQs</Link><Link to="/contact">Contact Us <ArrowUpRight size={14} aria-hidden="true" /></Link><Link to="/account/orders">Your Orders</Link></nav>
       </div>

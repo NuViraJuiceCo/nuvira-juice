@@ -7,8 +7,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { motion } from 'framer-motion';
-import { GoodsCard, featuredGoods, matchesGoods } from '@/components/shop/MerchCollection';
-import Merch from './Merch';
+import { GoodsCard, featuredGoods, matchesGoods, department, prices } from '@/components/shop/MerchCollection';
 import ProductCard from '@/components/shop/ProductCard';
 import ProgramCards from '@/components/home/ProgramCards';
 import BrowserProgramDiscovery from '@/components/program/BrowserProgramDiscovery';
@@ -32,8 +31,10 @@ import { publicCatalogQueryOptions, PUBLIC_WEBSITE_PRODUCT_LIMIT } from '@/lib/p
 const ALL_CATEGORIES = [
   { key: 'all', label: 'All' },
   { key: 'juice', label: 'Juices' },
-  { key: 'merch', label: 'NuVira Goods' },
   { key: 'shot', label: 'Wellness Shots' },
+  { key: 'apparel', label: 'Apparel' },
+  { key: 'headwear', label: 'Headwear' },
+  { key: 'accessories', label: 'Accessories' },
   { key: 'bundle', label: 'Bundles' },
   { key: 'wellness_pack', label: 'Wellness' },
   { key: 'seasonal', label: 'Seasonal' },
@@ -41,7 +42,16 @@ const ALL_CATEGORIES = [
 
 export default function Shop({ seoActive = true }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const requestedCategory = searchParams.get('category') || (searchParams.get('filter') === 'merch' ? 'merch' : 'all');
+  const legacyDepartment = searchParams.get('goods')?.toLowerCase();
+  const requestedCategory = legacyDepartment || searchParams.get('category') || 'all';
+  const sortValue = searchParams.get('sort');
+  const sort = ['ascending', 'descending'].includes(sortValue) ? sortValue : 'featured';
+  function setSort(value) {
+    const next = new URLSearchParams(window.location.search);
+    if (value === 'featured') next.delete('sort');
+    else next.set('sort', value);
+    setSearchParams(next, { preventScrollReset: true });
+  }
   const category = ALL_CATEGORIES.some(item => item.key === requestedCategory) ? requestedCategory : 'all';
   const urlSearch = searchParams.get('q') || '';
   const [search, setSearchText] = useState(urlSearch);
@@ -60,7 +70,7 @@ export default function Shop({ seoActive = true }) {
   }
   function setCategory(value) {
     const next = new URLSearchParams(window.location.search);
-    for (const key of ['category', 'filter', 'goods', 'sort']) next.delete(key);
+    for (const key of ['category', 'filter', 'goods']) next.delete(key);
     if (value !== 'all') next.set('category', value);
     setSearchParams(next, { preventScrollReset: true });
   }
@@ -72,11 +82,10 @@ export default function Shop({ seoActive = true }) {
   const isNative = isNativeAppRuntime();
   const showWebsiteSeoLinks = seoActive && !isNativeAppRuntime() && category === 'all' && !search;
 
-  const filterParam = searchParams.get('filter');
-
-  const goodsMatches = category === 'all' && !filterParam
-    ? featuredGoods.filter(item => matchesGoods(item, search))
-    : [];
+  const filterParam = searchParams.get('filter') === 'merch' ? null : searchParams.get('filter');
+  const goodsMatches = useMemo(() => filterParam ? [] : featuredGoods.filter(item =>
+    (category === 'all' || department(item.name).toLowerCase() === category) && matchesGoods(item, search)
+  ), [category, filterParam, search]);
   const { data: products = [], isLoading, refetch } = useQuery({
     queryKey: ['products'],
     queryFn: async () => {
@@ -112,7 +121,7 @@ export default function Shop({ seoActive = true }) {
     if (category === 'seasonal') {
       result = result.filter(p => p.is_seasonal || p.category === 'seasonal');
     } else if (category !== 'all') {
-      result = result.filter(p => p.category === category);
+      result = result.filter(p => (p.category === 'merch' ? department(p.title).toLowerCase() : p.category) === category);
     }
 
     // Search
@@ -151,11 +160,22 @@ export default function Shop({ seoActive = true }) {
     return result;
   }, [products, bundles, category, search, filterParam]);
 
-  // Lead with the first shelf of drinks and keep the featured goods within reach.
-  const shopItems = [
-    ...filtered.slice(0, 4), ...goodsMatches.slice(0, 2),
-    ...filtered.slice(4), ...goodsMatches.slice(2),
-  ];
+  const shopItems = useMemo(() => {
+    const items = [];
+    for (let index = 0; index < Math.max(filtered.length, goodsMatches.length); index += 1) {
+      if (filtered[index]) items.push(filtered[index]);
+      if (goodsMatches[index]) items.push(goodsMatches[index]);
+    }
+    if (sort === 'featured') return items;
+    const amount = item => item.variants ? Math.min(...prices(item)) : Math.round(item.price * 100);
+    return items.sort((a, b) => {
+      const aPrice = amount(a);
+      const bPrice = amount(b);
+      if (!Number.isFinite(aPrice)) return Number.isFinite(bPrice) ? 1 : 0;
+      if (!Number.isFinite(bPrice)) return -1;
+      return sort === 'ascending' ? aPrice - bPrice : bPrice - aPrice;
+    });
+  }, [filtered, goodsMatches, sort]);
 
   useEffect(() => {
     const refreshMeasurement = () => setMeasurementRevision((value) => value + 1);
@@ -263,21 +283,22 @@ export default function Shop({ seoActive = true }) {
     <div className="storefront-shop pb-4">
       {seoActive && (
         <SEO
-          title="Shop Juices, Wellness Shots & NuVira Goods"
+          title="Shop Juices, Apparel & Accessories"
           description="Shop NuVira cold-pressed juices, wellness shots, apparel, and accessories. Get juices delivered locally and merchandise shipped to your door."
           canonicalPath="/shop"
           structuredData={shopStructuredData}
         />
       )}
-      {/* Header */}
-      <div className="storefront-shop-heading px-4 pb-3" style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}>
-        {seoActive ? (
-          <h1 className="font-heading text-xl font-bold">Shop</h1>
-        ) : (
-          <div className="font-heading text-xl font-bold" aria-hidden="true">Shop</div>
-        )}
-        <p className="text-xs text-muted-foreground">Cold-pressed juices, wellness shots, and NuVira Goods</p>
-      </div>
+      <header className="shop-title-banner">
+        <div className="shop-title-copy">
+          {seoActive ? <h1>Shop</h1> : <div className="shop-title" aria-hidden="true">Shop</div>}
+          <p>Cold-pressed juices, apparel and everyday essentials.</p>
+        </div>
+        <img src="/images/authentic-products/trio/trio-outdoor-bag.jpg"
+          srcSet="/images/website-performance-20261006/gallery/trio-outdoor-bag-384.webp 384w, /images/authentic-products/trio/trio-outdoor-bag.jpg 1200w"
+          sizes="(max-width: 680px) 40vw, (max-width: 1440px) 43vw, 600px"
+          alt="" width="1200" height="1800" fetchPriority="high" />
+      </header>
 
       {/* Search */}
       <div className="storefront-shop-search px-4 mb-3">
@@ -285,7 +306,7 @@ export default function Shop({ seoActive = true }) {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             aria-label="Search products"
-            placeholder="Search juices, bundles, merch..."
+            placeholder="Search products…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9 h-11 rounded-xl bg-secondary/50 border-0 text-base md:text-base"
@@ -294,11 +315,11 @@ export default function Shop({ seoActive = true }) {
       </div>
 
       {/* Categories — only show tabs that have products (except "all") */}
-      <div className="storefront-shop-filters flex gap-2 px-4 overflow-x-auto pb-3 no-scrollbar">
+      <div role="group" aria-label="Product category" className="storefront-shop-filters flex gap-2 px-4 overflow-x-auto pb-3 no-scrollbar">
         {ALL_CATEGORIES.filter(cat => {
-          if (cat.key === 'all' || cat.key === 'merch') return true;
+          if (cat.key === 'all' || featuredGoods.some(item => department(item.name).toLowerCase() === cat.key)) return true;
           if (cat.key === 'seasonal') return products.some(p => p.is_seasonal || p.category === 'seasonal');
-          return products.some(p => p.category === cat.key);
+          return products.some(p => (p.category === 'merch' ? department(p.title).toLowerCase() : p.category) === cat.key);
         }).map(cat => (
           <button
             key={cat.key}
@@ -317,7 +338,15 @@ export default function Shop({ seoActive = true }) {
 
       {/* Product Grid */}
       <div className="storefront-shop-results px-5">
-        {category === 'merch' ? <Merch search={search} /> : isLoading ? (
+        {!isLoading && shopItems.length > 0 && <div className="shop-result-order">
+          <span role="status">{shopItems.length} {shopItems.length === 1 ? 'product' : 'products'}</span>
+          <select aria-label="Sort products" value={sort} onChange={event => setSort(event.target.value)}>
+            <option value="featured">Featured</option>
+            <option value="ascending">Price: low to high</option>
+            <option value="descending">Price: high to low</option>
+          </select>
+        </div>}
+        {isLoading ? (
           <div className="storefront-product-grid grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-4">
             {[1,2,3,4].map(i => (
               <div key={i} className="bg-secondary/50 rounded-xl aspect-[3/4] animate-pulse" />
