@@ -565,8 +565,8 @@ function App() {
     <AppErrorBoundary>
       <AuthProvider>
         <Router>
-          <CustomerNavigationHistory />
           <AuthSessionQueries>
+            <CustomerNavigationHistory />
             <AuthenticatedApp />
             <AnalyticsConsent />
             <SonnerToaster position="top-center" richColors />

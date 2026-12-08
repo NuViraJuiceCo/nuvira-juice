@@ -1,3 +1,4 @@
+import CustomerBackLink from '@/components/layout/CustomerBackLink';
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
@@ -112,7 +113,7 @@ function Verify({ session, challenge, returnTo, onDone }) {
           </Button>
         )}
         <div className="text-center">
-          <a href={returnTo && returnTo !== "/" ? "/login?returnTo=" + encodeURIComponent(returnTo) : "/login"} className="text-sm text-muted-foreground hover:underline">Back to Login</a>
+          <CustomerBackLink to={returnTo && returnTo !== "/" ? "/login?returnTo=" + encodeURIComponent(returnTo) : "/login"} className="text-sm text-muted-foreground hover:underline">Back to Login</CustomerBackLink>
         </div>
       </div>
     </>

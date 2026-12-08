@@ -79,6 +79,8 @@ const submissions = [];
 function pageRuntime(name) {
   const scheduler = hooks();
   const imports = {
+    '@/components/layout/CustomerBackLink': { default: noop },
+    '@/lib/customerBackNavigation': { customerBack: noop },
     react: { ...scheduler.api, default: scheduler.api },
     'react-router-dom': { Link: noop, useNavigate: () => noop },
     'lucide-react': Object.fromEntries(['ArrowLeft', 'Mail', 'MapPin', 'Clock', 'Send',

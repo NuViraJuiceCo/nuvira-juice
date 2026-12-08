@@ -58,6 +58,7 @@ const motion = { div: ({ initial, animate, exit, transition, children, ...props 
   return React.createElement('div', props, children);
 } };
 const imports = {
+  '@/components/layout/CustomerBackLink': { default: ({ to, children, ...props }) => React.createElement('a', { href: to, ...props }, children) },
   '@/lib/orderShipments': orderShipments,
   '@/components/orders/MerchShipment': { default: noContent },
   '@/lib/referralOffer': { REFERRAL_OFFER },
