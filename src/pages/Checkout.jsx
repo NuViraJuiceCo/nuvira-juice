@@ -118,7 +118,7 @@ export default function Checkout() {
   if (receiptHandoff) return <p role="status">Payment received. Your receipt will arrive by email.</p>;
   if (items.length && items.every(isPrintifyLine)) return <ShippedGoodsCheckout
     key={JSON.stringify([user?.id, goodsRequestItems(items)])} user={user} items={items}
-    onPaid={()=>{toast.success('Payment received. Your receipt will arrive by email.');handoffToReceipt('/merch',{clearPurchasedCart: true});}}/>;
+    onPaid={()=>{toast.success('Payment received. Your receipt will arrive by email.');handoffToReceipt('/shop?category=merch',{clearPurchasedCart: true});}}/>;
   return <CheckoutFlow />;
 }
 

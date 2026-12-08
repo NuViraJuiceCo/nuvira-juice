@@ -62,6 +62,8 @@ function pageQueries(page, isNative, reads) {
     useRef: current => ({ current }),
   };
   const imports = {
+    './Merch': { default: noop },
+    '@/components/shop/MerchCollection': { GoodsCard: noop, featuredGoods: [] },
     '@/lib/program-catalog': { programCollectionSummary: () => '2 or 3 days' },
     react: { ...react, default: react },
     'framer-motion': { motion: new Proxy({}, { get: () => noop }), AnimatePresence: noop },

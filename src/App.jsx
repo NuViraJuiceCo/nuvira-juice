@@ -61,7 +61,12 @@ const SubscriptionManagement = React.lazy(() => import('@/pages/SubscriptionMana
 const About = React.lazy(() => import('@/pages/About'));
 const WhyNuVira = React.lazy(() => import('@/pages/WhyNuVira'));
 const Events = React.lazy(() => import('@/pages/Events'));
-const Merch = React.lazy(() => import('@/pages/Merch'));
+function GoodsShopRedirect() {
+  const { search, hash } = useLocation();
+  const params = new URLSearchParams(search);
+  params.set('category', 'merch');
+  return <Navigate replace to={{ pathname: '/shop', search: params.toString(), hash }} />;
+}
 const Subscribe = React.lazy(() => import('@/pages/Subscribe'));
 const Referral = React.lazy(() => import('@/pages/Referral'));
 const Rewards = React.lazy(() => import('@/pages/Rewards'));
@@ -410,7 +415,7 @@ const AuthenticatedApp = () => {
           <Route path="/about" element={<About />} />
           <Route path="/why-nuvira" element={<WhyNuVira />} />
           <Route path="/events" element={<Events />} />
-          <Route path="/merch" element={<Merch />} />
+          <Route path="/merch" element={<GoodsShopRedirect />} />
           <Route path="/subscribe" element={<Subscribe />} />
           <Route path="/referral" element={<Referral />} />
           <Route path="/rewards" element={<ProtectedRoute element={<Rewards />} user={user} />} />

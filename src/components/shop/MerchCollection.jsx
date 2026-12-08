@@ -52,7 +52,19 @@ export function GoodsCard({product, onAdd}) {
   </article>;
 }
 
-export default function MerchCollection({items = [], onAdd}) {
+export const featuredGoods = [
+  ...featuredOrder.map(name => products.find(product => product.name === name)).filter(Boolean),
+  ...products.filter(product => !featuredOrder.includes(product.name)),
+];
+export function matchesGoods(product, search) {
+  const terms = [
+    'NuVira Goods merch', department(product.name), product.name,
+    product.summary || product.legacy?.description, ...(product.variants || []).map(v => v.color),
+  ].join(' ').toLowerCase();
+  return search.trim().toLowerCase().split(/\s+/).every(word => terms.includes(word));
+}
+
+export default function MerchCollection({items = [], onAdd, search}) {
   const [params,setParams] = useSearchParams();
   const selected = departments.includes(params.get('goods')) ? params.get('goods') : departments[0];
   const sort = ['ascending','descending'].includes(params.get('sort')) ? params.get('sort') : 'featured';
@@ -64,19 +76,30 @@ export default function MerchCollection({items = [], onAdd}) {
   }
   const legacy = items.filter(item=>!products.some(product=>path(product)===item.path))
     .map(item=>({handle:item.id,name:item.name,image:item.image_url,legacy:item}));
-  const sorted = [...featuredOrder.map(name=>products.find(p=>p.name===name)).filter(Boolean),
-    ...products.filter(p=>!featuredOrder.includes(p.name)), ...legacy].filter(p=>selected===departments[0] || department(p.name)===selected);
+  const sorted = [...featuredGoods, ...legacy].filter(product =>
+    (selected === departments[0] || department(product.name) === selected) && matchesGoods(product, search)
+  );
   if (sort !== 'featured') sorted.sort((a,b)=>(sort==='ascending'?1:-1)*(Math.min(...prices(a))-Math.min(...prices(b))));
   const hero = products.find(p=>p.name==='Logo Crewneck');
   const selectedCover = cover(hero);
   return <div className="goods-store">
-    <header className="goods-hero"><div className="goods-hero-copy"><h1>NuVira<br/><em>Goods</em></h1><p>Apparel and everyday essentials from our juice company.</p></div>
-      <Link className="goods-feature" to={path(hero,selectedCover)}><img {...merchImageProps(selectedCover.image, [400, 640, 960, 1440], '(max-width: 680px) 100vw, 50vw')} alt={'Logo Crewneck in '+selectedCover.color} width="720" height="720" fetchPriority="high"/><span>Shop crewneck <ArrowRight size={18}/></span></Link>
-    </header>
+    {!search.trim() && selected === departments[0] && sort === 'featured' && (
+      <Link className="shop-goods-feature" to={path(hero, selectedCover)}>
+        <div><h2>{hero.name}</h2><p>{selectedCover.color}</p><span>Shop crewneck <ArrowRight size={16} aria-hidden="true" /></span></div>
+        <div className="shop-goods-feature-photo"><img {...merchImageProps(selectedCover.image, [240, 400, 640], '(max-width: 680px) 42vw, 300px')} alt="" width="720" height="720" /></div>
+      </Link>
+    )}
     <section className="goods-catalog" aria-label="Shop NuVira goods"><h2 className="sr-only">Shop the collection</h2><div className="goods-tools">
       <div role="group" aria-label="Product category" className="goods-filters">{departments.map(name=><button key={name} aria-pressed={selected===name} onClick={()=>select('goods',name,departments[0])}>{name}</button>)}</div>
       <div className="goods-order"><span className="goods-count" aria-live="polite">{sorted.length} products</span><select aria-label="Sort products" value={sort} onChange={e=>select('sort',e.target.value,'featured')}><option value="featured">Featured</option><option value="ascending">Price: low to high</option><option value="descending">Price: high to low</option></select></div>
     </div>
-    <div className="goods-grid">{sorted.map(product=><GoodsCard key={product.handle} product={product} onAdd={onAdd}/>)}</div></section>
+    <div className="storefront-product-grid grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-4">{sorted.map(product=><GoodsCard key={product.handle} product={product} onAdd={onAdd}/>)}</div>
+    {!sorted.length && <div role="status" className="py-10 text-center"><p className="font-semibold">No matching goods</p><button className="min-h-11 underline" onClick={() => {
+      const next = new URLSearchParams(params);
+      next.delete('q');
+      next.delete('goods');
+      setParams(next, { replace: true, preventScrollReset: true });
+    }}>See all goods</button></div>}
+    </section>
   </div>;
 }

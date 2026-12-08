@@ -160,7 +160,9 @@ assert.equal(findHeaderElement(Goods({ items: [{ ...sampleGoods, is_available: f
 assert.match(renderToStaticMarkup(React.createElement(Goods, { items: [], loadingItems: true })), /role="status"/);
 assert.match(renderToStaticMarkup(React.createElement(Goods, { items: [], email: '', onEmail: empty })), /type="email"[^>]*required/);
 assert.match(renderToStaticMarkup(React.createElement(Goods, { items: [], submitted: true })), /You are on the list/);
-for (const page of ['Delivery', 'Merch', 'WhyNuVira']) {
+assert.match(read('src/pages/Shop.jsx'), /category === 'merch' \? <Merch search=\{search\}/);
+assert.match(read('src/App.jsx'), /path="\/merch" element=\{<GoodsShopRedirect/);
+for (const page of ['Delivery', 'WhyNuVira']) {
   assert.match(read(`src/pages/${page}.jsx`), /const desktopWebsite = useDesktopStorefront\(\)/);
   assert.match(read(`src/pages/${page}.jsx`), /if \(desktopWebsite\) return/);
 }
