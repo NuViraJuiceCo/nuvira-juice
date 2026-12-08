@@ -102,7 +102,7 @@ function OrderHistoryContent() {
     <PullToRefresh onRefresh={refetch}>
     <div className="pb-4">
       <div className="flex items-center gap-3 px-4 pb-3" style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}>
-        <button type="button" aria-label="Back to account" onClick={() => state?.fromAccount ? navigate(-1) : navigate('/account', { replace: true })} className="w-9 h-9 bg-secondary rounded-full flex items-center justify-center">
+        <button type="button" aria-label="Go back" onClick={() => window.history.state?.idx > 0 && !state?.returnToAccount ? navigate(-1) : navigate('/account', { replace: true })} className="w-9 h-9 bg-secondary rounded-full flex items-center justify-center">
           <ArrowLeft className="w-4 h-4" />
         </button>
         <h1 className="font-heading text-xl font-bold">Orders</h1>

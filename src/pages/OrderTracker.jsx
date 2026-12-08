@@ -159,7 +159,7 @@ function OrderTrackerContent() {
   const { state } = useLocation();
   function returnToOrders() {
     if (state?.fromOrderHistory) navigate(-1);
-    else navigate('/account/orders', { replace: true });
+    else navigate('/account/orders', { replace: true, state: { returnToAccount: true } });
   }
   const { user } = useAuth();
 
