@@ -65,6 +65,8 @@ const staticPageImports = {
   '@/components/SEO': { default: () => null },
   '@/components/ui/button': { Button: ({ variant, children, ...props }) => React.createElement('button', props, children) },
 };
+staticPageImports['@/lib/customerBackNavigation'] = load('src/lib/customerBackNavigation.js', {});
+staticPageImports['@/components/layout/CustomerBackLink'] = load('src/components/layout/CustomerBackLink.jsx', staticPageImports);
 for (const [file, heading] of [
   ['src/pages/Connect.jsx', 'Connect With Us'],
   ['src/pages/Subscribe.jsx', 'Subscription Plans Coming Soon'],
@@ -104,6 +106,7 @@ const pass = ({ children }) => children;
 const empty = () => null;
 const page = () => React.createElement('main', { 'data-route-rendered': route }, 'Storefront content');
 const imports = {
+  '@/lib/customerBackNavigation': staticPageImports['@/lib/customerBackNavigation'],
   react: { ...React, lazy: () => page },
   'react-helmet-async': { HelmetProvider: pass },
   '@tanstack/react-query': { QueryClientProvider: pass, useQuery: () => profile },

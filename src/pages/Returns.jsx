@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Clock3, Mail, PackageCheck, ShieldCheck } from 'lucide-react';
@@ -44,7 +45,7 @@ export default function Returns() {
         <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 pb-5 md:px-8" style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}>
           <button
             type="button"
-            onClick={() => navigate(-1)}
+            onClick={() => customerBack(navigate, '/account')}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-secondary"
             aria-label="Go back"
           >

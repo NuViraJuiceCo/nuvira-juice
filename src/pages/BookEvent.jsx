@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Calendar, Users, Sparkles, Heart, PartyPopper, GlassWater, Check } from 'lucide-react';
@@ -101,7 +102,7 @@ export default function BookEvent() {
     <div className="nv-book-event-page min-h-screen bg-background pb-10">
       {/* Header */}
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border/40 flex items-center gap-3 px-4 py-3">
-        <button type="button" aria-label="Go back" onClick={() => navigate(-1)} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors">
+        <button type="button" aria-label="Go back" onClick={() => customerBack(navigate, '/account')} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors">
           <ArrowLeft className="w-4 h-4" />
         </button>
         <span className="font-heading text-base font-semibold">Book Us for Your Event</span>

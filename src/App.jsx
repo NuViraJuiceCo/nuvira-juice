@@ -1,8 +1,9 @@
+import { rememberCustomerRoute } from '@/lib/customerBackNavigation';
 import React, { Suspense } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { Toaster as SonnerToaster } from "@/components/ui/sonner"
 import { QueryClientProvider, useQuery } from '@tanstack/react-query'
-import { BrowserRouter as Router, Route, Routes, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, useNavigationType, Route, Routes, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import AppErrorBoundary from '@/components/AppErrorBoundary';
@@ -564,6 +565,7 @@ function App() {
     <AppErrorBoundary>
       <AuthProvider>
         <Router>
+          <CustomerNavigationHistory />
           <AuthSessionQueries>
             <AuthenticatedApp />
             <AnalyticsConsent />
@@ -577,3 +579,12 @@ function App() {
 }
 
 export default App
+
+function CustomerNavigationHistory() {
+  const location = useLocation();
+  const action = useNavigationType();
+  React.useLayoutEffect(() => {
+    rememberCustomerRoute(window.history.state?.idx, location, action);
+  }, [location, action]);
+  return null;
+}

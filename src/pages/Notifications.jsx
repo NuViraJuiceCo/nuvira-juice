@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React, { useMemo, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Link, useNavigate } from 'react-router-dom';
@@ -269,7 +270,7 @@ export default function Notifications() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => navigate(-1)}
+              onClick={() => customerBack(navigate, '/')}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               aria-label="Go back"
             >

@@ -1,3 +1,4 @@
+import CustomerBackLink from '@/components/layout/CustomerBackLink';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -115,13 +116,13 @@ function BackLink({ tone = 'default' }) {
       : 'text-muted-foreground hover:bg-secondary hover:text-foreground';
 
   return (
-    <Link
+    <CustomerBackLink
       to="/"
       className={`inline-flex min-h-10 items-center gap-2 rounded-lg px-2 text-sm font-semibold ${toneClass}`}
     >
       <ArrowLeft className="h-4 w-4" />
       Home
-    </Link>
+    </CustomerBackLink>
   );
 }
 

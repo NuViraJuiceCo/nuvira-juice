@@ -292,7 +292,7 @@ function OrderTrackerContent() {
     return (
       <div className="min-h-screen bg-background">
         <div className="bg-nuvira-gradient px-4 pb-6" style={{ paddingTop: SAFE_TOP_PADDING }}>
-          <button type="button" aria-label="Go back" onClick={() => navigate(-1)} className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center mb-4 mt-3">
+          <button type="button" aria-label="Go back" onClick={returnToOrders} className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center mb-4 mt-3">
             <ArrowLeft className="w-4 h-4 text-white" />
           </button>
           <div className="h-4 w-32 bg-white/20 rounded animate-pulse mb-2" />
@@ -387,7 +387,7 @@ function OrderTrackerContent() {
     return (
       <div className="min-h-screen bg-background pb-8">
         <div className="bg-muted px-4 pb-6" style={{ paddingTop: SAFE_TOP_PADDING }}>
-          <button type="button" aria-label="Go back" onClick={() => navigate(-1)} className="w-9 h-9 bg-background/50 rounded-full flex items-center justify-center mb-4 mt-3">
+          <button type="button" aria-label="Go back" onClick={returnToOrders} className="w-9 h-9 bg-background/50 rounded-full flex items-center justify-center mb-4 mt-3">
             <ArrowLeft className="w-4 h-4" />
           </button>
           <p className="text-muted-foreground text-xs font-medium uppercase tracking-wider">Order #{displayNum} • {resolveCustomerName()}</p>
@@ -502,7 +502,7 @@ function OrderTrackerContent() {
       <div className="nv-order-tracker-hero border-b border-emerald-300/10 bg-[#063b2a] px-4 pb-12" style={{ paddingTop: SAFE_TOP_PADDING }}>
         <div className="mx-auto max-w-5xl">
         <div className="mb-8 mt-3 flex items-center justify-between">
-          <button onClick={() => navigate(-1)} className="w-10 h-10 bg-white/15 border border-white/15 rounded-full flex items-center justify-center active:scale-95 transition-transform" aria-label="Back">
+          <button onClick={returnToOrders} className="w-10 h-10 bg-white/15 border border-white/15 rounded-full flex items-center justify-center active:scale-95 transition-transform" aria-label="Back">
             <ArrowLeft className="w-4 h-4 text-white" />
           </button>
           <div className="text-right">

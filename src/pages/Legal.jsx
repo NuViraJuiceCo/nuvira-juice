@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React, { useEffect, useState } from 'react';
 import SEO from '@/components/SEO';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -150,7 +151,7 @@ export default function Legal() {
       <SEO title="Legal & Privacy" description="NuVira Juice Company privacy policy, terms of service, refund policy, licenses, disclaimers, and allergen information." />
       {/* Header */}
       <div className="nv-legal-header flex items-center gap-3 px-4 pb-3" style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}>
-        <button type="button" aria-label="Go back" onClick={() => navigate(-1)} className="w-9 h-9 bg-secondary rounded-full flex items-center justify-center">
+        <button type="button" aria-label="Go back" onClick={() => customerBack(navigate, '/account')} className="w-9 h-9 bg-secondary rounded-full flex items-center justify-center">
           <ArrowLeft className="w-4 h-4" />
         </button>
         <div>

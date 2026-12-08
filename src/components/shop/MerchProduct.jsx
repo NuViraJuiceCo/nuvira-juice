@@ -1,3 +1,4 @@
+import CustomerBackLink from '@/components/layout/CustomerBackLink';
 import { isNativeAppRuntime } from '@/lib/nativeRuntime';
 import React, {useEffect, useState} from 'react';
 import {Link,useLocation,useSearchParams} from 'react-router-dom';
@@ -71,7 +72,7 @@ export default function MerchProduct({product}) {
     .filter(name => name !== product.name).slice(0,4).map(name => products.find(item => item.name === name));
   return <div className="goods-detail" data-native-shop={isNativeAppRuntime() || undefined}>
     <SEO title={product.name} description={product.summary} image={variant.image || product.image} canonicalPath={path}/>
-    <Link to={{pathname: '/shop', search: shopQuery}} className="goods-back"><ArrowLeft size={16}/>Back to shop</Link>
+    <CustomerBackLink to={{pathname: '/shop', search: shopQuery}} className="goods-back"><ArrowLeft size={16}/>Back to shop</CustomerBackLink>
     <div className="goods-overview">
       <MerchGallery key={product.handle+variant.color} product={product} variant={variant}/>
       <section className="goods-buy">

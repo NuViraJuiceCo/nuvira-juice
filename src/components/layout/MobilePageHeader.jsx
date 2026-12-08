@@ -1,3 +1,4 @@
+import CustomerBackLink from '@/components/layout/CustomerBackLink';
 /**
  * MobilePageHeader — G40D safe-area-aware page header for customer app pages.
  *
@@ -11,7 +12,7 @@
  *
  * Props:
  *   title      — string, page heading text
- *   backTo     — Link href (uses <Link>)
+ *   backTo     — Link href (uses <CustomerBackLink>)
  *   onBack     — function (uses <button onClick>)
  *   actions    — ReactNode, optional right-side slot
  *   className  — optional extra classes for the outer wrapper
@@ -22,7 +23,6 @@
  */
 
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
 /**
@@ -56,9 +56,9 @@ export default function MobilePageHeader({
 
     if (backTo) {
       return (
-        <Link to={backTo} aria-label="Go back" className={btnClass.trim()}>
+        <CustomerBackLink to={backTo} aria-label="Go back" className={btnClass.trim()}>
           <ArrowLeft className={iconClass} />
-        </Link>
+        </CustomerBackLink>
       );
     }
     if (onBack) {

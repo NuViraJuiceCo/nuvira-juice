@@ -1,3 +1,4 @@
+import CustomerBackLink from '@/components/layout/CustomerBackLink';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Trash2 } from 'lucide-react';
@@ -18,10 +19,10 @@ export default function DeleteAccount() {
       />
 
       <div className="mx-auto max-w-2xl">
-        <Link to="/account/settings" className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+        <CustomerBackLink to="/account/settings" className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground">
           <ArrowLeft className="h-4 w-4" />
           Account Settings
-        </Link>
+        </CustomerBackLink>
 
         <div className="rounded-3xl border border-border bg-card p-5 shadow-sm md:p-8">
           <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">

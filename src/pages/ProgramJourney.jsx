@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSessionMutation as useMutation } from '@/lib/useSessionMutation';
@@ -728,7 +729,7 @@ export default function ProgramJourney({ previewMode = false }) {
       : previewCelebration === 'step'
         ? createProgramCelebration({ journey: previewJourney, stepId: 'day-2-morning', completed: true, commandId: 'preview-step' })
         : null;
-    return <JourneyDetail journey={previewJourney} onBack={() => navigate('/')} onStart={() => {}} onToggle={() => {}} onSetReminders={() => {}} pending={false} pendingStep={null} celebration={previewReward} onDismissCelebration={() => setPreviewDismissed(true)} />;
+    return <JourneyDetail journey={previewJourney} onBack={() => customerBack(navigate, '/', true)} onStart={() => {}} onToggle={() => {}} onSetReminders={() => {}} pending={false} pendingStep={null} celebration={previewReward} onDismissCelebration={() => setPreviewDismissed(true)} />;
   }
   if (listQuery.isLoading || (id && detailQuery.isLoading)) return <LoadingState />;
   if (listQuery.isError || (id && detailQuery.isError)) {
@@ -739,16 +740,16 @@ export default function ProgramJourney({ previewMode = false }) {
 
   if (!id) {
     const journeys = listQuery.data?.journeys || [];
-    if (!journeys.length) return <EmptyPrograms onBack={() => navigate('/#programs')} />;
+    if (!journeys.length) return <EmptyPrograms onBack={() => customerBack(navigate, '/#programs', true)} />;
     return <ProgramList journeys={journeys} onOpen={(journeyId) => navigate(`/account/programs/${encodeURIComponent(journeyId)}`)} onShop={() => navigate('/#programs')} />;
   }
 
   const journey = detailQuery.data;
-  if (!journey) return <EmptyPrograms onBack={() => navigate('/account/programs')} />;
+  if (!journey) return <EmptyPrograms onBack={() => customerBack(navigate, '/account/programs', true)} />;
   return (
     <JourneyDetail
       journey={journey}
-      onBack={() => navigate('/account/programs')}
+      onBack={() => customerBack(navigate, '/account/programs', true)}
       pending={mutation.isPending}
       pendingStep={pendingStep}
       celebration={celebration}

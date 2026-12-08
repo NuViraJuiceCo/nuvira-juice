@@ -1,3 +1,4 @@
+import { customerBack } from '@/lib/customerBackNavigation';
 import React, { useState, useRef } from 'react';
 import { availableCreditBalance } from '@/lib/creditBalance';
 import SEO from '@/components/SEO';
@@ -1193,7 +1194,7 @@ function CheckoutFlow() {
           Complete My Profile →
         </Button>
         <button
-          onClick={() => navigate('/cart')}
+          onClick={() => customerBack(navigate, '/cart', true)}
           className="mt-4 text-xs text-muted-foreground underline"
         >
           Go back to cart
@@ -1259,7 +1260,7 @@ function CheckoutFlow() {
         onRetry={handleRetryCheckoutReward} onReview={() => {
           if (!rewardSelectionLocked && !checkoutAttemptInFlightRef.current && !checkoutStartLockedRef.current) navigate('/rewards');
         }} />}
-      onBack={() => navigate('/cart')}
+      onBack={() => customerBack(navigate, '/cart', true)}
       onEditBenefits={handleEditOrderDetails}
       benefitsLabel={user?.email && availablePoints >= 100 ? `Save up to $${maxDiscount.toFixed(2)} with points · Offers` : 'Rewards & discount code'}
       summary={<>
@@ -1656,7 +1657,7 @@ function CheckoutFlow() {
           total={total}
           isSubmitting={isSubmitting}
           onPrepare={handlePlaceOrder}
-          onCancel={() => navigate('/cart')}
+          onCancel={() => customerBack(navigate, '/cart', true)}
         /> : (
           <div className="mx-4 mb-5 rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-center dark:border-cyan-800 dark:bg-cyan-950/30">
             <p className="text-sm font-semibold text-foreground">Sign in for route review</p>
