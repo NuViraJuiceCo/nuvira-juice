@@ -33,7 +33,7 @@ export default function MerchGallery({ product, variant }) {
     <dialog onClose={()=>setEnlarged(false)} ref={dialog} aria-label={product.name+' photo gallery'} className="m-auto w-[min(94vw,840px)] rounded-2xl bg-card p-3 text-foreground backdrop:bg-black/70"
       onKeyDown={e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);}}>
       <div className="flex items-center justify-between gap-3 pl-2"><strong>{product.name}</strong><button className={control} aria-label="Close gallery" onClick={()=>dialog.current.close()}><X size={18}/></button></div>
-      {enlarged && <img src={photos[index]} onError={()=>skipUnavailable(photos[index])} alt={alt} className="mx-auto h-[60vh] w-full object-contain"/>}{controls}
+      {enlarged && <img src={photos[index]} onError={()=>skipUnavailable(photos[index])} alt={alt} className="mx-auto my-2 block max-h-[60dvh] max-w-full rounded-xl object-contain"/>}{controls}
     </dialog>
   </div>;
 }
