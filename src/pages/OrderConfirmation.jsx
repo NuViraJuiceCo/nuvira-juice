@@ -96,7 +96,9 @@ export default function OrderConfirmation() {
             stopPolling();
             return;
           }
-          const res = await base44.functions.invoke('createPaymentIntent', {
+          // Older saved receipts have no fulfillment marker. The mixed reader also supports local orders.
+          const receiptFunction = guestConfirmation.mixed_bag === false ? 'createPaymentIntent' : 'nuviraMixedBagCheckout';
+          const res = await base44.functions.invoke(receiptFunction, {
             mode: 'guest_order_status',
             order_number: orderNumber,
             guest_order_token: guestConfirmation.token,
