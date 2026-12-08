@@ -50,7 +50,7 @@ const adminToolItems = [
 function AdminToolRow({ item, index, isLast }) {
   const Icon = item.icon;
   return (
-    <Link to={item.path}>
+    <Link to={item.path} state={item.path === '/account/orders' ? { fromAccount: true } : undefined}>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

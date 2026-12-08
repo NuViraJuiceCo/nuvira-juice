@@ -2,7 +2,7 @@ import { orderShipments } from '@/lib/orderShipments';
 import MerchShipment from '@/components/orders/MerchShipment';
 import React from 'react';
 import SEO from '@/components/SEO';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { redirectToLogin } from '@/lib/nativeAuthRedirect';
 import { useAuth } from '@/lib/AuthContext';
@@ -156,6 +156,11 @@ function OrderTrackerContent() {
   const orderNumberParam = isOrderNumber ? rawParam.replace(/^#/, '') : null;
 
   const navigate = useNavigate();
+  const { state } = useLocation();
+  function returnToOrders() {
+    if (state?.fromOrderHistory) navigate(-1);
+    else navigate('/account/orders', { replace: true });
+  }
   const { user } = useAuth();
 
   // Build lookup payload
@@ -275,7 +280,7 @@ function OrderTrackerContent() {
         <button onClick={() => refetch()} className="px-6 py-2.5 nuvira-gradient-button rounded-xl font-medium text-sm mb-3">
           Try Again
         </button>
-        <button onClick={() => navigate('/account/orders')} className="px-6 py-2.5 bg-secondary text-foreground rounded-xl font-medium text-sm">
+        <button onClick={returnToOrders} className="px-6 py-2.5 bg-secondary text-foreground rounded-xl font-medium text-sm">
           Back to Orders
         </button>
       </div>
@@ -350,7 +355,7 @@ function OrderTrackerContent() {
               Try Again
             </button>
           )}
-          <button onClick={() => navigate('/account/orders')} className="w-full px-6 py-2.5 bg-secondary text-foreground rounded-xl font-medium text-sm active:scale-95 transition-transform">
+          <button onClick={returnToOrders} className="w-full px-6 py-2.5 bg-secondary text-foreground rounded-xl font-medium text-sm active:scale-95 transition-transform">
             Back to Orders
           </button>
           <a href="mailto:support@nuvirajuice.com" className="block w-full px-6 py-2.5 border border-border rounded-xl font-medium text-sm text-center active:scale-95 transition-transform">
@@ -365,7 +370,7 @@ function OrderTrackerContent() {
     const number = order?.order_number || hubOrder?.shopify_order_number || orderNumberParam;
     const total = order?.total ?? hubOrder?.total_price;
     return <main className="mx-auto max-w-2xl px-4 py-8">
-      <button onClick={() => navigate('/account/orders')} className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold"><ArrowLeft size={16} /> Back to orders</button>
+      <button onClick={returnToOrders} className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold"><ArrowLeft size={16} /> Back to orders</button>
       <h1 className="font-heading text-3xl font-bold">Order #{number}</h1>
       {order?.created_date && <p className="mt-1 text-sm text-muted-foreground">{formatLocalDate(order.created_date, 'MMMM d, yyyy')}</p>}
       <MerchShipment shipment={shipment} detailed />
@@ -405,7 +410,7 @@ function OrderTrackerContent() {
             </p>
           )}
           <div className="space-y-2">
-            <button onClick={() => navigate('/account/orders')} className="w-full px-6 py-2.5 bg-secondary text-foreground rounded-xl font-medium text-sm">
+            <button onClick={returnToOrders} className="w-full px-6 py-2.5 bg-secondary text-foreground rounded-xl font-medium text-sm">
               Back to Orders
             </button>
             <a href="mailto:support@nuvirajuice.com" className="block w-full px-6 py-2.5 border border-border rounded-xl font-medium text-sm text-center">
@@ -694,7 +699,7 @@ function OrderTrackerContent() {
           <p className="mt-1 text-xs text-emerald-50/50">Return your NuVira bags and earn rewards toward a future order.</p>
           <div className="grid grid-cols-2 gap-2 mt-4">
             <button onClick={() => navigate('/return-reward')} className="rounded-xl bg-primary px-3 py-2.5 text-xs font-bold text-primary-foreground active:scale-95 transition-transform">Return + Reward</button>
-            <button onClick={() => navigate('/account/orders')} className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs font-bold active:scale-95 transition-transform">View Orders</button>
+            <button onClick={returnToOrders} className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs font-bold active:scale-95 transition-transform">View Orders</button>
           </div>
         </section>
       )}
