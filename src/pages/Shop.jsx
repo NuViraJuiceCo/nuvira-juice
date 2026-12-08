@@ -43,15 +43,23 @@ export default function Shop({ seoActive = true }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedCategory = searchParams.get('category') || (searchParams.get('filter') === 'merch' ? 'merch' : 'all');
   const category = ALL_CATEGORIES.some(item => item.key === requestedCategory) ? requestedCategory : 'all';
-  const search = searchParams.get('q') || '';
+  const urlSearch = searchParams.get('q') || '';
+  const [search, setSearchText] = useState(urlSearch);
+  useEffect(() => {
+    // A router render can trail the next keystroke. Restore only the current URL.
+    if (urlSearch === (new URLSearchParams(window.location.search).get('q') || '')) {
+      setSearchText(urlSearch);
+    }
+  }, [urlSearch]);
   function setSearch(value) {
-    const next = new URLSearchParams(searchParams);
+    setSearchText(value);
+    const next = new URLSearchParams(window.location.search);
     if (value) next.set('q', value);
     else next.delete('q');
     setSearchParams(next, { replace: true, preventScrollReset: true });
   }
   function setCategory(value) {
-    const next = new URLSearchParams(searchParams);
+    const next = new URLSearchParams(window.location.search);
     for (const key of ['category', 'filter', 'goods', 'sort']) next.delete(key);
     if (value !== 'all') next.set('category', value);
     setSearchParams(next, { preventScrollReset: true });

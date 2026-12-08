@@ -395,7 +395,7 @@ export default function Account() {
 
       {/* Merch Teaser - Lifestyle */}
       <div className="nuvira-account-section nuvira-account-merch px-5 mb-8">
-        <Link to="/shop?category=merch">
+        <Link to="/merch">
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
