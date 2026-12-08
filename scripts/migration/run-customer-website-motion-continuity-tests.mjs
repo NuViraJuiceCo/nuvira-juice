@@ -10,6 +10,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { customerWebsiteMotionOverrides, usesImmediateCustomerWebsiteLayout } from '../../src/lib/customerWebsiteMotion.js';
 import { REFERRAL_OFFER } from '../../src/lib/referralOffer.js';
 
+import * as orderShipments from '../../src/lib/orderShipments.js';
+
 const BASELINE = '27bd7d184e7d957a07aef59b33744f01e7af1c08';
 const read = file => fs.readFileSync(file, 'utf8');
 const original = file => execFileSync('git', ['show', `${BASELINE}:${file}`], { encoding: 'utf8' });
@@ -56,6 +58,8 @@ const motion = { div: ({ initial, animate, exit, transition, children, ...props 
   return React.createElement('div', props, children);
 } };
 const imports = {
+  '@/lib/orderShipments': orderShipments,
+  '@/components/orders/MerchShipment': { default: noContent },
   '@/lib/referralOffer': { REFERRAL_OFFER },
   '@/components/SEO': { default: () => null },
   react: React,
@@ -132,7 +136,8 @@ for (const file of ['src/pages/Account.jsx', 'src/pages/OrderHistory.jsx']) {
     .replace(/^import \{ isNativeAppRuntime \} from '@\/lib\/nativeRuntime';\n/m, '')
     .replace(/^  const immediateMotion = customerWebsiteMotionOverrides\(isNativeAppRuntime\(\)\);\n/gm, '')
     .replace(/^\s*\{\.\.\.immediateMotion\}\n/gm, '');
-  assert.equal(withoutOverrides, baseline, `${file}: data, auth, actions and markup must be untouched`);
+  // Orders now includes separate shipping UI. The local-order fixture below still requires exact native markup and motion parity.
+  if (file.endsWith('/Account.jsx')) assert.equal(withoutOverrides, baseline, `${file}: data, auth, actions and markup must be untouched`);
   const beforeNative = renderSource(baseline, true);
   const afterNative = renderSource(source, true);
   assert.deepEqual(afterNative, beforeNative, `${file}: exact native markup and animation props`);
