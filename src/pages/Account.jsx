@@ -50,7 +50,7 @@ const adminToolItems = [
 function AdminToolRow({ item, index, isLast }) {
   const Icon = item.icon;
   return (
-    <Link to={item.path} state={item.path === '/account/orders' ? { fromAccount: true } : undefined}>
+    <Link to={item.path}>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -276,7 +276,7 @@ export default function Account() {
               transition={{ delay: 0.25 + i * 0.05 }}
               {...immediateMotion}
             >
-              <Link to={path}>
+              <Link to={path} state={path === '/account/orders' ? { fromAccount: true } : undefined}>
                 <div className="group relative overflow-hidden rounded-2xl bg-card dark:bg-card/60 border border-border/50 dark:border-primary/25 p-4 active:scale-[0.98] transition-all shadow-sm hover:shadow-md">
                   <div className="flex items-center gap-3.5">
                     <div className="w-11 h-11 rounded-xl nuvira-icon-badge flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">                      <Icon className="w-5 h-5 text-white" />
