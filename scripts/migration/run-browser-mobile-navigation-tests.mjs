@@ -33,7 +33,7 @@ const module = { exports: {} };
 vm.runInNewContext(transformSync(source, { loader: 'jsx', format: 'cjs' }).code, {
   module, exports: module.exports,
   require: name => { assert.ok(name in imports, `Unexpected dependency: ${name}`); return { __esModule: true, ...imports[name] }; },
-  window: { matchMedia: query => { assert.equal(query, '(max-width: 600px)'); return media; } },
+  window: { matchMedia: query => { assert.equal(query, '(max-width: 879px)'); return media; } },
   document: {
     querySelector: selector => { assert.equal(selector, '.nv-brand-logo'); return { focus: () => { focusedLogo = true; } }; },
     getElementById: id => ({ scrollIntoView: () => { scrolledAnchor = id; } }),

@@ -101,3 +101,20 @@ html[data-browser-admin="true"] [role="dialog"] :is(input,select,textarea) { col
   .nv-admin-query-state { flex-wrap: wrap; }
   .nv-admin-query-state > div { flex: 1; min-width: 180px; }
 }
+
+/* Preserve native form submission and keyboard behavior for operational filters. */
+html[data-browser-admin="true"] select:not([multiple]) {
+  border: 1px solid #cbd8cd; border-radius: 10px; background-color: #fff; color: #163b2c;
+}
+@supports (appearance: base-select) {
+  html[data-browser-admin="true"] select:not([multiple]):not([size]),
+  html[data-browser-admin="true"] select:not([multiple]):not([size])::picker(select) { appearance: base-select; }
+  html[data-browser-admin="true"] select::picker(select) {
+    padding: 5px; border: 1px solid #cfdbd0; border-radius: 12px;
+    background: #fff; color: #163b2c; box-shadow: 0 10px 28px #082d2024;
+  }
+  html[data-browser-admin="true"] select:not([multiple]):not([size]) option { padding: 8px 10px; border-radius: 8px; }
+  html[data-browser-admin="true"] select:not([multiple]):not([size]) option:is(:checked,:focus-visible,:hover) {
+    background: #e4efe3; color: #163b2c;
+  }
+}

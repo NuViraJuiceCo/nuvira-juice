@@ -798,10 +798,9 @@ body:has([data-desktop-brand="true"]) > [data-purchase-placement="mobile-dock"] 
 [data-desktop-brand="true"] .nv-program-purchase[data-purchase-placement="inline"] { display: block; }
 
 @media (max-width: 1100px) {
-  [data-desktop-brand="true"] .nv-brand-navigation { height: auto; min-height: 72px; grid-template-columns: 1fr auto; gap: 0 16px; padding: 12px 24px 0; }
-  [data-desktop-brand="true"] .nv-brand-navigation nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; border-top: 1px solid #ffffff24; margin-top: 10px; gap: 16px; }
-  [data-desktop-brand="true"] .nv-brand-navigation nav a { min-height: 46px; font-size: 13px; }
-  [data-desktop-brand="true"] .nv-brand-utilities { grid-column: 2; grid-row: 1; }
+  [data-desktop-brand="true"] .nv-brand-navigation { grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; padding-inline: 20px; }
+  [data-desktop-brand="true"] .nv-brand-navigation nav { gap: clamp(12px, 1.6vw, 20px); }
+  [data-desktop-brand="true"] .nv-brand-navigation nav a { font-size: 13px; white-space: nowrap; }
   [data-desktop-brand="true"] .nv-brand-header[data-home="true"] { margin-bottom: 0; background: #fff; }
   [data-desktop-brand="true"] .nv-brand-hero-content { padding-block: 40px; }
   [data-desktop-brand="true"] .nv-brand-hero { height: auto; min-height: 460px; max-height: none; }
@@ -900,6 +899,18 @@ body:has([data-desktop-brand="true"]) > [data-purchase-placement="mobile-dock"] 
   [data-desktop-brand="true"] .nv-events-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
+@media (max-width: 879px) {
+  [data-desktop-brand="true"] .nv-brand-navigation { grid-template-columns: 1fr auto; height: 68px; }
+  [data-desktop-brand="true"] .nv-brand-navigation nav { display: none; }
+  [data-desktop-brand="true"] .nv-brand-utilities { gap: 2px; }
+  [data-desktop-brand="true"] .nv-brand-utilities .nv-brand-compact-menu { display: grid; }
+  [data-desktop-brand="true"] .nv-brand-utilities .nv-brand-desktop-account { display: none; }
+  [data-desktop-brand="true"] .nv-brand-compact-menu { order: 1; }
+  [data-desktop-brand="true"] .nv-brand-bag { padding-left: 10px; gap: 5px; }
+  [data-desktop-brand="true"] .nv-brand-bag > span:not(.nv-brand-bag-count) { display: none; }
+  [data-desktop-brand="true"] .nv-brand-utilities > a[aria-label="View notifications"] { display: none; }
+}
+
 @media (max-width: 600px) {
   [data-desktop-brand="true"] main[data-storefront-page] { padding: 20px 20px 40px; }
   [data-desktop-brand="true"] main[data-storefront-page="/"] { padding: 0; }
@@ -910,14 +921,6 @@ body:has([data-desktop-brand="true"]) > [data-purchase-placement="mobile-dock"] 
   [data-desktop-brand="true"] .nv-brand-navigation { width: calc(100% - 24px); margin: 12px auto; padding: 10px 14px; min-height: 68px; gap: 8px; border-radius: 20px; }
   [data-desktop-brand="true"] .nv-brand-logo, [data-desktop-brand="true"] .nv-brand-logo img { width: 88px; }
   [data-desktop-brand="true"] .nv-brand-logo img { height: 34px; }
-  [data-desktop-brand="true"] .nv-brand-navigation nav { display: none; }
-  [data-desktop-brand="true"] .nv-brand-utilities { gap: 2px; }
-  [data-desktop-brand="true"] .nv-brand-utilities .nv-brand-compact-menu { display: grid; }
-  [data-desktop-brand="true"] .nv-brand-utilities .nv-brand-desktop-account { display: none; }
-  [data-desktop-brand="true"] .nv-brand-compact-menu { order: 1; }
-  [data-desktop-brand="true"] .nv-brand-bag { padding-left: 10px; gap: 5px; }
-  [data-desktop-brand="true"] .nv-brand-bag > span:not(.nv-brand-bag-count) { display: none; }
-  [data-desktop-brand="true"] .nv-brand-utilities > a[aria-label="View notifications"] { display: none; }
   [data-desktop-brand="true"] .nv-brand-hero { min-height: 430px; }
   [data-desktop-brand="true"] .nv-brand-hero-content { padding-block: 32px; }
   [data-desktop-brand="true"] .nv-brand-hero h1 { font-size: 38px; }
@@ -1001,3 +1004,20 @@ body:has([data-desktop-brand="true"]) > [data-purchase-placement="mobile-dock"] 
   .nv-checkout-page[data-desktop-checkout="true"] .nv-checkout-header { margin-inline: -20px; padding-inline: 20px; }
   body:has([data-desktop-brand="true"]) [role="dialog"][aria-label="Measurement preferences"] { left: 12px; right: 12px; bottom: 12px; width: auto; }
 }
+
+body:has([data-desktop-brand="true"]) .nv-select-menu[role="listbox"] {
+  border-radius: 16px; border-color: #cfdbd0;
+  box-shadow: 0 3px 8px #082d200c, 0 14px 32px #082d2024;
+}
+body:has([data-desktop-brand="true"]) :is(.nv-select-menu [role="option"], [role="menu"] [role="menuitem"]) {
+  min-height: 44px; border-radius: 10px; color: #163b2c;
+}
+body:has([data-desktop-brand="true"]) .nv-select-menu [role="option"][data-state="checked"] { background: #eef4ec; }
+body:has([data-desktop-brand="true"]) :is(.nv-select-menu [role="option"], [role="menu"] [role="menuitem"])[data-highlighted] {
+  background: #deebdf; color: #0e3828;
+}
+
+/* Let the outer cards cast their shadows into the shop's page gutters. */
+[data-desktop-brand="true"] main[data-storefront-page="/shop"] > [data-page-transition] { overflow: visible; }
+[data-desktop-brand="true"] .shop-sort-trigger:focus { box-shadow: none; }
+[data-desktop-brand="true"] .shop-sort-trigger:focus-visible { outline: 2px solid #28794b; outline-offset: 2px; }

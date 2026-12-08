@@ -1,3 +1,4 @@
+import ProductSort from '@/components/shop/ProductSort';
 import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
@@ -91,7 +92,7 @@ export default function MerchCollection({items = [], onAdd, search}) {
     )}
     <section className="goods-catalog" aria-label="Shop NuVira goods"><h2 className="sr-only">Shop the collection</h2><div className="goods-tools">
       <div role="group" aria-label="Product category" className="goods-filters">{departments.map(name=><button key={name} aria-pressed={selected===name} onClick={()=>select('goods',name,departments[0])}>{name}</button>)}</div>
-      <div className="goods-order"><span className="goods-count" aria-live="polite">{sorted.length} products</span><select aria-label="Sort products" value={sort} onChange={e=>select('sort',e.target.value,'featured')}><option value="featured">Featured</option><option value="ascending">Price: low to high</option><option value="descending">Price: high to low</option></select></div>
+      <div className="goods-order"><span className="goods-count" aria-live="polite">{sorted.length} products</span><ProductSort value={sort} onChange={value => select('sort', value, 'featured')} /></div>
     </div>
     <div className="storefront-product-grid grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-4">{sorted.map(product=><GoodsCard key={product.handle} product={product} onAdd={onAdd}/>)}</div>
     {!sorted.length && <div role="status" className="py-10 text-center"><p className="font-semibold">No matching goods</p><button className="min-h-11 underline" onClick={() => {

@@ -128,7 +128,7 @@ export default function AddressAutocomplete({ value, onChange, placeholder, clas
           autoComplete="address-line1"
         />
         {open && suggestions.length > 0 && (
-          <ul ref={listRef} id={suggestionsId} aria-label="Google-verified address suggestions" className="absolute z-10 w-full mt-1 bg-card border border-border rounded-xl shadow-lg max-h-52 overflow-y-auto text-sm">
+          <ul ref={listRef} id={suggestionsId} aria-label="Google-verified address suggestions" className="absolute z-10 w-full mt-1 bg-card border border-border rounded-2xl p-1.5 shadow-lg max-h-52 overflow-y-auto text-sm">
             {suggestions.map((s, i) => (
               <li key={i}>
                 <button
@@ -154,7 +154,7 @@ export default function AddressAutocomplete({ value, onChange, placeholder, clas
                   }}
                   // Native click remains the keyboard/VoiceOver/mouse fallback.
                   onClick={() => handleSelect(s)}
-                  className="block w-full min-h-11 text-left px-3 py-2.5 cursor-pointer hover:bg-secondary focus-visible:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors"
+                  className="block w-full min-h-11 rounded-lg text-left px-3 py-2.5 cursor-pointer hover:bg-secondary focus-visible:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors"
                 >
                   <span className="font-medium">{s.street}</span>
                   {(s.city || s.state) && (

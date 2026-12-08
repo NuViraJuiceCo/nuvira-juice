@@ -134,19 +134,19 @@ function DialCodePicker({ value, onChange }) {
     <Popover open={open} onOpenChange={handleOpenChange} modal>
       <PopoverTrigger asChild>
         <Button type="button" variant="outline" role="combobox" aria-expanded={open} aria-label="Country code"
-          className="h-10 w-[100px] justify-between px-2.5 font-normal shadow-none">
+          className="min-h-11 w-[100px] rounded-xl justify-between px-2.5 font-normal shadow-none">
           {value}
           <ChevronsUpDown className="ml-1 h-3.5 w-3.5 shrink-0 opacity-50" aria-hidden="true" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[140px] p-0" align="start" side="bottom" avoidCollisions={false}>
+      <PopoverContent className="w-[156px] overflow-hidden rounded-2xl p-0" align="start" side="bottom" avoidCollisions={false}>
         <Command filter={(item, text) => (matchesSearch(item, text) ? 1 : 0)}>
           <CommandInput placeholder="Search..." className="h-9" onValueChange={(text) => { search.current = text; }} />
           <CommandList>
             <CommandEmpty>No match</CommandEmpty>
             <CommandGroup>
               {DIAL_CODES.map((code) => (
-                <CommandItem key={code} value={code} onSelect={() => { onChange(`+${code}`); search.current = ""; setOpen(false); }}>
+                <CommandItem className="min-h-11 rounded-lg px-3" key={code} value={code} onSelect={() => { onChange(`+${code}`); search.current = ""; setOpen(false); }}>
                   +{code}
                   <Check className={cn("ml-auto h-3.5 w-3.5", value === `+${code}` ? "opacity-100" : "opacity-0")} aria-hidden="true" />
                 </CommandItem>

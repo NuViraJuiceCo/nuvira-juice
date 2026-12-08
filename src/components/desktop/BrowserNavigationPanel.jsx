@@ -11,7 +11,7 @@ export default function BrowserNavigationPanel({ navigation, user, navigationInt
 
   useEffect(() => { setOpen(false); }, [location.key]);
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 600px)');
+    const media = window.matchMedia('(max-width: 879px)');
     const closeOnWideScreen = () => { if (!media.matches) setOpen(false); };
     media.addEventListener('change', closeOnWideScreen);
     return () => media.removeEventListener('change', closeOnWideScreen);
@@ -53,7 +53,7 @@ export default function BrowserNavigationPanel({ navigation, user, navigationInt
             return;
           }
           // A resize can hide the menu trigger before Radix restores focus.
-          if (!window.matchMedia('(max-width: 600px)').matches) {
+          if (!window.matchMedia('(max-width: 879px)').matches) {
             event.preventDefault();
             document.querySelector('.nv-brand-logo')?.focus();
           }
