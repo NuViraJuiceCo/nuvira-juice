@@ -58,8 +58,11 @@ export const featuredGoods = [
   ...products.filter(product => !featuredOrder.includes(product.name)),
 ];
 export function matchesGoods(product, search) {
+  const category = department(product.name);
   const terms = [
-    'NuVira Goods merch', department(product.name), product.name,
+    'NuVira Goods merch', category, product.name,
+    category === 'Headwear' ? 'hats' : '',
+    /\bTee\b/i.test(product.name) ? 'shirts t-shirts tshirts tees' : '',
     product.summary || product.legacy?.description, ...(product.variants || []).map(v => v.color),
   ].join(' ').toLowerCase();
   return search.trim().toLowerCase().split(/\s+/).every(word => terms.includes(word));

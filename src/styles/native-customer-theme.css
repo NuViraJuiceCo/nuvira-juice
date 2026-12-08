@@ -1,0 +1,84 @@
+/* The operating system controls the app appearance, including portaled menus. */
+html.dark[data-native-app]:not(:has([data-admin-shell="true"])) {
+  color-scheme: dark;
+  --native-canvas: #0b1b13;
+  --background: 150 42% 7%;
+  --foreground: 46 57% 95%;
+  --card: 150 34% 14%;
+  --card-foreground: var(--foreground);
+  --popover: 150 31% 17%;
+  --popover-foreground: var(--foreground);
+  --primary: 88 73% 74%;
+  --primary-foreground: 144 48% 12%;
+  --secondary: 150 31% 20%;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: 138 16% 76%;
+  --border: 143 23% 29%;
+  --input: 143 17% 43%;
+  --ring: var(--primary);
+  --reward-positive: #a6e6af;
+
+  & :is(.nuvira-gradient-button, .nuvira-icon-badge, nav a.bg-nuvira-gradient) {
+    background: linear-gradient(115deg, #d1ec8b, #83d293);
+    color: hsl(var(--primary-foreground));
+  }
+
+  & .nuvira-icon-badge .text-white { color: inherit; }
+  & .goods-stepper button:disabled { color: hsl(var(--muted-foreground) / .55); }
+  & nav button:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+
+  & :is(.storefront-product-card, .storefront-product-card-compact, .storefront-shop .goods-card) {
+    background-color: hsl(var(--card)) !important;
+    border-color: hsl(var(--border));
+  }
+
+  & :is(.goods-card, .goods-store, .goods-detail) {
+    --ink: hsl(var(--foreground));
+    --line: hsl(var(--border));
+  }
+
+  & :is(.shop-result-order, .goods-card .goods-card-color, .goods-count, .goods-summary,
+        .goods-back, .goods-shipping-note, .goods-photo-caption, .goods-facts dt,
+        .storefront-product-card-copy .text-xs, .storefront-product-card-copy .ml-auto) {
+    color: hsl(var(--muted-foreground));
+  }
+
+  & :is(.shop-sort-trigger, .goods-filters button, .goods-options button, .goods-buy [aria-label="Quantity"]) {
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--input));
+  }
+
+  & .storefront-shop[data-native-shop] .storefront-shop-search input {
+    border-color: hsl(var(--input));
+  }
+
+  & .storefront-shop[data-native-shop] .storefront-shop-filters button {
+    background: hsl(var(--card));
+    border-color: hsl(var(--border));
+  }
+
+  & :is(.storefront-shop[data-native-shop] .storefront-shop-filters button,
+        .goods-options button, .goods-filters button)[aria-pressed="true"] {
+    background: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  & .goods-buy {
+    background: hsl(var(--card));
+    border-top-color: hsl(var(--primary));
+  }
+
+  & .goods-detail .goods-buy h1 { color: hsl(var(--foreground)); }
+  & .goods-feature span { color: #19392d; }
+  & .goods-filmstrip button[aria-pressed="true"] { border-color: hsl(var(--primary)); }
+  & .nv-select-menu [role="option"][data-state="checked"] { color: hsl(var(--primary)); }
+  & .nv-select-menu [role="option"][data-highlighted] {
+    background: hsl(var(--secondary));
+    color: hsl(var(--foreground));
+  }
+
+  & :is(.goods-store, .goods-detail, .storefront-shop) :focus-visible { outline-color: hsl(var(--ring)); }
+}

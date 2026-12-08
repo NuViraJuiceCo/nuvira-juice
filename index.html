@@ -122,7 +122,7 @@
         var mq = window.matchMedia('(prefers-color-scheme: dark)');
         function applyTheme(isDark) {
           document.documentElement.classList.toggle('dark', isDark);
-          document.documentElement.style.background = isDark ? 'hsl(150, 15%, 8%)' : 'hsl(40, 30%, 97%)';
+          document.documentElement.style.background = isDark ? 'var(--native-canvas, hsl(150, 15%, 8%))' : 'hsl(40, 30%, 97%)';
         }
         applyTheme(mq.matches);
         mq.addEventListener('change', function(e) { applyTheme(e.matches); });
