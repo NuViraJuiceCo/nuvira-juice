@@ -22,3 +22,16 @@
 .ship-items{margin:0;padding:0;list-style:none}.ship-summary .ship-items{padding:3px 20px}.ship-items li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ship-line,currentColor)}.ship-items li:last-child{border-bottom:0}.ship-items li>div{min-width:0;flex:1}.ship-items strong,.ship-items small{display:block}.ship-items strong,.ship-items b{font-size:14px;font-weight:650}.ship-items small{color:var(--ship-muted,var(--nv-muted));font-size:12px;line-height:1.45}.ship-items b,.ship-totals dd{font-variant-numeric:tabular-nums;white-space:nowrap}
 .ship-totals{padding:13px 20px 18px;border-top:1px solid var(--ship-line);margin:0}.ship-totals>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px;line-height:1.7}.ship-totals dd{font-weight:600}.ship-pending{color:var(--ship-muted)}.ship-totals .ship-total{margin-top:9px;padding-top:8px;border-top:1px solid var(--ship-line);font-size:21px;font-weight:650}.ship-error{color:#a83131;margin-top:16px}.dark .ship-error{color:#ffaca6}
 @media(min-width:840px){.ship-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,3vw,42px);grid-template-areas:'form summary'}.ship-main{grid-area:form}.ship-summary{grid-area:summary}.ship-summary summary{padding:20px 24px}.ship-summary .ship-items,.ship-totals{padding-inline:24px}.ship-mini{display:none}.ship-fields{grid-template-columns:repeat(6,minmax(0,1fr))}.ship-field-firstName,.ship-field-lastName{grid-column:span 3}.ship-field-city,.ship-field-provinceCode,.ship-field-zip{grid-column:span 2}}
+.ship-page.ship-native {
+  --ship-paper: var(--nv-surface);
+  --ship-line: var(--nv-line);
+  --ship-muted: var(--nv-muted);
+  --ship-wash: var(--nv-raised);
+  --ship-input: var(--nv-input);
+  color: var(--nv-text);
+  background: radial-gradient(ellipse 580px 460px at 85% 140px,var(--nv-ambient),transparent 74%),var(--nv-bg);
+  padding-inline: 20px;
+}
+.ship-native .ship-wrap { padding-top: 0; }
+.ship-native .nv-checkout-intro h1 { margin: 0 0 8px; }
+.ship-native .ship-next { background: linear-gradient(112deg,var(--nv-cta-start),var(--nv-cta-end)); color: var(--nv-accent-text); border-radius: 13px; }

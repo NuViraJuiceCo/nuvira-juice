@@ -33,6 +33,8 @@ export default function MobileNav() {
     : navItems;
   const visibleNavItems = adminMode ? adminMobileNavItems : (isAdminUser(user) ? [...customerNavItems, adminNavItem] : customerNavItems);
 
+  if (location.pathname === '/cart' && itemCount > 0) return null;
+
   return (
     <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-card/95 backdrop-blur-xl border-t border-nuvira shadow-[0_-10px_30px_rgba(6,42,32,0.08)]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
       <div className="flex items-center justify-around h-16 max-w-lg mx-auto px-2">

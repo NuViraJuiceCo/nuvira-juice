@@ -485,7 +485,7 @@ for (const isNative of [false, true]) for (const isDesktop of [false, true]) {
   const inline = isDesktop && !isNative;
   assert.equal(html.includes('aria-label="Order summary"'), inline);
   assert.equal(portals, inline ? 0 : 1);
-  assert.equal(html.includes('fixed bottom-16 md:bottom-0'), !inline);
+  assert.equal(html.includes('fixed bottom-0'), !inline);
   assert.match(html, /button disabled/);
   assert.match(html, /Complete your mix above/);
 }
@@ -496,6 +496,11 @@ const { default: Experience, CheckoutRewardNotice } = load('src/components/check
   '@/components/orders/OrderItemThumbnail': { default: empty },
   '@/hooks/useDesktopStorefront': { default: () => desktop && !native },
   '@/lib/brandImages': { BRAND_IMAGES: { wordmark: '/existing-wordmark.webp' } },
+  './PurchaseHeader': { default: load('src/components/checkout/PurchaseHeader.jsx', {
+    react: { ...React, default: React },
+    'lucide-react': { ArrowLeft: empty, LockKeyhole: empty },
+    '@/lib/brandImages': { BRAND_IMAGES: { wordmark: '/existing-wordmark.webp' } },
+  }).default },
   './checkout-experience.css': {},
 });
 assert.equal(renderToStaticMarkup(React.createElement(CheckoutRewardNotice, {})), '');

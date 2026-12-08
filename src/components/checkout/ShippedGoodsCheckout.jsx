@@ -1,5 +1,8 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Link} from 'react-router-dom';
+import {Link, useNavigate} from 'react-router-dom';
+import useDesktopStorefront from '@/hooks/useDesktopStorefront';
+import PurchaseHeader from './PurchaseHeader';
+import './checkout-experience.css';
 import {base44} from '@/api/base44Client';
 import {Input} from '@/components/ui/input';
 import {goodsRequestItems} from '@/lib/bagFulfillment';
@@ -22,6 +25,8 @@ async function checkout(body) {
 }
 
 export default function ShippedGoodsCheckout({items, user, onPaid}) {
+  const desktop = useDesktopStorefront();
+  const navigate = useNavigate();
   const [quote,setQuote]=useState(null),[payment,setPayment]=useState(null),[paid,setPaid]=useState(false);
   const [error,setError]=useState(''),[busy,setBusy]=useState(false);
   const attempt=useRef(crypto.randomUUID()), locked=useRef(false);
@@ -60,12 +65,15 @@ export default function ShippedGoodsCheckout({items, user, onPaid}) {
   }
   function finish() {setPaid(true);onPaid();}
   if(paid)return <p role="status">Payment received. Your merchandise receipt will go to {emailRef.current}.</p>;
-  return <main className="ship-page">
+  return <main className={desktop ? "ship-page" : "ship-page ship-native nv-purchase-theme"}>
     <SEO title="Checkout" noindex />
     <div className="ship-wrap">
+      {desktop ? <>
       <header className="ship-brand"><img src={BRAND_IMAGES.wordmark} alt="NuVira Juice Company" /><span><LockKeyhole size={15} /> Secure checkout</span></header>
       <Link className="ship-back" to="/cart"><ArrowLeft size={16} /> Back to bag</Link>
       <h1>Checkout</h1>
+      </> : <PurchaseHeader onBack={() => navigate('/cart')} disabled={busy} backLabel="Back to cart"
+        title="Checkout" description="Shipping and payment for your merchandise." />}
       <div className="ship-layout">
         <aside className="ship-summary" aria-label="Order summary">
           <details ref={summaryRef}>
