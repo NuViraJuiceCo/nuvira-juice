@@ -68,7 +68,7 @@ export default function MerchProduct({product}) {
     .filter(name => name !== product.name).slice(0,4).map(name => products.find(item => item.name === name));
   return <div className="goods-detail">
     <SEO title={product.name} description={product.summary} image={variant.image || product.image} canonicalPath={path}/>
-    <Link to="/merch" className="goods-back"><ArrowLeft size={16}/>NuVira Goods</Link>
+    <Link to="/shop?category=merch" className="goods-back"><ArrowLeft size={16}/>NuVira Goods</Link>
     <div className="goods-overview">
       <MerchGallery key={product.handle+variant.color} product={product} variant={variant}/>
       <section className="goods-buy">
@@ -88,7 +88,7 @@ export default function MerchProduct({product}) {
         </details>
       </section>
     </div>
-    <section className="goods-pair"><div><h2>Pair it with</h2><Link to="/merch">Shop all goods <span aria-hidden="true">↗</span></Link></div>
+    <section className="goods-pair"><div><h2>Pair it with</h2><Link to="/shop?category=merch">Shop all goods <span aria-hidden="true">↗</span></Link></div>
       <div className="goods-grid">{suggestions.filter(Boolean).map(item=><GoodsCard key={item.handle} product={item}/>)}</div>
     </section>
   </div>;

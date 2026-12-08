@@ -6,9 +6,9 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { motion, AnimatePresence } from 'framer-motion';
-import { GoodsCard } from '@/components/shop/MerchCollection';
-import goods from '@/lib/merch-products.json';
+import { motion } from 'framer-motion';
+import { GoodsCard, featuredGoods, matchesGoods } from '@/components/shop/MerchCollection';
+import Merch from './Merch';
 import ProductCard from '@/components/shop/ProductCard';
 import ProgramCards from '@/components/home/ProgramCards';
 import BrowserProgramDiscovery from '@/components/program/BrowserProgramDiscovery';
@@ -40,21 +40,34 @@ const ALL_CATEGORIES = [
 ];
 
 export default function Shop({ seoActive = true }) {
-  const [category, setCategory] = useState('all');
   const [searchParams, setSearchParams] = useSearchParams();
-  const [search, setSearch] = useState(searchParams.get('q') || '');
+  const requestedCategory = searchParams.get('category') || (searchParams.get('filter') === 'merch' ? 'merch' : 'all');
+  const category = ALL_CATEGORIES.some(item => item.key === requestedCategory) ? requestedCategory : 'all';
+  const search = searchParams.get('q') || '';
+  function setSearch(value) {
+    const next = new URLSearchParams(searchParams);
+    if (value) next.set('q', value);
+    else next.delete('q');
+    setSearchParams(next, { replace: true, preventScrollReset: true });
+  }
+  function setCategory(value) {
+    const next = new URLSearchParams(searchParams);
+    for (const key of ['category', 'filter', 'goods', 'sort']) next.delete(key);
+    if (value !== 'all') next.set('category', value);
+    setSearchParams(next, { preventScrollReset: true });
+  }
   const [measurementRevision, setMeasurementRevision] = useState(0);
   const trackedGoogleListsRef = useRef(new Set());
   const trackedGoogleSearchesRef = useRef(new Set());
   const trackedMetaSearchesRef = useRef(new Set());
   const trackedSnapSearchesRef = useRef(new Set());
   const isNative = isNativeAppRuntime();
-  const showWebsiteSeoLinks = seoActive && !isNativeAppRuntime();
+  const showWebsiteSeoLinks = seoActive && !isNativeAppRuntime() && category === 'all' && !search;
 
   const filterParam = searchParams.get('filter');
 
-  const goodsMatches = search.trim() && category==='all' && !filterParam
-    ? goods.filter(item=>('NuVira Goods merch '+item.name+' '+item.summary+' '+item.variants.map(v=>v.color).join(' ')).toLowerCase().includes(search.trim().toLowerCase()))
+  const goodsMatches = category === 'all' && !filterParam
+    ? featuredGoods.filter(item => matchesGoods(item, search))
     : [];
   const { data: products = [], isLoading, refetch } = useQuery({
     queryKey: ['products'],
@@ -130,6 +143,12 @@ export default function Shop({ seoActive = true }) {
     return result;
   }, [products, bundles, category, search, filterParam]);
 
+  // Lead with the first shelf of drinks and keep the featured goods within reach.
+  const shopItems = [
+    ...filtered.slice(0, 4), ...goodsMatches.slice(0, 2),
+    ...filtered.slice(4), ...goodsMatches.slice(2),
+  ];
+
   useEffect(() => {
     const refreshMeasurement = () => setMeasurementRevision((value) => value + 1);
     window.addEventListener(ANALYTICS_CONSENT_EVENT, refreshMeasurement);
@@ -183,7 +202,7 @@ export default function Shop({ seoActive = true }) {
     "@graph": [
       {
         "@type": "CollectionPage",
-        "name": "Shop NuVira Cold-Pressed Juices",
+        "name": "Shop NuVira",
         "description": "Browse fresh NuVira cold-pressed juices, wellness shots, bundles, merch, and 2- or 3-day programs for Wentzville and the St. Louis area.",
         "url": absoluteUrl('/shop'),
         "isPartOf": {
@@ -236,8 +255,8 @@ export default function Shop({ seoActive = true }) {
     <div className="storefront-shop pb-4">
       {seoActive && (
         <SEO
-          title="Shop Cold-Pressed Juices"
-          description="Browse NuVira's lineup of fresh cold-pressed juices, bundles, and wellness packs. Order online for delivery in the St. Louis, MO area."
+          title="Shop Juices, Wellness Shots & NuVira Goods"
+          description="Shop NuVira cold-pressed juices, wellness shots, apparel, and accessories. Get juices delivered locally and merchandise shipped to your door."
           canonicalPath="/shop"
           structuredData={shopStructuredData}
         />
@@ -272,13 +291,11 @@ export default function Shop({ seoActive = true }) {
           if (cat.key === 'all' || cat.key === 'merch') return true;
           if (cat.key === 'seasonal') return products.some(p => p.is_seasonal || p.category === 'seasonal');
           return products.some(p => p.category === cat.key);
-        }).map(cat => cat.key === 'merch' ? (
-          <Link key={cat.key} to="/merch" className="nuvira-filter-pill inline-flex shrink-0 min-h-11 items-center rounded-full border px-4 text-xs font-semibold text-foreground/75 hover:text-foreground">{cat.label}</Link>
-        ) : (
+        }).map(cat => (
           <button
             key={cat.key}
             aria-pressed={category===cat.key}
-            onClick={() => { setCategory(cat.key); setSearchParams({}); }}
+            onClick={() => setCategory(cat.key)}
             className={`shrink-0 min-h-11 px-4 rounded-full border text-xs font-semibold transition-all ${
               category === cat.key
                 ? 'nuvira-filter-pill-active'
@@ -290,15 +307,9 @@ export default function Shop({ seoActive = true }) {
         ))}
       </div>
 
-      {isNative && !search.trim() && category === 'all' && !filterParam && (
-          <div className="px-4 mt-5 mb-1">
-            <h2 className="font-heading text-base font-bold">Juices &amp; shots</h2>
-            <p className="text-[11px] text-muted-foreground">Build your own mix. Order minimums apply.</p>
-          </div>
-      )}
       {/* Product Grid */}
       <div className="storefront-shop-results px-5">
-        {isLoading ? (
+        {category === 'merch' ? <Merch search={search} /> : isLoading ? (
           <div className="storefront-product-grid grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-4">
             {[1,2,3,4].map(i => (
               <div key={i} className="bg-secondary/50 rounded-xl aspect-[3/4] animate-pulse" />
@@ -309,7 +320,7 @@ export default function Shop({ seoActive = true }) {
             <p role="status" className="text-lg font-heading font-semibold mb-1">{search.trim() ? 'No Matching Products' : 'Nothing Here Yet'}</p>
             <p className="text-muted-foreground text-sm mb-5">{search.trim() ? 'Try another search or browse all products.' : 'Explore the rest of the collection.'}</p>
             <button
-              onClick={() => { setSearch(''); setCategory('all'); setSearchParams({}); }}
+              onClick={() => { setSearchParams({}, { preventScrollReset: true }); }}
               className="min-h-11 px-6 bg-primary text-primary-foreground rounded-full text-sm font-semibold"
             >
               Browse all products
@@ -317,19 +328,13 @@ export default function Shop({ seoActive = true }) {
           </div>
         ) : (
           <div className="storefront-product-grid grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-4">
-            <AnimatePresence>
-              {filtered.map(product => (
-                <motion.div
-                  key={product.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                >
-                  <ProductCard product={product} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-            {goodsMatches.map(product=><GoodsCard key={product.handle} product={product}/>)}
+            {shopItems.map(item => item.handle && item.variants ? (
+              <GoodsCard key={item.handle} product={item} />
+            ) : (
+              <motion.div key={item.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                <ProductCard product={item} />
+              </motion.div>
+            ))}
           </div>
         )}
       </div>

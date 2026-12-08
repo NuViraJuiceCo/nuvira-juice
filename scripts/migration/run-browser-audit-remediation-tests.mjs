@@ -44,7 +44,7 @@ checks.push('All referral surfaces use the approved $5 offer and manually verifi
 assert.equal(programCollectionSummary(), '2 or 3 days of juice, thoughtfully paired. 8 or 12 bottles per program.');
 assert.equal(programCollectionSummary([{ durationOptions: [{ days: 4, bottles: 16 }, { days: 2, bottles: 8 }] }, { days: 4, bottles: 16 }]), '2 or 4 days of juice, thoughtfully paired. 8 or 16 bottles per program.');
 assert.match(read('src/pages/Shop.jsx'), /programCollectionSummary\(/);
-assert.match(read('src/pages/Shop.jsx'), /setSearch\(''\);[\s\S]*?setCategory\('all'\)/);
+assert.match(read('src/pages/Shop.jsx'), /setSearchParams\(\{\}, \{ preventScrollReset: true \}\)/);
 assert.match(read('src/pages/Shop.jsx'), /No Matching Products/);
 checks.push('Program summary follows catalog options; empty-shop recovery resets search and category');
 

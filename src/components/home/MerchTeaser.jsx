@@ -12,7 +12,7 @@ export default function MerchTeaser() {
       transition={{ delay: 0.25 }}
       className="nv-home-merch mx-5 mt-6"
     >
-      <Link to="/merch">
+      <Link to="/shop?category=merch">
         <div className="nv-home-merch-card relative bg-foreground rounded-2xl overflow-hidden flex min-h-[132px] items-stretch justify-between">
           <img
             src={BRAND_IMAGES.toteBag}

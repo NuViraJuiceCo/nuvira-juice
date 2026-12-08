@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Bell } from 'lucide-react';
+import { Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
@@ -11,14 +10,11 @@ import { useAuth } from '@/lib/AuthContext';
 import { useQuery } from '@tanstack/react-query';
 import { useCart } from '@/lib/cartContext';
 import { isNativeAppRuntime } from '@/lib/nativeRuntime';
-import SEO from '@/components/SEO';
-import { BRAND_IMAGES, brandImageUrl } from '@/lib/brandImages';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 import { productPath } from '@/lib/seo-slugs';
 import { PUBLIC_PRODUCT_FALLBACKS } from '@/lib/public-products';
-import useDesktopStorefront from '@/hooks/useDesktopStorefront';
 import catalog from '@/lib/merch-products.json';
 import MerchCollection from '@/components/shop/MerchCollection';
-import DesktopMerch from '@/components/desktop/DesktopMerch';
 
 const TOTE_URL = BRAND_IMAGES.toteBag;
 
@@ -68,8 +64,7 @@ function normalizeLegacyMerch(item) {
   };
 }
 
-export default function Merch() {
-  const desktopWebsite = useDesktopStorefront();
+export default function Merch({ search }) {
   const { user } = useAuth();
   const { addItem } = useCart();
   const [email, setEmail] = useState(user?.email || '');
@@ -127,31 +122,9 @@ export default function Merch() {
     if (isNativeAppRuntime()) toast.success(`${item.name} added to cart`);
   };
 
-  if (desktopWebsite) return <><SEO title="NuVira Goods" description="Shop NuVira Juice Co. goods, including reusable totes." image={brandImageUrl(TOTE_URL)} /><DesktopMerch items={merchItems} loadingItems={isLoadingMerch} onAdd={handleAddMerch} email={email} onEmail={setEmail} submitted={submitted} submitting={loading} onNotify={handleNotify}><MerchCollection items={merchItems} onAdd={handleAddMerch}/></DesktopMerch></>;
-
   return (
-    <div className="min-h-screen bg-background pb-8">
-      <SEO
-        title="NuVira Merch"
-        description="Shop NuVira Juice Co. merch, including reusable totes and limited wellness lifestyle drops."
-        image={brandImageUrl(TOTE_URL)}
-      />
-      <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-border/40 bg-background/95 px-4 py-3 backdrop-blur">
-        <Link to="/shop" className="flex h-11 w-11 items-center justify-center rounded-full" aria-label="Back to shop">
-            <ArrowLeft className="w-4 h-4" />
-        </Link>
-        <span className="font-heading text-base font-semibold">Merch</span>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-4 py-4 md:px-8 md:py-8">
-        <div className="mb-8 hidden md:flex">
-          <Link to="/shop" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">
-            <ArrowLeft className="h-4 w-4" />
-            Shop
-          </Link>
-        </div>
-
-        <MerchCollection items={merchItems} onAdd={handleAddMerch}/>
+    <>
+        <MerchCollection items={merchItems} onAdd={handleAddMerch} search={search} />
         {!isLoadingMerch && merchItems.length === 0 && !catalog.length && (
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -189,7 +162,6 @@ export default function Merch() {
           </motion.div>
         )}
 
-      </main>
-    </div>
+    </>
   );
 }
