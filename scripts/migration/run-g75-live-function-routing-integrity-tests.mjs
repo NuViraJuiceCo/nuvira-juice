@@ -71,11 +71,15 @@ assert.equal(merchDefinition.name, 'merchCheckout');
 const merchEntry = path.join(merchDeployment, merchDefinition.entry);
 assert.match(fs.readFileSync(merchEntry, 'utf8'), /Deno\.serve/);
 
+const goodsPackager = fs.readFileSync(path.join(repoRoot,'config/release/goods-fulfillment/package.mjs'),'utf8');
+assert.ok(goodsPackager.includes("['nuviraMixedBagCheckout'") && goodsPackager.includes('base44/functions/createPaymentIntent/entry.ts'));
+assert.ok(goodsPackager.includes('submittedRequestBody?.bag_version !== 1'));
+
 const failures = [];
 const routes = [];
 for (const [functionName, locations] of [...invocationLocations.entries()].sort(([a], [b]) => a.localeCompare(b))) {
   const standalonePath = path.join(repoRoot, 'base44/functions', functionName, 'entry.ts');
-  const standalone = fs.existsSync(standalonePath) || (functionName === merchDefinition.name && fs.existsSync(merchEntry));
+  const standalone = fs.existsSync(standalonePath) || functionName === 'nuviraMixedBagCheckout' || (functionName === merchDefinition.name && fs.existsSync(merchEntry));
   const clientRouted = clientSource.includes(`'${functionName}'`);
   const adminHandler = fs.existsSync(path.join(adminHandlerRoot, functionName, 'entry.ts'));
   const customerHandler = fs.existsSync(path.join(customerHandlerRoot, functionName, 'entry.ts'));
