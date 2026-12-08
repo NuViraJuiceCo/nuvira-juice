@@ -59,7 +59,7 @@ export default function ShippedGoodsCheckout({items, user, onPaid}) {
       {fields.map(([name,label,autoComplete])=><label className={'min-w-0 text-sm font-semibold '+((name.startsWith('address') || name==='city')?'col-span-2':'')} key={name}>{label}
         <Input className="mt-1 min-h-11 rounded-xl border-foreground/40 bg-card text-base text-card-foreground md:text-base" name={name} autoComplete={autoComplete} placeholder={name==='provinceCode'?'MO':undefined} pattern={name==='provinceCode'?'[A-Za-z]{2}':undefined} required={name!=='address2'} maxLength={name==='provinceCode'?2:160}/></label>)}
       {quote && <dl className="col-span-2 space-y-1">{[['Merchandise',quote.subtotalCents],['Shipping',quote.shippingCents],['Estimated tax',quote.taxCents],['Total',quote.totalCents]].map(([label,cents])=><div key={label} className="flex justify-between"><dt>{label}</dt><dd>{money(cents)}</dd></div>)}</dl>}
-      {!payment && <button type="submit" className="nuvira-gradient-button col-span-2 min-h-12 rounded-xl px-5 font-semibold">{busy?'Checking…':quote?'Continue to payment':'Calculate shipping and tax'}</button>}
+      {!payment && <button type="submit" className="col-span-2 min-h-12 rounded-xl bg-[#17543c] px-5 font-semibold text-white hover:bg-[#123c2e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{busy?'Checking…':quote?'Continue to payment':'Calculate shipping and tax'}</button>}
     </fieldset></form>
     {payment && <EmbeddedPayment clientSecret={payment.clientSecret} publishableKey={payment.publishableKey}
       total={quote.totalCents/100} customerName={nameRef.current} customerEmail={emailRef.current} isSubmitting={busy}
