@@ -307,9 +307,9 @@ export default function Shop({ seoActive = true }) {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
             aria-label="Search products"
+            placeholder="Search products…"
             onPointerDown={event => { event.currentTarget.dataset.pointerFocus = 'true'; }}
             onBlur={event => { delete event.currentTarget.dataset.pointerFocus; }}
-            placeholder="Search products…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9 h-11 rounded-xl bg-secondary/50 border-0 text-base md:text-base"
