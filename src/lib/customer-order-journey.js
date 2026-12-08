@@ -99,12 +99,19 @@ function statusPresentation(normalizedStatus, fulfillmentType, fallbackLabel) {
   return { label, description };
 }
 
-export function getCustomerOrderJourney({ status, fulfillmentType = 'delivery', fallbackLabel = '' } = {}) {
+const toteStages = {
+  scheduled_for_juicing: { label: 'Scheduled', description: 'Your tote order is scheduled for fulfillment.' },
+  in_production: { label: 'Preparing your order', description: 'We’re preparing your tote order.' },
+  bottled_packed: { label: 'Packed', description: 'Your tote order is packed.' },
+  delivered: { label: 'Delivered', description: 'Your tote order has arrived.' },
+};
+
+export function getCustomerOrderJourney({ status, fulfillmentType = 'delivery', fallbackLabel = '', localTotesOnly = false } = {}) {
   const normalizedStatus = statusForFulfillment(normalizeCustomerOrderStatus(status), fulfillmentType);
   const stageKey = journeyStageKeyForStatus(normalizedStatus, fulfillmentType);
   const baseStages = fulfillmentType === 'pickup' ? PICKUP_JOURNEY_STAGES : DELIVERY_JOURNEY_STAGES;
   const currentIndex = baseStages.findIndex(stage => stage.key === stageKey);
-  const presentation = statusPresentation(normalizedStatus, fulfillmentType, fallbackLabel);
+  const presentation = (localTotesOnly && toteStages[normalizedStatus]) || statusPresentation(normalizedStatus, fulfillmentType, fallbackLabel);
   const progressPercent = currentIndex < 0
     ? 0
     : Math.round((currentIndex / Math.max(baseStages.length - 1, 1)) * 100);
@@ -120,6 +127,7 @@ export function getCustomerOrderJourney({ status, fulfillmentType = 'delivery', 
     statusDescription: presentation.description,
     stages: baseStages.map((stage, index) => ({
       ...stage,
+      ...(localTotesOnly && toteStages[stage.key]),
       state: currentIndex < 0 ? 'upcoming' : index < currentIndex ? 'complete' : index === currentIndex ? 'current' : 'upcoming',
     })),
   };

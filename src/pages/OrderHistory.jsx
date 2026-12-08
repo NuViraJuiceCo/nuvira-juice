@@ -171,7 +171,7 @@ function OrderCard({ order, index, bagReturn, userProfile }) {
     orderFulfillmentType: order.fulfillment_type,
     status: order.status,
   });
-  const journey = getCustomerOrderJourney({ status: order.status, fulfillmentType });
+  const journey = getCustomerOrderJourney({ status: order.status, fulfillmentType, localTotesOnly: shipment.localTotesOnly });
 
   // Resolve customer name from passed-down profile
 

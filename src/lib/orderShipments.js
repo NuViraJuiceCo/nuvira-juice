@@ -19,7 +19,12 @@ function shipmentItem(item, declared) {
   const product = match?.product || products.find(({ names }) => names.some(alias => name === alias || name.startsWith(alias + ' ')))?.product;
   if (!product && !declared && !String(item.product_id).startsWith('printify:')) return null;
   const options = item.variant_title || [item.color, item.size].filter(Boolean).join(' / ');
-  const variant = match?.variant || product?.variants.find(v => normalize(options) === normalize(v.color + ' / ' + v.size));
+  // Imported orders may use size/color, color/size, or omit a single-valued option.
+  const selection = normalize(options);
+  const matches = product?.variants.filter(v => selection && [
+    v.color + ' / ' + v.size, v.size + ' / ' + v.color, v.color, v.size,
+  ].some(value => normalize(value) === selection)) || [];
+  const variant = match?.variant || (matches.length && matches.every(v => v.image === matches[0].image) ? matches[0] : null);
   return { ...item, title: product?.name || item.title || item.name || 'Merchandise', quantity: item.quantity ?? 1,
     options, photo: variant?.image || item.image_url || product?.image,
     price: item.unitCents != null ? item.unitCents / 100 : item.price };
@@ -46,7 +51,9 @@ export function orderShipments(order = {}, hub = {}) {
   else if (['shipped', 'fulfilled', 'in transit'].includes(supplier)) label = 'Shipped';
   else if (['partial', 'partially fulfilled'].includes(supplier)) label = 'Partially shipped';
   else if (['in production', 'producing'].includes(supplier)) label = 'In production';
-  return { local, merch, onlyMerch, label, closed: ['Delivered', 'Refunded', 'Cancelled', 'Payment failed'].includes(label) };
+  const localTotesOnly = local.length > 0 && local.every(item =>
+    ['nuvira tote', 'large nuvira tote bag', 'nuvira tote bag'].includes(normalize(item.title || item.name)));
+  return { local, localTotesOnly, merch, onlyMerch, label, closed: ['Delivered', 'Refunded', 'Cancelled', 'Payment failed'].includes(label) };
 }
 
 export function isCustomerOrderClosed(order) {
