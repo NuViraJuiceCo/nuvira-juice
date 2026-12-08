@@ -63,9 +63,37 @@ test('delivery quote matches Shopify admin reference totals and rejects missing 
       } : {availableShippingRates:ship ? [{title:'Standard Delivery',handle:'standard',price:usd('4.95')}] : []};
       return {draftOrderCalculate:{calculatedDraftOrder,userErrors:[]}};
     }
-    const result = await quoteMerchDelivery(quote,destination,graphql);
+    const result = await quoteMerchDelivery(quote,destination,graphql,new Date('2026-10-14T17:00:00Z'));
     assert.equal(result.totalCents,Math.round(Number(total)*100));
     ship = false;
     await assert.rejects(quoteMerchDelivery(quote,destination,graphql),/No shipping service/);
+  }
+});
+
+test('private US holiday shipping adds forty cents once and prices the same shipping line for payment', async () => {
+  const { prepareMerchDelivery } = await import('../base44/functions/createPaymentIntent/merchDeliveryQuote.mjs');
+  const sku = '11442746464200219052';
+  const address = {address1:'Test',city:'Wentzville',provinceCode:'MO',zip:'63385',countryCode:'US'};
+  const usd = amount => ({amount,currencyCode:'USD'});
+  const set = amount => ({presentmentMoney:usd(amount)});
+  for (const [atCost, day, expected] of [
+    [true,'2026-10-14',5127], [true,'2026-10-15',5167], [true,'2026-12-07',5167],
+    [true,'2027-01-17',5167], [true,'2027-01-18',5127], [false,'2026-12-07',5127],
+  ]) {
+    const quote = {atCost,items:[{product_id:'printify:' + sku,quantity:9,unitCents:1000}],subtotalCents:9000};
+    let calculatedLine;
+    const graphql = async (_,args) => {
+      if (!args.input) return {productVariants:{nodes:[{sku,id:'variant',product:{vendor:'Printify'}}],pageInfo:{hasNextPage:false}}};
+      calculatedLine = args.input.shippingLine;
+      const order = calculatedLine ? {
+        subtotalPriceSet:set('90.00'),totalShippingPriceSet:set((expected/100).toFixed(2)),
+        totalTaxSet:set('10.00'),totalPriceSet:set(((10000+expected)/100).toFixed(2)),taxesIncluded:false,
+      } : {availableShippingRates:[{title:'Standard',handle:'rate',price:usd('51.27')}]};
+      return {draftOrderCalculate:{userErrors:[],calculatedDraftOrder:order}};
+    };
+    const result = await prepareMerchDelivery(quote,address,graphql,new Date(day+'T18:00:00Z'));
+    assert.deepEqual(calculatedLine,expected===5167 ? {title:'Standard',priceWithCurrency:usd('51.67')} : {shippingRateHandle:'rate'});
+    assert.deepEqual(result.draftInput.shippingLine,calculatedLine);
+    assert.equal(result.quote.shippingCents,expected);
   }
 });

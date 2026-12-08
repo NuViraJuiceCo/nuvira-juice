@@ -165,3 +165,7 @@
 .storefront-shop .goods-card-info > span { order: 1; margin: auto var(--card-inset) var(--card-inset); padding-top: 8px; }
 .storefront-shop .goods-card-info > span,
 .storefront-shop .storefront-product-card-copy > div > span:first-child { font-size: 15px; line-height: 1.4; font-weight: 600; }
+
+/* These cropped portraits meet the frame at the lower edge. */
+.goods-card-photo[data-portrait] { padding: 0; }
+.goods-card-photo[data-portrait] img { display: block; object-fit: cover; object-position: center bottom; }

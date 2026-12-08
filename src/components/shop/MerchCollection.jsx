@@ -42,7 +42,7 @@ export function GoodsCard({product, onAdd}) {
   const detail = product.legacy?.sizes?.join(' / ') || (colors.size > 1 ? colors.size+' colors' : variant?.color === 'Standard' ? variant.size : variant?.color);
   return <article className="goods-card">
     <Link to={path(product,variant)}>
-      <div className="goods-card-photo"><img {...merchImageProps(variant?.image || product.image, [240, 400, 640, 960], '(max-width: 680px) 48vw, (max-width: 1024px) 33vw, 320px')} alt="" loading="lazy" width="500" height="500"/>
+      <div className="goods-card-photo" data-portrait={['Heavyweight Logo Tee', 'Logo Crewneck'].includes(product.name) || undefined}><img {...merchImageProps(variant?.image || product.image, [240, 400, 640, 960], '(max-width: 680px) 48vw, (max-width: 1024px) 33vw, 320px')} alt="" loading="lazy" width="500" height="500"/>
         {!product.legacy && <span aria-hidden="true"><ArrowUpRight size={17}/></span>}</div>
       <div className="goods-card-info"><h3>{product.name}</h3><span>{price}</span></div>
       {detail && <p className="goods-card-color">{detail}</p>}
