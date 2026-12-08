@@ -1,3 +1,5 @@
+import { orderShipments, isCustomerOrderClosed } from '@/lib/orderShipments';
+import MerchShipment from '@/components/orders/MerchShipment';
 import React from 'react';
 import SEO from '@/components/SEO';
 import { Link, useNavigate } from 'react-router-dom';
@@ -92,9 +94,8 @@ function OrderHistoryContent() {
       || o.financial_status === 'refunded';
     return paymentWasCaptured;
   });
-  const TERMINAL_STATUSES = ['delivered', 'picked_up', 'cancelled', 'refunded'];
-  const activeOrders = validOrders.filter(o => !TERMINAL_STATUSES.includes(o.status));
-  const completedOrders = validOrders.filter(o => TERMINAL_STATUSES.includes(o.status));
+  const activeOrders = validOrders.filter(o => !isCustomerOrderClosed(o));
+  const completedOrders = validOrders.filter(o => isCustomerOrderClosed(o));
 
   return (
     <PullToRefresh onRefresh={refetch}>
@@ -157,10 +158,10 @@ const returnStatusColor = {
 
 function OrderCard({ order, index, bagReturn, userProfile }) {
   const immediateMotion = customerWebsiteMotionOverrides(isNativeAppRuntime());
-  const TERMINAL = ['delivered', 'picked_up', 'cancelled', 'refunded', 'failed'];
-  const isActive = !TERMINAL.includes(order.status);
+  const shipment = orderShipments(order);
+  const isActive = !isCustomerOrderClosed(order);
   const isCancelled = ['cancelled', 'refunded', 'failed'].includes(order.status);
-  const canReorder = !isActive
+  const canReorder = !shipment.merch.length && !isActive
     && Array.isArray(order.items)
     && order.items.length > 0
     && order.items.every(item => item?.product_id);
@@ -223,12 +224,14 @@ function OrderCard({ order, index, bagReturn, userProfile }) {
                 : isCancelled ? 'bg-destructive/10 text-destructive'
                 : 'bg-secondary text-muted-foreground'
               }`}>
-                {journey.statusLabel || statusLabels[order.status] || order.status}
+                {shipment.merch.length ? (shipment.onlyMerch ? 'Merchandise' : 'Delivery & shipping') : journey.statusLabel || statusLabels[order.status] || order.status}
               </Badge>
               <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
             </div>
           </div>
-          {isActive && journey.isKnownStage && (
+          {shipment.merch.length > 0 && <MerchShipment shipment={shipment} />}
+          {shipment.local.length > 0 && shipment.merch.length > 0 && <p className="mb-2 text-xs font-semibold">Local {fulfillmentType === 'pickup' ? 'pickup' : 'delivery'}</p>}
+          {!shipment.onlyMerch && isActive && journey.isKnownStage && (
             <div className="mb-3 rounded-xl bg-primary/[0.06] px-3 py-2.5">
               <div className="flex items-center justify-between gap-3 mb-1.5">
                 <p className="text-[10px] font-bold uppercase tracking-wide text-primary">{journey.statusLabel}</p>
@@ -240,7 +243,7 @@ function OrderCard({ order, index, bagReturn, userProfile }) {
               <p className="text-[10px] text-muted-foreground mt-1.5">{journey.statusDescription}</p>
             </div>
           )}
-          {bagReturn && (
+          {!shipment.onlyMerch && bagReturn && (
             <div className="flex items-center gap-1.5 mb-2">
               <Leaf className="w-3 h-3 text-primary" />
               <span className="text-[10px] text-muted-foreground">Return + Reward</span>
@@ -252,7 +255,7 @@ function OrderCard({ order, index, bagReturn, userProfile }) {
               )}
             </div>
           )}
-          {order.status === 'delivered' && (order.delivery_photo_url || order.delivery_drop_location) && (
+          {!shipment.onlyMerch && order.status === 'delivered' && (order.delivery_photo_url || order.delivery_drop_location) && (
             <div className="mb-3 flex items-center gap-3 border-t border-border/40 pt-3">
               {order.delivery_photo_url ? (
                 <img
@@ -281,12 +284,12 @@ function OrderCard({ order, index, bagReturn, userProfile }) {
           )}
           <div className="flex items-center gap-2">
             <div className="flex -space-x-2">
-              {order.items?.slice(0, 3).map((item, i) => (
+              {shipment.local.slice(0, 3).map((item, i) => (
                 <OrderItemThumbnail key={i} item={item} size="compact" className="border-2 border-card" />
               ))}
             </div>
             <p className="text-xs text-muted-foreground flex-1 truncate">
-              {order.items?.map(i => i.title).join(', ')}
+              {shipment.onlyMerch ? 'Order total' : shipment.local.map(i => i.title).join(', ')}
             </p>
             <div className="flex items-center gap-2">
               <p className="text-sm font-semibold">${order.total?.toFixed(2)}</p>
