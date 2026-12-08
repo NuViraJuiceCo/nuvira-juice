@@ -25,7 +25,7 @@ const check = (name, run) => { run(); checks += 1; console.log(`PASS ${name}`); 
 // No app mount, search tracking, network, checkout or provider execution.
 const bundled = await build({
   stdin: { contents: `import { Input } from './src/components/ui/input.jsx';
-    export function shopInput(search, setSearch) { return (${inputJsx}); }`,
+    export function shopInput(search, setSearch, searchInput = null) { return (${inputJsx}); }`,
   resolveDir: root, sourcefile: 'mobile-shop-search-contract.jsx', loader: 'jsx' },
   bundle: true, write: false, format: 'cjs', platform: 'node', jsx: 'automatic',
   external: ['react', 'react/jsx-runtime'], logLevel: 'silent',

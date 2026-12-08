@@ -286,10 +286,10 @@ function GuestView() {
               style={{ background: 'hsl(var(--card))', borderColor: `${REFRESH_ACCENT}22` }}>
               <div className="w-8 h-8 rounded-xl flex items-center justify-center mb-2"
                 style={{ background: `${REFRESH_ACCENT}25` }}>
-                <Icon className="w-4 h-4" style={{ color: '#1F7A3E' }} />
+                <Icon className="w-4 h-4" style={{ color: 'var(--reward-positive, #1F7A3E)' }} />
               </div>
               <p className="text-sm font-semibold text-foreground">{label}</p>
-              <p className="text-xs mt-0.5 font-bold" style={{ color: '#1F7A3E' }}>{pts}</p>
+              <p className="text-xs mt-0.5 font-bold" style={{ color: 'var(--reward-positive, #1F7A3E)' }}>{pts}</p>
             </div>
           ))}
         </div>
@@ -634,10 +634,10 @@ export default function Rewards() {
             >
               <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-2.5"
                 style={{ background: `${REFRESH_ACCENT}25` }}>
-                <Icon className="w-4 h-4" style={{ color: '#1F7A3E' }} />
+                <Icon className="w-4 h-4" style={{ color: 'var(--reward-positive, #1F7A3E)' }} />
               </div>
               <p className="text-sm font-bold mb-0.5 text-foreground">{label}</p>
-              <p className="text-xs font-bold" style={{ color: '#1F7A3E' }}>{pts}</p>
+              <p className="text-xs font-bold" style={{ color: 'var(--reward-positive, #1F7A3E)' }}>{pts}</p>
             </motion.div>
           ))}
         </div>
@@ -690,7 +690,7 @@ export default function Rewards() {
             style={{ background: `${REFRESH_ACCENT}15`, border: `1.5px solid ${REFRESH_ACCENT}40` }}>
             <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
               style={{ background: `${REFRESH_ACCENT}30` }}>
-              <Cake className="w-4 h-4" style={{ color: '#1F7A3E' }} />
+              <Cake className="w-4 h-4" style={{ color: 'var(--reward-positive, #1F7A3E)' }} />
             </div>
             <div>
               <p className="text-xs font-bold text-foreground">Birthday Perk</p>

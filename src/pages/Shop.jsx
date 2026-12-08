@@ -5,7 +5,7 @@ import PullToRefresh from '@/components/PullToRefresh';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { motion } from 'framer-motion';
 import { GoodsCard, featuredGoods, matchesGoods, department, prices } from '@/components/shop/MerchCollection';
@@ -42,6 +42,7 @@ const ALL_CATEGORIES = [
 ];
 
 export default function Shop({ seoActive = true }) {
+  const searchInput = useRef(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const legacyDepartment = searchParams.get('goods')?.toLowerCase();
   const requestedCategory = legacyDepartment || searchParams.get('category') || 'all';
@@ -306,14 +307,22 @@ export default function Shop({ seoActive = true }) {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
+            ref={searchInput}
             aria-label="Search products"
             placeholder="Search products…"
             onPointerDown={event => { event.currentTarget.dataset.pointerFocus = 'true'; }}
             onBlur={event => { delete event.currentTarget.dataset.pointerFocus; }}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-9 h-11 rounded-xl bg-secondary/50 border-0 text-base md:text-base"
+            className="pl-9 h-11 rounded-xl bg-secondary/50 border-0 text-base md:text-base pr-12"
           />
+          {search && (
+            <button type="button" aria-label="Clear search"
+              className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-xl text-muted-foreground"
+              onClick={() => { setSearch(''); searchInput.current?.focus(); }}>
+              <X size={16} aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 import ProductSort from '@/components/shop/ProductSort';
 import React from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
 import products from '@/lib/merch-products.json';
 import { merchImageProps } from '@/lib/merchImages';
@@ -36,13 +36,15 @@ function path(product, variant) {
   return '/product/'+product.handle+'.html'+(variant ? '?variant='+variant.id : '');
 }
 export function GoodsCard({product, onAdd}) {
+  const location = useLocation();
+  const shopQuery = location.pathname === '/shop' ? location.search : location.state?.shopQuery;
   const variant = cover(product);
   const colors = new Set(product.variants?.map(v => v.color));
   const amounts = prices(product);
   const price = amounts.length ? (Math.min(...amounts) !== Math.max(...amounts) ? 'From ' : '')+money(Math.min(...amounts)) : 'Check availability';
   const detail = product.legacy?.sizes?.join(' / ') || (colors.size > 1 ? colors.size+' colors' : variant?.color === 'Standard' ? variant.size : variant?.color);
   return <article className="goods-card">
-    <Link to={path(product,variant)}>
+    <Link to={path(product,variant)} state={shopQuery ? {shopQuery} : undefined}>
       <div className="goods-card-photo" data-portrait={['Heavyweight Logo Tee', 'Logo Crewneck'].includes(product.name) || undefined}><img {...merchImageProps(variant?.image || product.image, [240, 400, 640, 960], '(max-width: 680px) 48vw, (max-width: 1024px) 33vw, 320px')} alt="" loading="lazy" width="500" height="500"/>
         {!product.legacy && <span aria-hidden="true"><ArrowUpRight size={17}/></span>}</div>
       <div className="goods-card-info"><h3>{product.name}</h3><span>{price}</span></div>
@@ -58,8 +60,11 @@ export const featuredGoods = [
   ...products.filter(product => !featuredOrder.includes(product.name)),
 ];
 export function matchesGoods(product, search) {
+  const category = department(product.name);
   const terms = [
-    'NuVira Goods merch', department(product.name), product.name,
+    'NuVira Goods merch', category, product.name,
+    category === 'Headwear' ? 'hats' : '',
+    /\bTee\b/i.test(product.name) ? 'shirts t-shirts tshirts tees' : '',
     product.summary || product.legacy?.description, ...(product.variants || []).map(v => v.color),
   ].join(' ').toLowerCase();
   return search.trim().toLowerCase().split(/\s+/).every(word => terms.includes(word));

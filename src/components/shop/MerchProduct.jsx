@@ -1,6 +1,6 @@
 import { isNativeAppRuntime } from '@/lib/nativeRuntime';
 import React, {useEffect, useState} from 'react';
-import {Link,useSearchParams} from 'react-router-dom';
+import {Link,useLocation,useSearchParams} from 'react-router-dom';
 import {base44} from '@/api/base44Client';
 import {useAuth} from '@/lib/AuthContext';
 import SEO from '@/components/SEO';
@@ -49,6 +49,8 @@ function Purchase({variant, user, product}) {
 }
 export default function MerchProduct({product}) {
   const {user}=useAuth();const [params,setParams]=useSearchParams();
+  const {state} = useLocation();
+  const shopQuery = typeof state?.shopQuery === 'string' ? state.shopQuery : '';
   const requestedVariant = params.get('variant');
   const selectedVariant = product.variants.find(item=>item.id===requestedVariant);
   const variant=selectedVariant || product.variants.find(item=>item.retailCents) || product.variants[0];
@@ -57,7 +59,7 @@ export default function MerchProduct({product}) {
   const sizes = product.variants.filter(item => item.color === variant.color);
   const chooseColor = color => {
     const choices = product.variants.filter(item => item.color === color);
-    setParams({variant:(choices.find(item => item.size === variant.size) || choices[0]).id},{replace:true,preventScrollReset:true});
+    setParams({variant:(choices.find(item => item.size === variant.size) || choices[0]).id},{replace:true,preventScrollReset:true,state});
   };
   const drinkware = ['Daily Tumbler','Juice Glass','Press Apron'];
   const pairings = drinkware.includes(product.name)
@@ -69,7 +71,7 @@ export default function MerchProduct({product}) {
     .filter(name => name !== product.name).slice(0,4).map(name => products.find(item => item.name === name));
   return <div className="goods-detail" data-native-shop={isNativeAppRuntime() || undefined}>
     <SEO title={product.name} description={product.summary} image={variant.image || product.image} canonicalPath={path}/>
-    <Link to="/shop" className="goods-back"><ArrowLeft size={16}/>Back to shop</Link>
+    <Link to={{pathname: '/shop', search: shopQuery}} className="goods-back"><ArrowLeft size={16}/>Back to shop</Link>
     <div className="goods-overview">
       <MerchGallery key={product.handle+variant.color} product={product} variant={variant}/>
       <section className="goods-buy">
@@ -80,7 +82,7 @@ export default function MerchProduct({product}) {
             {colors.length===1 ? <span>{variant.color}</span> : colors.map(color=><button key={color} type="button" aria-pressed={color===variant.color} onClick={()=>chooseColor(color)}>{color}</button>)}
           </fieldset>
           <fieldset className="goods-options"><legend>Size</legend>
-            {sizes.length===1 ? <span>{variant.size}</span> : sizes.map(item=><button key={item.id} aria-pressed={item.id===variant.id} onClick={()=>setParams({variant:item.id},{replace:true,preventScrollReset:true})}>{item.size}{item.outOfStock?' · Sold out':''}</button>)}
+            {sizes.length===1 ? <span>{variant.size}</span> : sizes.map(item=><button key={item.id} aria-pressed={item.id===variant.id} onClick={()=>setParams({variant:item.id},{replace:true,preventScrollReset:true,state})}>{item.size}{item.outOfStock?' · Sold out':''}</button>)}
           </fieldset>
         </div>
         {variant.outOfStock ? <p role="status">Out of stock in this selection.</p> : variant.retailCents ? <Purchase key={variant.sku+'-'+(user?.id || 'guest')} variant={variant} user={user} product={product}/> : <p role="status">Pricing for this selection is being confirmed.</p>}
