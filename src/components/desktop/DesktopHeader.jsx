@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Bell, ShoppingBag, UserRound } from 'lucide-react';
+import { Bell, ShoppingBag, UserRound } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import { useCart } from '@/lib/cartContext';
 import { isAdminUser } from '@/lib/admin-access';
@@ -34,12 +34,6 @@ export default function DesktopHeader() {
   const { itemCount, openCartPreview } = useCart();
   return (
     <header className="nv-brand-header" data-home={pathname === '/'}>
-      <div className="nv-brand-announcement">
-        <div className="nv-brand-announcement-inner nv-brand-width">
-          <p>Freshly pressed in Wentzville. Delivered across greater St. Louis.</p>
-          <Link to="/delivery.html">Delivery Details <ArrowUpRight size={13} aria-hidden="true" /></Link>
-        </div>
-      </div>
       <div className="nv-brand-navigation">
         <Link to="/" {...navigationIntent('/')} aria-label="NuVira Juice Company home" className="nv-brand-logo">
           <img src={BRAND_IMAGES.wordmark} width="104" height="40" alt="NuVira Juice Company" />
