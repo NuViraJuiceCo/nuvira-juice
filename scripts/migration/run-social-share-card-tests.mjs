@@ -12,7 +12,7 @@ import { PUBLIC_PRODUCT_FALLBACKS } from '../../src/lib/public-product-catalog.j
 import { buildProductSeoMetadata, buildProductStructuredData } from '../../src/lib/product-seo.js';
 import { socialShareImageForUrl } from '../../src/lib/social-share-images.js';
 import { ownRouteMetadata, renderPublicShareHtml, renderProductCrawlerHtml, productCrawlerSeoPages, renderProductCanonicalRedirect, renderReturnPolicyCrawlerHtml, renderDeliveryPolicyCrawlerHtml } from '../seo/product-crawler-pages.mjs';
-import { SITE_SIZE_LIMIT_BYTES, assertSiteSize, measureSiteSize } from '../release/verify-site-size.mjs';
+import { SITE_SIZE_LIMIT_BYTES, assertSiteSize, measureSiteSize, buildOutputDirectory } from '../release/verify-site-size.mjs';
 
 const root = process.cwd();
 const { Helmet, HelmetData, HelmetProvider } = helmetPackage;
@@ -79,6 +79,8 @@ test('site-size guard fails before publishing oversized packages and is mandator
   assert.equal(SITE_SIZE_LIMIT_BYTES, 49_000_000);
   for (const bytes of [0, 47_267_584, 49_000_000]) assert.equal(assertSiteSize(bytes), bytes);
   for (const bytes of [-1, NaN, 49_000_001, 50_000_000, 53_383_538]) assert.throws(() => assertSiteSize(bytes), /maximum permitted/);
+  assert.equal(buildOutputDirectory(['--mode', 'production']), path.resolve('dist'));
+  assert.equal(buildOutputDirectory(['output', '--mode=production']), path.resolve('output'));
   assert.equal(JSON.parse(read('package.json')).scripts.build, 'vite build && node scripts/release/verify-site-size.mjs');
 });
 test('route selection is exact, same-origin and tracking-query independent', () => {
@@ -142,7 +144,12 @@ test('build emits six intended share surfaces without contaminating policy outpu
   const emitted = [];
   const bundle = { 'index.html': { type: 'asset', source: index } };
   productCrawlerSeoPages().generateBundle.call({ emitFile: file => emitted.push(file) }, {}, bundle);
-  assert.equal(emitted.length, 27); // 22 existing product + 4 policy + one supplemental shop
+  const merch = JSON.parse(fs.readFileSync('src/lib/merch-products.json','utf8'));
+  assert.equal(emitted.length, 27 + merch.length);
+  for (const product of merch) {
+    const page = emitted.find(file => file.fileName === 'product/'+product.handle+'.html');
+    assert.ok(page?.source.includes(product.image.replaceAll('&', '&amp;')));
+  }
   assert.equal(one(bundle['index.html'].source, 'property', 'og:image').content, socialShareImageForUrl('/').url);
   const template = renderProductCanonicalRedirect(index);
   for (const [name, renderer] of [['returns', renderReturnPolicyCrawlerHtml], ['delivery', renderDeliveryPolicyCrawlerHtml]]) {

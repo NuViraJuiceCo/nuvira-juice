@@ -527,6 +527,10 @@ Deno.serve(async (req) => {
   if (webhookMode === 'live' && event?.livemode === false) {
     return Response.json({ error: 'live_webhook_rejected_test_event' }, { status: 400 });
   }
+  if (webhookMode === 'sandbox' && event?.livemode === false &&
+      event.data?.object?.metadata?.nuvira_merch === 'sandbox_v1' && event.type.startsWith('payment_intent.')) {
+    return await (await import('./merchPayment.ts')).handleMerchPayment(event, true);
+  }
   if (webhookMode === 'sandbox' && !isCheckoutProviderSandboxEvent(event)) {
     return Response.json({ error: 'sandbox_webhook_rejected_unmarked_event' }, { status: 400 });
   }
@@ -537,7 +541,14 @@ Deno.serve(async (req) => {
 
   try {
     if (webhookMode === 'sandbox') {
+      if (event.data?.object?.metadata?.shipped_goods && event.type === 'payment_intent.succeeded')
+        await (await import('./merchPayment.ts')).handleMerchPayment(event,true);
       return await handleCheckoutProviderSandboxEvent(base44, event);
+    }
+
+    if (event.data?.object?.metadata?.nuvira_merch === 'v1' && event.type.startsWith('payment_intent.')) {
+      if (stagingSafeMode) throw Error('Merchandise settlement disabled in staging');
+      return await (await import('./merchPayment.ts')).handleMerchPayment(event);
     }
 
     const rewardLedgerSecret = Deno.env.get('LOYALTY_LEDGER_SECRET')
@@ -998,6 +1009,7 @@ Deno.serve(async (req) => {
           customer_email: customerEmail || '',
           customer_name: resolvedCustomerName,
           items: resolvedItems,
+          ...(orderData.shipped_goods ? {shipped_goods: orderData.shipped_goods} : {}),
           subtotal: orderData.subtotal || 0,
           delivery_fee: orderData.delivery_fee || 0,
           total: orderData.total || 0,
@@ -1365,6 +1377,10 @@ Deno.serve(async (req) => {
         await assertRouteCaptureApproved(base44.asServiceRole.entities, current);
       }
 
+      if (meta.shipped_goods) {
+        if (stagingSafeMode || !existingOrders.length || !checkoutData?.shipped_goods) throw Error('Mixed fulfillment receipt unavailable');
+        await (await import('./merchPayment.ts')).handleMerchPayment(event);
+      }
       if (existingOrders.length > 0) {
         const order = existingOrders[0];
 

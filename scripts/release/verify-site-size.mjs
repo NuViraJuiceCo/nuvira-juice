@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 // Base44 rejects extracted sites above 50 MB. Leave 1 MB of explicit headroom.
@@ -35,8 +36,13 @@ export function measureSiteSize(directory) {
   }
   return { bytes, files };
 }
+export function buildOutputDirectory(args) {
+  const { positionals } = parseArgs({ args, options: { mode: { type: 'string' } }, allowPositionals: true });
+  if (positionals.length > 1) throw new Error('Supply one build output directory.');
+  return path.resolve(positionals[0] || 'dist');
+}
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const directory = path.resolve(process.argv[2] || 'dist');
+  const directory = buildOutputDirectory(process.argv.slice(2));
   const result = measureSiteSize(directory);
   assertSiteSize(result.bytes);
   console.log(JSON.stringify({ ok: true, suite: 'built-site-size', directory, ...result, limit_bytes: SITE_SIZE_LIMIT_BYTES, headroom_bytes: SITE_SIZE_LIMIT_BYTES - result.bytes }));

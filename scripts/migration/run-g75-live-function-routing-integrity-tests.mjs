@@ -64,11 +64,18 @@ const adminMappedActions = gatewayMapKeys(adminGatewaySource);
 const customerMappedActions = gatewayMapKeys(customerGatewaySource);
 const mappedActions = new Set([...adminMappedActions, ...customerMappedActions]);
 
+// This production function ships independently of the main Base44 function bundle.
+const merchDeployment = path.join(repoRoot, 'config/release/merch-checkout');
+const merchDefinition = JSON.parse(fs.readFileSync(path.join(merchDeployment, 'function.jsonc'), 'utf8'));
+assert.equal(merchDefinition.name, 'merchCheckout');
+const merchEntry = path.join(merchDeployment, merchDefinition.entry);
+assert.match(fs.readFileSync(merchEntry, 'utf8'), /Deno\.serve/);
+
 const failures = [];
 const routes = [];
 for (const [functionName, locations] of [...invocationLocations.entries()].sort(([a], [b]) => a.localeCompare(b))) {
   const standalonePath = path.join(repoRoot, 'base44/functions', functionName, 'entry.ts');
-  const standalone = fs.existsSync(standalonePath);
+  const standalone = fs.existsSync(standalonePath) || (functionName === merchDefinition.name && fs.existsSync(merchEntry));
   const clientRouted = clientSource.includes(`'${functionName}'`);
   const adminHandler = fs.existsSync(path.join(adminHandlerRoot, functionName, 'entry.ts'));
   const customerHandler = fs.existsSync(path.join(customerHandlerRoot, functionName, 'entry.ts'));

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { PUBLIC_PRODUCT_FALLBACKS } from '../../src/lib/public-product-catalog.js';
 import {
   DELIVERY_POLICY_CONTENT,
@@ -118,7 +119,7 @@ export function renderProductCanonicalRedirect(indexHtml) {
 
 export function renderProductCrawlerHtml(indexHtml, product) {
   const metadata = buildProductSeoMetadata(product);
-  const shareCard = socialShareImageForUrl(metadata.canonicalUrl);
+  const shareCard = product.slug && product.category === "merch" && product.slug !== "large-nuvira-tote-bag" ? null : socialShareImageForUrl(metadata.canonicalUrl);
   const socialImage = shareCard?.url || metadata.image;
   const socialAlt = shareCard?.alt || `${product.title} from NuVira Juice Co.`;
   const structuredData = buildProductStructuredData(product);
@@ -263,6 +264,12 @@ export function productCrawlerSeoPages() {
       // Base44 may still apply hosting-layer metadata to extensionless requests.
       this.emitFile({ type: 'asset', fileName: 'shop/index.html', source: renderPublicShareHtml(canonicalIndexHtml, '/shop') });
 
+      for (const item of JSON.parse(readFileSync(new URL('../../src/lib/merch-products.json',import.meta.url),'utf8'))) {
+        const variant = item.variants.find(v=>v.retailCents);
+        const product = {id:variant.id, slug:item.handle, title:item.name, seo_title:item.name,
+          category:'merch',image_url:item.image,description:item.description,price:variant.retailCents/100};
+        this.emitFile({type:'asset',fileName:'product/'+item.handle+'.html',source:renderProductCrawlerHtml(canonicalIndexHtml,product)});
+      }
       for (const product of PUBLIC_PRODUCT_FALLBACKS) {
         const metadata = buildProductSeoMetadata(product);
         const source = renderProductCrawlerHtml(canonicalIndexHtml, product);
