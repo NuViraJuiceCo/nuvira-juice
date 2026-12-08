@@ -314,7 +314,7 @@ export default function Shop({ seoActive = true }) {
             onBlur={event => { delete event.currentTarget.dataset.pointerFocus; }}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-9 pr-12 h-11 rounded-xl bg-secondary/50 border-0 text-base md:text-base"
+            className="pl-9 h-11 rounded-xl bg-secondary/50 border-0 text-base md:text-base pr-12"
           />
           {search && (
             <button type="button" aria-label="Clear search"
