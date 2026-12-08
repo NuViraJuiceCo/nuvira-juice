@@ -14,6 +14,7 @@ const money = value => new Intl.NumberFormat('en-US', { style: 'currency', curre
 export default function CartPreview() {
   const { items, subtotal, itemCount, cartPreview, closeCartPreview, restoreCartPreviewFocus, updateQuantity, removeItem } = useCart();
   const guidance = orderMinimumGuidance(items);
+  const mixedDelivery = items.some(isPrintifyLine) && items.some(item => !isPrintifyLine(item));
   const addedItemPresent = cartPreview?.addedTitle && items.some(item => item.title === cartPreview.addedTitle);
   return (
     <Dialog.Root open={Boolean(cartPreview?.open)} onOpenChange={open => { if (!open) closeCartPreview(); }}>
@@ -49,7 +50,7 @@ export default function CartPreview() {
                     <div className="nv-cart-preview-photo"><ProductPhoto product={item} thumbnail alt="" width="80" height="96" loading="lazy" fallback={<ShoppingBag size={28} aria-hidden="true" />} /></div>
                     <div className="nv-cart-preview-item-info">
                       <h3>{item.title}</h3>
-                      {items.some(isPrintifyLine) && <p className="text-xs text-muted-foreground">{isPrintifyLine(item) ? 'Ships from Printify' : 'Local NuVira delivery'}</p>}
+                      {mixedDelivery && <p className="text-xs text-muted-foreground">{isPrintifyLine(item) ? 'Shipped merchandise' : 'Local NuVira delivery'}</p>}
                       {item.size && <p className="nv-cart-preview-item-size">{item.size}</p>}
                       <strong>{money(item.price * item.quantity)}</strong>
                       <div className="nv-cart-preview-item-controls">

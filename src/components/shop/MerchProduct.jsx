@@ -35,7 +35,7 @@ function Purchase({variant, user, product}) {
   }
   return <div className="goods-purchase space-y-4">
     <p className="text-xl font-semibold">{money(unit)}{unit<variant.retailCents?' · Your at-cost price':''}</p>
-    <p className="text-sm">Ships separately from Printify. Shipping and tax are calculated at checkout.</p>
+    <p className="text-sm">Ships separately from local deliveries. Shipping and tax are calculated at checkout.</p>
     <div className="flex items-center gap-3">
       <div className="goods-stepper flex items-center rounded-xl" role="group" aria-label="Quantity">
         <button className="grid h-11 w-11 place-items-center" disabled={quantity<=1} onClick={()=>setQuantity(quantity-1)} aria-label="Decrease quantity"><Minus size={16}/></button>

@@ -408,7 +408,7 @@ export default function OrderConfirmation() {
           ))}
           {order.shipped_goods && <>
             <div className="flex justify-between text-sm"><span>Local delivery</span><span>${Number(order.delivery_fee || 0).toFixed(2)}</span></div>
-            <h4 className="my-2 border-t pt-3 text-sm font-semibold">Ships from Printify</h4>
+            <h4 className="my-2 border-t pt-3 text-sm font-semibold">Shipped merchandise</h4>
             {order.shipped_goods.items?.map(item => (
               <div key={item.product_id} className="mb-1 flex justify-between gap-4 text-sm">
                 <span>{item.quantity} × {item.title}<small className="block text-muted-foreground">{[item.color, item.size].filter(Boolean).join(' · ')}</small></span>

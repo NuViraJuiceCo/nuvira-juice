@@ -932,7 +932,7 @@
         "color": "White",
         "size": "S",
         "id": "68505577259098",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15278270858721858307_2048.jpg?v=1796681986",
         "retailCents": 4000
       },
       {
@@ -948,7 +948,7 @@
         "color": "White",
         "size": "M",
         "id": "68505577291866",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15278270858721858307_2048.jpg?v=1796681986",
         "retailCents": 4000
       },
       {
@@ -964,7 +964,7 @@
         "color": "White",
         "size": "L",
         "id": "68505577324634",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15278270858721858307_2048.jpg?v=1796681986",
         "retailCents": 4000
       },
       {
@@ -980,7 +980,7 @@
         "color": "White",
         "size": "XL",
         "id": "68505577357402",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15278270858721858307_2048.jpg?v=1796681986",
         "retailCents": 4000
       },
       {
@@ -996,7 +996,7 @@
         "color": "White",
         "size": "2XL",
         "id": "68505577390170",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15278270858721858307_2048.jpg?v=1796681986",
         "retailCents": 4600
       },
       {
@@ -1012,7 +1012,7 @@
         "color": "White",
         "size": "3XL",
         "id": "68505577422938",
-        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/129665977882215944_2048.jpg?v=1796677710",
+        "image": "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15278270858721858307_2048.jpg?v=1796681986",
         "retailCents": 5400
       }
     ],
@@ -1037,6 +1037,25 @@
       "Fabric": "9.5 oz fleece, 80% ring-spun cotton and 20% polyester",
       "Fit": "Relaxed crewneck",
       "Finish": "Garment-dyed with a sewn-in twill label"
+    },
+    "galleryByColor": {
+      "Pepper": [
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1610725310963983666_2048.jpg?v=1796681937",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8804168190567856101_2048.jpg?v=1796681994",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/8388467078575193054_2048.jpg?v=1796682003",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/13087316442674381559_2048.jpg?v=1796682008",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15137294792728091575_2048.jpg?v=1796682013",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/9148365264307571803_2048.jpg?v=1796682020"
+      ],
+      "White": [
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15278270858721858307_2048.jpg?v=1796681986",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1933238145928951923_2048.jpg?v=1796681927",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/11097952748047585898_2048.jpg?v=1796681944",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/12400132327267718732_2048.jpg?v=1796681951",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/15189555988977590938_2048.jpg?v=1796681960",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/17443015056538015086_2048.jpg?v=1796681968",
+        "https://cdn.shopify.com/s/files/1/0692/8823/1002/files/1415098859851837801_2048.jpg?v=1796681976"
+      ]
     }
   },
   {
