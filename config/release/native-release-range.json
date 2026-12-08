@@ -67,6 +67,66 @@
       "number": 788,
       "merge_commit": "0eaff654fb83c076705c085d2148b614e83b97cf",
       "title": "Represent the internal main-branch sync performed during PR #788"
+    },
+    {
+      "number": 834,
+      "merge_commit": "734ef369c5a0f89485fa8fec06db10057d6c36ae",
+      "title": "Merge remote-tracking branch 'origin/main' into fix/native-shop-parity",
+      "source_pr_url": "https://github.com/NuViraJuiceCo/nuvira-juice/pull/834",
+      "source_pr_head_commit": "cf90971fab0faccd0b694ff4ba0f83050b375b16",
+      "source_pr_merge_commit": "f200e8aedd24094920f2669785755a188a178c9f",
+      "integration_parent_commits": [
+        "3c50bfefe1fb60941d513d33c40d1ba05d04cfb7",
+        "c8f8407185bf31cd21cc653408c693a9c987b786"
+      ]
+    },
+    {
+      "number": 834,
+      "merge_commit": "3c50bfefe1fb60941d513d33c40d1ba05d04cfb7",
+      "title": "Merge branch 'fix/cart-drawer-framing' into fix/native-shop-parity",
+      "source_pr_url": "https://github.com/NuViraJuiceCo/nuvira-juice/pull/834",
+      "source_pr_head_commit": "cf90971fab0faccd0b694ff4ba0f83050b375b16",
+      "source_pr_merge_commit": "f200e8aedd24094920f2669785755a188a178c9f",
+      "integration_parent_commits": [
+        "368a5f529ec269b90cdfb85cfe74174ab6264bb8",
+        "8f3a1da9357639ac2151833fbbbc3d7d653da584"
+      ]
+    },
+    {
+      "number": 831,
+      "merge_commit": "6d55d01551f783dfa4805506b5842ac42728fda3",
+      "title": "Merge remote-tracking branch 'origin/main' into fix/product-gallery-framing",
+      "source_pr_url": "https://github.com/NuViraJuiceCo/nuvira-juice/pull/831",
+      "source_pr_head_commit": "638f4053cece07602e047bdd87f6f24a2a203492",
+      "source_pr_merge_commit": "e24f03dbc12b8d0328a89331ff36bc9bb3401575",
+      "integration_parent_commits": [
+        "7153a2bcb5fc81f2aa4b654e7cfd184514ee9177",
+        "acf8fd5bcdacdf8f8a1e68f86b26425ec2357548"
+      ]
+    },
+    {
+      "number": 830,
+      "merge_commit": "a7f016f58c5b35759b691adcecdebfcefaddd916",
+      "title": "Merge remote-tracking branch 'origin/main' into fix/storefront-menus",
+      "source_pr_url": "https://github.com/NuViraJuiceCo/nuvira-juice/pull/830",
+      "source_pr_head_commit": "0e3784ad530b27e91a3ff2d30ee63c15f064c5be",
+      "source_pr_merge_commit": "acf8fd5bcdacdf8f8a1e68f86b26425ec2357548",
+      "integration_parent_commits": [
+        "27e9ad997ec498415a90e9555f726863d8ec20f5",
+        "5ee42656eb892b62ab770927740d08666e584a80"
+      ]
+    },
+    {
+      "number": 823,
+      "merge_commit": "f131fe82f1f494cc02a9b90c23698885c7c5be3d",
+      "title": "Record the main integration with the identical reviewed PR #823 tree",
+      "source_pr_url": "https://github.com/NuViraJuiceCo/nuvira-juice/pull/823",
+      "source_pr_head_commit": "a53036d659a82753038659ea508bda95b8d9e8cb",
+      "source_pr_merge_commit": "5ea4b0f6b5b8caceaba5e92c2d15b013c2aa8b7c",
+      "integration_parent_commits": [
+        "10d4c793beb0c900b7f3c91827b94a394259b5d5",
+        "5ea4b0f6b5b8caceaba5e92c2d15b013c2aa8b7c"
+      ]
     }
   ],
   "allow_empty_included_prs_when_no_merge_commits": true
