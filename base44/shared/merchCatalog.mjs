@@ -180,7 +180,7 @@ export function merchSubtotal(user, items) {
     const unitCents = costs ? costs[item.sku] : item.retailCents;
     return { product_id, quantity, title: product.name, color: item.color, size: item.size, unitCents };
   });
-  return { items: lines, subtotalCents: lines.reduce((sum, line) => sum + line.quantity * line.unitCents, 0) };
+  return { ...(costs ? { atCost: true } : {}), items: lines, subtotalCents: lines.reduce((sum, line) => sum + line.quantity * line.unitCents, 0) };
 }
 
 export function previewSelections() {

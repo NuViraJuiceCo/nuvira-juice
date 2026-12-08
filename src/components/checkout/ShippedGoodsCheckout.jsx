@@ -1,8 +1,13 @@
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {base44} from '@/api/base44Client';
 import {Input} from '@/components/ui/input';
 import {goodsRequestItems} from '@/lib/bagFulfillment';
+import { ArrowLeft, ArrowRight, ChevronDown, LockKeyhole } from 'lucide-react';
+import SEO from '@/components/SEO';
+import { BRAND_IMAGES } from '@/lib/brandImages';
+import ShippedOrderItems, { ShippedItemPhoto } from './ShippedOrderItems';
+import './shipped-checkout.css';
 import EmbeddedPayment from './EmbeddedPayment';
 const money = cents => '$'+(cents/100).toFixed(2);
 const fields = [
@@ -21,6 +26,18 @@ export default function ShippedGoodsCheckout({items, user, onPaid}) {
   const [error,setError]=useState(''),[busy,setBusy]=useState(false);
   const attempt=useRef(crypto.randomUUID()), locked=useRef(false);
   const emailRef=useRef(''), nameRef=useRef('');
+  const summaryRef = useRef(null);
+  const paymentHeading = useRef(null);
+  const count = items.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = quote?.subtotalCents ?? items.reduce((sum, item) => sum + Math.round(item.price * 100) * item.quantity, 0);
+  useEffect(() => {
+    const width = window.matchMedia('(min-width: 840px)');
+    function syncSummary() { if (summaryRef.current) summaryRef.current.open = width.matches; }
+    syncSummary();
+    width.addEventListener('change', syncSummary);
+    return () => width.removeEventListener('change', syncSummary);
+  }, []);
+  useEffect(() => { if (payment) paymentHeading.current?.focus(); }, [payment]);
   function reset() {
     setQuote(null);setPayment(null);setError('');attempt.current=crypto.randomUUID();
   }
@@ -33,7 +50,7 @@ export default function ShippedGoodsCheckout({items, user, onPaid}) {
     nameRef.current=address.firstName+' '+address.lastName;
     try {
       const result=await checkout({mode:quote?'pay':'quote',email:emailRef.current,
-        destination:{...address,countryCode:'US'},items:goodsRequestItems(items),
+        destination:{...address,provinceCode:address.provinceCode.trim().toUpperCase(),countryCode:'US'},items:goodsRequestItems(items),
         attempt:attempt.current,expectedTotal:quote?.totalCents});
       if(result.paid)finish();
       else if(result.clientSecret)setPayment(result);
@@ -43,27 +60,50 @@ export default function ShippedGoodsCheckout({items, user, onPaid}) {
   }
   function finish() {setPaid(true);onPaid();}
   if(paid)return <p role="status">Payment received. Your merchandise receipt will go to {emailRef.current}.</p>;
-  return <section className="mx-auto my-4 max-w-2xl space-y-5 rounded-2xl border border-border bg-card p-4 text-card-foreground sm:my-8 sm:p-8">
-    <Link to="/cart" className="inline-flex min-h-11 items-center underline underline-offset-4">Back to bag</Link>
-    <h1 className="font-heading text-3xl">Shipping and payment</h1>
-    <ul aria-label="Items to ship" className="divide-y divide-border border-y border-border">
-      {items.map(item => <li key={item.cart_line_key || item.product_id} className="flex items-baseline gap-3 py-2">
-        <span className="shrink-0 tabular-nums">{item.quantity} ×</span>
-        <span className="min-w-0"><strong>{item.title}</strong>{item.size && <span className="block text-sm text-muted-foreground">{item.size}</span>}</span>
-      </li>)}
-    </ul>
-    <form onSubmit={submit} onChange={reset} className="rounded-2xl border border-border bg-background p-4 text-foreground sm:p-5">
-      <fieldset disabled={busy||!!payment} className="grid min-w-0 grid-cols-2 gap-3">
-      <legend className="mb-3 font-heading text-xl font-bold">Shipping details</legend>
-      <label className="col-span-2 text-sm font-semibold">Email<Input className="mt-1 min-h-11 rounded-xl border-foreground/40 bg-card text-base text-card-foreground md:text-base" name="email" type="email" required readOnly={!!user?.email} defaultValue={user?.email} autoComplete="email"/></label>
-      {fields.map(([name,label,autoComplete])=><label className={'min-w-0 text-sm font-semibold '+((name.startsWith('address') || name==='city')?'col-span-2':'')} key={name}>{label}
-        <Input className="mt-1 min-h-11 rounded-xl border-foreground/40 bg-card text-base text-card-foreground md:text-base" name={name} autoComplete={autoComplete} placeholder={name==='provinceCode'?'MO':undefined} pattern={name==='provinceCode'?'[A-Za-z]{2}':undefined} required={name!=='address2'} maxLength={name==='provinceCode'?2:160}/></label>)}
-      {quote && <dl className="col-span-2 space-y-1">{[['Merchandise',quote.subtotalCents],['Shipping',quote.shippingCents],['Estimated tax',quote.taxCents],['Total',quote.totalCents]].map(([label,cents])=><div key={label} className="flex justify-between"><dt>{label}</dt><dd>{money(cents)}</dd></div>)}</dl>}
-      {!payment && <button type="submit" className="col-span-2 min-h-12 rounded-xl bg-[#17543c] px-5 font-semibold text-white hover:bg-[#123c2e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{busy?'Checking…':quote?'Continue to payment':'Calculate shipping and tax'}</button>}
-    </fieldset></form>
-    {payment && <EmbeddedPayment clientSecret={payment.clientSecret} publishableKey={payment.publishableKey}
-      total={quote.totalCents/100} customerName={nameRef.current} customerEmail={emailRef.current} isSubmitting={busy}
-      setIsSubmitting={setBusy} onSuccess={finish} onError={setError}/>}
-    {error&&<p role="alert">{error}</p>}
-  </section>;
+  return <main className="ship-page">
+    <SEO title="Checkout" noindex />
+    <div className="ship-wrap">
+      <header className="ship-brand"><img src={BRAND_IMAGES.wordmark} alt="NuVira Juice Company" /><span><LockKeyhole size={15} /> Secure checkout</span></header>
+      <Link className="ship-back" to="/cart"><ArrowLeft size={16} /> Back to bag</Link>
+      <h1>Checkout</h1>
+      <div className="ship-layout">
+        <aside className="ship-summary" aria-label="Order summary">
+          <details ref={summaryRef}>
+            <summary><span className="ship-mini">{items.slice(0,2).map(item => <ShippedItemPhoto key={item.product_id} item={item} />)}</span>
+              <span className="ship-summary-title">Order summary<small>{count} {count === 1 ? 'item' : 'items'}</small></span><ChevronDown size={18} /></summary>
+            <ShippedOrderItems items={items} quote={quote} />
+          </details>
+          <dl className="ship-totals" aria-live="polite">
+            <div><dt>Subtotal</dt><dd>{money(subtotal)}</dd></div>
+            {quote ? <>
+              <div><dt>Shipping</dt><dd>{money(quote.shippingCents)}</dd></div>
+              <div><dt>Estimated tax</dt><dd>{money(quote.taxCents)}</dd></div>
+              <div className="ship-total"><dt>Total</dt><dd>{money(quote.totalCents)}</dd></div>
+            </> : <div className="ship-pending"><dt>Shipping &amp; tax</dt><dd>Enter address</dd></div>}
+          </dl>
+        </aside>
+        <div className="ship-main">
+          <form onSubmit={submit} onChange={reset}>
+            <fieldset disabled={busy || !!payment}>
+              <legend>Contact</legend>
+              <label>Email<Input name="email" type="email" required readOnly={!!user?.email} defaultValue={user?.email} autoComplete="email" /></label>
+            </fieldset>
+            <fieldset disabled={busy || !!payment}>
+              <legend>Shipping address</legend>
+              <div className="ship-fields">{fields.map(([name,label,autoComplete]) =>
+                <label className={'ship-field-' + name} key={name}>{label}<Input name={name} autoComplete={autoComplete}
+                  placeholder={name === 'provinceCode' ? 'MO' : undefined} pattern={name === 'provinceCode' ? '[A-Za-z]{2}' : undefined}
+                  required={name !== 'address2'} maxLength={name === 'provinceCode' ? 2 : 160} /></label>)}</div>
+            </fieldset>
+            {error && <p role="alert" className="ship-error">{error}</p>}
+            {!payment && <button className="ship-next" type="submit" disabled={busy}>{busy ? 'Checking…' : quote ? 'Continue to payment · ' + money(quote.totalCents) : 'Calculate shipping and tax'}<ArrowRight size={18} /></button>}
+          </form>
+          {payment && <section className="ship-payment"><h2 ref={paymentHeading} tabIndex="-1">Payment</h2>
+            <EmbeddedPayment clientSecret={payment.clientSecret} publishableKey={payment.publishableKey}
+              total={quote.totalCents/100} customerName={nameRef.current} customerEmail={emailRef.current} isSubmitting={busy}
+              setIsSubmitting={setBusy} onSuccess={finish} onError={setError} /></section>}
+        </div>
+      </div>
+    </div>
+  </main>;
 }

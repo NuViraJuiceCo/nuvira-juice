@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { availableCreditBalance } from '@/lib/creditBalance';
 import SEO from '@/components/SEO';
 import {isPrintifyLine, goodsRequestItems} from '@/lib/bagFulfillment';
+import ShippedOrderItems from '@/components/checkout/ShippedOrderItems';
 import ShippedGoodsCheckout from '@/components/checkout/ShippedGoodsCheckout';
 import useShippedBagQuote from '@/components/checkout/useShippedBagQuote';
 import CheckoutExperience, { CheckoutAction, CheckoutAddress, CheckoutRewardNotice } from '@/components/checkout/CheckoutExperience';
@@ -1317,7 +1318,7 @@ function CheckoutFlow() {
           </div>
           {shippedItems.length>0 && <section className="my-3 border-y py-3" aria-label="Shipped merchandise">
             <h4 className="font-semibold">Ships separately</h4>
-            {shippedItems.map(item=><p key={item.product_id} className="mt-1 text-sm">{item.quantity} × {item.title} · {item.size}</p>)}
+            <ShippedOrderItems items={shippedItems} quote={shipped.quote} />
             {shipped.quote ? <dl className="mt-2 text-sm">{[['Merchandise',shipped.quote.subtotalCents],['Shipping',shipped.quote.shippingCents],['Estimated tax',shipped.quote.taxCents]].map(([label,value])=><div key={label} className="flex justify-between"><dt>{label}</dt><dd>${(value/100).toFixed(2)}</dd></div>)}</dl>
             : <p role="status">{shipped.error || 'Shipping and tax calculated for your delivery address.'} {shipped.error && <button type="button" className="underline" onClick={shipped.retry}>Retry estimate</button>}</p>}
           </section>}
