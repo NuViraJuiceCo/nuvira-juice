@@ -1,3 +1,4 @@
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 
@@ -69,15 +70,20 @@ export function PrivateMerchSelector({ products, pricingTier }) {
   return <section className="mx-auto my-6 max-w-3xl px-5" aria-label="Private merch pricing">
     <h2 className="text-xl font-semibold">{pricingTier === 'cost' ? 'Your at-cost merch preview' : 'Retail merch preview'}</h2>
     <label className="mt-3 block">Product
-      <select className="block min-h-11 w-full rounded border px-2" value={product.id} onChange={event => {
-        setProductId(event.target.value);
-        setVariantIndex(0);
-      }}>{products.map(item => <option value={item.id} key={item.id}>{item.name}</option>)}</select>
+      <Select value={product.id} onValueChange={id => { setProductId(id); setVariantIndex(0); }}>
+        <SelectTrigger aria-label="Product"><SelectValue /></SelectTrigger>
+        <SelectContent mobileDrawer={false}>
+          {products.map(item => <SelectItem value={item.id} key={item.id}>{item.name}</SelectItem>)}
+        </SelectContent>
+      </Select>
     </label>
     <label className="mt-2 block">Variant
-      <select className="block min-h-11 w-full rounded border px-2" value={variantIndex} onChange={event => setVariantIndex(Number(event.target.value))}>
-        {product.variants.map((v, i) => <option key={v.color + v.size} value={i}>{v.color} · {v.size}</option>)}
-      </select>
+      <Select value={String(variantIndex)} onValueChange={index => setVariantIndex(Number(index))}>
+        <SelectTrigger aria-label="Variant"><SelectValue /></SelectTrigger>
+        <SelectContent mobileDrawer={false}>
+          {product.variants.map((v, i) => <SelectItem key={v.sku} value={String(i)}>{v.color} · {v.size}</SelectItem>)}
+        </SelectContent>
+      </Select>
     </label>
     <CheckoutSubtotal key={variant.sku} sku={variant.sku} />
     <DeliveryPreview key={"delivery-" + variant.sku} sku={variant.sku} />

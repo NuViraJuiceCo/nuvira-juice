@@ -130,7 +130,23 @@
 .shop-title-copy { min-height: clamp(146px, 20vw, 272px); display: flex; flex-direction: column; justify-content: center; }
 .storefront-shop .storefront-shop-search { grid-column: 1 / -1; }
 .shop-result-order { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 0 0 12px; color: #495d50; font-size: 14px; }
-.shop-result-order select { min-height: 44px; max-width: 70%; padding: 8px 12px; border: 1px solid #ccd6cc; border-radius: 12px; background: #fff; color: #153e2e; font: inherit; font-weight: 600; }
+.shop-sort-trigger { width: auto; min-width: min(11rem, 58vw); background: #fff; border-color: #cbd8cd; color: #163b2c; font-weight: 600; }
+.storefront-shop .storefront-shop-search input:focus { box-shadow: none; }
+.storefront-shop .storefront-shop-search input[data-pointer-focus]:focus { outline: none; }
+.storefront-shop .storefront-shop-search input:not([data-pointer-focus]):focus-visible { outline: 2px solid #28794b; outline-offset: -2px; }
+
+.storefront-shop .storefront-product-grid :is(.storefront-product-card, .goods-card) {
+  box-shadow: 0 2px 4px -1px #082d201c, 0 10px 22px -10px #082d2040;
+}
+.storefront-shop .goods-card-photo > span {
+  right: 12px; bottom: 12px; width: 44px; height: 44px;
+  border: 1px solid #ffffffa6; box-shadow: 0 4px 16px #082d2026, inset 0 1px 0 #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .storefront-shop .storefront-product-grid :is(.storefront-product-card, .goods-card):hover {
+    box-shadow: 0 3px 6px -2px #082d2026, 0 14px 28px -10px #082d204d;
+  }
+}
 .storefront-shop :is(select, .storefront-shop-filters button):focus-visible { outline: 2px solid #227145; outline-offset: -3px; }
 [data-desktop-brand="true"] .storefront-shop .shop-title-banner { margin-inline: 0; }
 @media (min-width: 1024px) {

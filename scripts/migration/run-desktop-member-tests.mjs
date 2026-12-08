@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { transformSync } from 'esbuild';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import * as select from '@radix-ui/react-select';
 import * as icons from 'lucide-react';
 import { customerDashboardOrders } from '../../src/lib/customerDashboardQueries.js';
 import { REFERRAL_OFFER } from '../../src/lib/referralOffer.js';
@@ -70,6 +71,10 @@ assert.match(html, /Code copied/);
 checks.push('Referral offer matches existing five-referral milestone; copy and email states remain accessible and minimums remain explicit');
 
 const Partner = load('src/components/desktop/DesktopPartner.jsx', {
+  '@/components/ui/select': {
+    Select: select.Root, SelectTrigger: select.Trigger, SelectValue: select.Value,
+    SelectContent: select.Content, SelectItem: select.Item,
+  },
   '@/lib/brandImages': { BRAND_IMAGES: { aboutHeroEvent: '/event.jpg' }, websiteBrandImageProps: src => ({ src }) },
 });
 html = render(Partner, { form: { name: '', business: '', email: '', phone: '', type: '', notes: '' } });
@@ -77,6 +82,7 @@ assert.equal((html.match(/required=""/g) || []).length, 4);
 assert.equal((html.match(/autoComplete=/g) || []).length, 4);
 assert.match(html, /href="#partnership-inquiry"/);
 assert.match(html, /id="partnership-inquiry"/);
+assert.match(html, /role="combobox"[^>]*id="partner-type"/);
 assert.match(html, /alt="NuVira serving fresh juice at a local community event"/);
 html = render(Partner, { form: {}, loading: true });
 assert.match(html, /disabled=""/);

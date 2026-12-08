@@ -1,3 +1,4 @@
+import ProductSort from '@/components/shop/ProductSort';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import SEO from '@/components/SEO';
 import PullToRefresh from '@/components/PullToRefresh';
@@ -307,6 +308,8 @@ export default function Shop({ seoActive = true }) {
           <Input
             aria-label="Search products"
             placeholder="Search products…"
+            onPointerDown={event => { event.currentTarget.dataset.pointerFocus = 'true'; }}
+            onBlur={event => { delete event.currentTarget.dataset.pointerFocus; }}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9 h-11 rounded-xl bg-secondary/50 border-0 text-base md:text-base"
@@ -340,11 +343,7 @@ export default function Shop({ seoActive = true }) {
       <div className="storefront-shop-results px-5">
         {!isLoading && shopItems.length > 0 && <div className="shop-result-order">
           <span role="status">{shopItems.length} {shopItems.length === 1 ? 'product' : 'products'}</span>
-          <select aria-label="Sort products" value={sort} onChange={event => setSort(event.target.value)}>
-            <option value="featured">Featured</option>
-            <option value="ascending">Price: low to high</option>
-            <option value="descending">Price: high to low</option>
-          </select>
+          <ProductSort value={sort} onChange={setSort} />
         </div>}
         {isLoading ? (
           <div className="storefront-product-grid grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-4">
