@@ -187,3 +187,36 @@
 .goods-card-photo[data-portrait] img { display: block; object-fit: cover; object-position: center bottom; }
 
 .goods-main-photo img { display: block; object-fit: contain; }
+
+/* Native shop routes open directly below the system status bar. */
+.storefront-shop[data-native-shop] { padding-top: env(safe-area-inset-top, 0px); }
+.goods-detail[data-native-shop] { padding-top: calc(env(safe-area-inset-top, 0px) + 8px); }
+
+.storefront-shop[data-native-shop] .storefront-shop-search input {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+}
+.storefront-shop[data-native-shop] .storefront-shop-filters button {
+  background: transparent;
+  color: hsl(var(--foreground));
+  border-color: transparent;
+  box-shadow: none;
+}
+.storefront-shop[data-native-shop] .storefront-shop-filters button[aria-pressed="true"] {
+  background: #143b2b;
+  color: white;
+  border-color: #608573;
+}
+.storefront-shop[data-native-shop] .storefront-product-card {
+  border-radius: 16px;
+}
+.storefront-shop[data-native-shop] .storefront-product-card button,
+.storefront-shop[data-native-shop] .goods-card-photo > span {
+  inset: auto 12px 12px auto;
+  height: 44px;
+  width: 44px;
+  background: #fff;
+  color: #123c2e;
+  border: 1px solid #ffffffa6;
+  box-shadow: 0 4px 16px #082d2026, inset 0 1px 0 #fff;
+}

@@ -281,7 +281,7 @@ export default function Shop({ seoActive = true }) {
 
   return (
     <PullToRefresh onRefresh={refetch}>
-    <div className="storefront-shop pb-4">
+    <div className="storefront-shop pb-4" data-native-shop={isNative || undefined}>
       {seoActive && (
         <SEO
           title="Shop Juices, Apparel & Accessories"

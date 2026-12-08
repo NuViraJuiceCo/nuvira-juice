@@ -1,3 +1,4 @@
+import { isNativeAppRuntime } from '@/lib/nativeRuntime';
 import React, {useEffect, useState} from 'react';
 import {Link,useSearchParams} from 'react-router-dom';
 import {base44} from '@/api/base44Client';
@@ -66,7 +67,7 @@ export default function MerchProduct({product}) {
       : ['Everyday Fleece Hoodie','Two-Tone Cap','Daily Tumbler','Heavyweight Logo Tee','Logo Crewneck'];
   const suggestions = pairings
     .filter(name => name !== product.name).slice(0,4).map(name => products.find(item => item.name === name));
-  return <div className="goods-detail">
+  return <div className="goods-detail" data-native-shop={isNativeAppRuntime() || undefined}>
     <SEO title={product.name} description={product.summary} image={variant.image || product.image} canonicalPath={path}/>
     <Link to="/shop" className="goods-back"><ArrowLeft size={16}/>Back to shop</Link>
     <div className="goods-overview">
