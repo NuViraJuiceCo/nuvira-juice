@@ -17,7 +17,7 @@ const coverColors = {
   'Foam Trucker Hat': 'Dark Green / White / Dark Green', 'Women’s Heavyweight Crop Tee': 'Faded Bone',
 };
 const money = cents => '$'+(cents/100).toFixed(2);
-function department(name) {
+export function department(name = '') {
   if (/Cap|Hat|Beanie/.test(name)) return 'Headwear';
   if (/Hoodie|Crewneck|Tee/.test(name)) return 'Apparel';
   return 'Accessories';
@@ -26,7 +26,7 @@ function cover(product) {
   const options = product.variants?.filter(v => v.image && !v.outOfStock) || [];
   return options.find(v => v.color === coverColors[product.name]) || options.find(v => v.image === product.image) || options[0];
 }
-function prices(product) {
+export function prices(product) {
   if (product.legacy) return [Math.round(product.legacy.price * 100)];
   return product.variants.filter(v => !v.outOfStock && v.retailCents > 0).map(v => v.retailCents);
 }

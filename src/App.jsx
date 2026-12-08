@@ -64,7 +64,8 @@ const Events = React.lazy(() => import('@/pages/Events'));
 function GoodsShopRedirect() {
   const { search, hash } = useLocation();
   const params = new URLSearchParams(search);
-  params.set('category', 'merch');
+  if (params.get('goods')) params.set('category', params.get('goods').toLowerCase());
+  params.delete('goods');
   return <Navigate replace to={{ pathname: '/shop', search: params.toString(), hash }} />;
 }
 const Subscribe = React.lazy(() => import('@/pages/Subscribe'));
