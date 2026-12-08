@@ -86,7 +86,7 @@ export default function MerchCollection({items = [], onAdd, search}) {
     {!search.trim() && selected === departments[0] && sort === 'featured' && (
       <Link className="shop-goods-feature" to={path(hero, selectedCover)}>
         <div><h2>{hero.name}</h2><p>{selectedCover.color}</p><span>Shop crewneck <ArrowRight size={16} aria-hidden="true" /></span></div>
-        <img {...merchImageProps(selectedCover.image, [240, 400, 640], '(max-width: 680px) 42vw, 300px')} alt="" width="720" height="720" />
+        <div className="shop-goods-feature-photo"><img {...merchImageProps(selectedCover.image, [240, 400, 640], '(max-width: 680px) 42vw, 300px')} alt="" width="720" height="720" /></div>
       </Link>
     )}
     <section className="goods-catalog" aria-label="Shop NuVira goods"><h2 className="sr-only">Shop the collection</h2><div className="goods-tools">
