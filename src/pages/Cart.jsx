@@ -231,12 +231,12 @@ function CartContent() {
                       <p className="nv-cart-line-name">{item.title}</p>
                       {hasShippedItems && hasLocalItems && <p className="text-xs text-muted-foreground">{isPrintifyLine(item) ? 'Shipped merchandise' : 'Local NuVira delivery'}</p>}
                       {item.size && <p className="nv-cart-variant">{item.size}</p>}
-                      <p className="nv-cart-line-price">${(item.price * item.quantity).toFixed(2)}</p>
                     </div>
+                    <button type="button" onClick={() => handleRemoveCartItem(item)} aria-label={`Remove ${item.title} from cart`} className="nv-cart-remove hover:opacity-60">
+                      <Trash2 size={16} aria-hidden="true" />
+                    </button>
                     <div className="nv-cart-edits">
-                      <button type="button" onClick={() => handleRemoveCartItem(item)} aria-label={`Remove ${item.title} from cart`} className="p-1 hover:opacity-60 transition-opacity">
-                        <Trash2 className="w-3.5 h-3.5 text-muted-foreground" />
-                      </button>
+                      <p className="nv-cart-line-price">${(item.price * item.quantity).toFixed(2)}</p>
                       {item.isBirthdayReward ? (
                         <span className="text-[10px] font-semibold text-primary bg-primary/10 px-2 py-1.5 rounded-lg">1 birthday juice</span>
                       ) : isEarnedRewardItem(item) ? (
