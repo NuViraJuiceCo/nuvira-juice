@@ -949,7 +949,7 @@ function CheckoutFlow() {
 
       if (!checkoutAttemptInFlightRef.current || checkoutCustomerIdentityRef.current !== `${user?.id || ''}:${user?.email || ''}`) return;
 
-      const res = await base44.functions.invoke('createPaymentIntent', {
+      const paymentRequest = {
         ...(zoneEligibility?.zone_type === 'route_review' ? {
           mode: 'prepare_route_review', customer_acknowledged_hold: routeAcknowledged === true,
         } : {}),
@@ -1009,7 +1009,10 @@ function CheckoutFlow() {
         google_measurement_context: googleMeasurementContext,
         marketing_measurement_consent: marketingMeasurementConsent ? 'granted' : 'denied',
         meta_capi_context: metaCapiContext,
-      });
+      };
+      const res = shippedItems.length
+        ? await base44.functions.invoke('nuviraMixedBagCheckout', paymentRequest)
+        : await base44.functions.invoke('createPaymentIntent', paymentRequest);
 
       if (!checkoutAttemptInFlightRef.current || checkoutCustomerIdentityRef.current !== `${user?.id || ''}:${user?.email || ''}`) return;
 
