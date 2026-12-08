@@ -274,7 +274,7 @@ function CartContent() {
         {/* Delivery Estimate */}
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-primary/8 rounded-2xl p-3.5 flex items-center gap-3 border border-primary/20">
           <Truck className="w-4 h-4 text-primary shrink-0" />
-          <p className="text-xs font-semibold text-primary">{hasLocalItems ? deliveryText : 'Your merchandise ships directly from Printify.'}</p>
+          <p className="text-xs font-semibold text-primary">{hasLocalItems ? deliveryText : 'These items ship to your address.'}</p>
         </motion.div>
 
         {/* Cart Items Section */}
@@ -307,7 +307,7 @@ function CartContent() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold truncate">{item.title}</p>
-                      {hasShippedItems && <p className="text-xs text-muted-foreground">{isPrintifyLine(item) ? 'Ships from Printify' : 'Local NuVira delivery'}</p>}
+                      {hasShippedItems && hasLocalItems && <p className="text-xs text-muted-foreground">{isPrintifyLine(item) ? 'Shipped merchandise' : 'Local NuVira delivery'}</p>}
                       {item.size && <p className="text-[10px] text-foreground/55">{item.size}</p>}
                       <p className="text-sm font-bold mt-1 text-primary">${(item.price * item.quantity).toFixed(2)}</p>
                     </div>

@@ -43,18 +43,22 @@ export default function ShippedGoodsCheckout({items, user, onPaid}) {
   }
   function finish() {setPaid(true);onPaid();}
   if(paid)return <p role="status">Payment received. Your merchandise receipt will go to {emailRef.current}.</p>;
-  return <section className="goods-buy mx-auto my-6 max-w-xl space-y-4">
-    <Link to="/cart" className="underline">Back to bag</Link>
+  return <section className="mx-auto my-4 max-w-2xl space-y-5 rounded-2xl border border-border bg-card p-4 text-card-foreground sm:my-8 sm:p-8">
+    <Link to="/cart" className="inline-flex min-h-11 items-center underline underline-offset-4">Back to bag</Link>
     <h1 className="font-heading text-3xl">Shipping and payment</h1>
-    {items.map(item=><p key={item.product_id}>{item.quantity} × {item.title} · {item.size}</p>)}
-    <p>Your merchandise ships directly from Printify.</p>
-    <form onSubmit={submit} onChange={reset} className="goods-shipping-form rounded-2xl border border-border/60 bg-card p-4 sm:p-5">
+    <ul aria-label="Items to ship" className="divide-y divide-border border-y border-border">
+      {items.map(item => <li key={item.cart_line_key || item.product_id} className="flex items-baseline gap-3 py-2">
+        <span className="shrink-0 tabular-nums">{item.quantity} ×</span>
+        <span className="min-w-0"><strong>{item.title}</strong>{item.size && <span className="block text-sm text-muted-foreground">{item.size}</span>}</span>
+      </li>)}
+    </ul>
+    <form onSubmit={submit} onChange={reset} className="rounded-2xl border border-border bg-background p-4 text-foreground sm:p-5">
       <fieldset disabled={busy||!!payment} className="grid min-w-0 grid-cols-2 gap-3">
       <legend className="mb-3 font-heading text-xl font-bold">Shipping details</legend>
-      <label className="col-span-2 text-sm font-semibold">Email<Input className="mt-1 min-h-11 rounded-xl" name="email" type="email" required readOnly={!!user?.email} defaultValue={user?.email} autoComplete="email"/></label>
+      <label className="col-span-2 text-sm font-semibold">Email<Input className="mt-1 min-h-11 rounded-xl border-foreground/40 bg-card text-base text-card-foreground md:text-base" name="email" type="email" required readOnly={!!user?.email} defaultValue={user?.email} autoComplete="email"/></label>
       {fields.map(([name,label,autoComplete])=><label className={'min-w-0 text-sm font-semibold '+((name.startsWith('address') || name==='city')?'col-span-2':'')} key={name}>{label}
-        <Input className="mt-1 min-h-11 rounded-xl" name={name} autoComplete={autoComplete} placeholder={name==='provinceCode'?'MO':undefined} pattern={name==='provinceCode'?'[A-Za-z]{2}':undefined} required={name!=='address2'} maxLength={name==='provinceCode'?2:160}/></label>)}
-      {quote && <dl className="col-span-2 space-y-1">{[['Merchandise',quote.subtotalCents],[quote.shippingMethod,quote.shippingCents],['Estimated tax',quote.taxCents],['Total',quote.totalCents]].map(([label,cents])=><div key={label} className="flex justify-between"><dt>{label}</dt><dd>{money(cents)}</dd></div>)}</dl>}
+        <Input className="mt-1 min-h-11 rounded-xl border-foreground/40 bg-card text-base text-card-foreground md:text-base" name={name} autoComplete={autoComplete} placeholder={name==='provinceCode'?'MO':undefined} pattern={name==='provinceCode'?'[A-Za-z]{2}':undefined} required={name!=='address2'} maxLength={name==='provinceCode'?2:160}/></label>)}
+      {quote && <dl className="col-span-2 space-y-1">{[['Merchandise',quote.subtotalCents],['Shipping',quote.shippingCents],['Estimated tax',quote.taxCents],['Total',quote.totalCents]].map(([label,cents])=><div key={label} className="flex justify-between"><dt>{label}</dt><dd>{money(cents)}</dd></div>)}</dl>}
       {!payment && <button type="submit" className="nuvira-gradient-button col-span-2 min-h-12 rounded-xl px-5 font-semibold">{busy?'Checking…':quote?'Continue to payment':'Calculate shipping and tax'}</button>}
     </fieldset></form>
     {payment && <EmbeddedPayment clientSecret={payment.clientSecret} publishableKey={payment.publishableKey}
