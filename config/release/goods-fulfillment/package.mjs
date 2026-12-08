@@ -11,6 +11,9 @@ const source = await readFile(checkout,'utf8');
 const before = '    const submittedRequestBody = await req.json();';
 if (source.split(before).length !== 2) throw Error('Review the checkout request boundary before packaging.');
 const scoped = source.replace(before, before + `
+    if (submittedRequestBody?.mode === 'guest_order_status') {
+      return await readGuestOrderStatus(base44, submittedRequestBody);
+    }
     if (submittedRequestBody?.bag_version !== 1 ||
         !Array.isArray(submittedRequestBody.items) ||
         !submittedRequestBody.items.some(item => String(item?.product_id || '').startsWith('printify:')) ||

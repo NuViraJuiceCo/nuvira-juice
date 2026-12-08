@@ -96,11 +96,15 @@ export default function OrderConfirmation() {
             stopPolling();
             return;
           }
-          const res = await base44.functions.invoke('createPaymentIntent', {
+          // Older saved receipts have no fulfillment marker. The mixed reader also supports local orders.
+          const lookup = {
             mode: 'guest_order_status',
             order_number: orderNumber,
             guest_order_token: guestConfirmation.token,
-          });
+          };
+          const res = guestConfirmation.mixed_bag === false
+            ? await base44.functions.invoke('createPaymentIntent', lookup)
+            : await base44.functions.invoke('nuviraMixedBagCheckout', lookup);
           if (finished) return;
           const data = res?.data || res;
           if (data?.found && data?.order) {

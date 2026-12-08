@@ -1722,6 +1722,7 @@ function CheckoutFlow() {
                 sessionStorage.setItem('nuvira_guest_order_confirmation', JSON.stringify({
                   order_number: pendingOrderNumber,
                   token: guestOrderToken.current,
+                  mixed_bag: shippedItems.length > 0,
                   timestamp: Date.now(),
                 }));
                 saveGuestLoyaltyActivationContext({
