@@ -98,7 +98,7 @@ export default function Zone3ReviewSubmitted() {
         View My Orders <ArrowRight className="w-4 h-4 ml-1" />
       </Button>
 
-      <button onClick={() => navigate('/')} className="text-xs text-muted-foreground underline">
+      <button onClick={() => navigate('/', { replace: true })} className="text-xs text-muted-foreground underline">
         Back to Home
       </button>
       {valid && user?.email && <button type="button" className="mt-4 text-sm underline" onClick={() => refetch()}>{isError ? 'Retry status check' : 'Refresh request status'}</button>}

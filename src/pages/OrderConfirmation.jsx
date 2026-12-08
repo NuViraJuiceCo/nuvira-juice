@@ -265,7 +265,7 @@ export default function OrderConfirmation() {
               View My Orders <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </Link>
-          <Link to="/" className="block">
+          <Link to="/" replace className="block">
             <Button variant="outline" className="w-full h-11 rounded-xl font-semibold text-sm">
               <Home className="w-4 h-4 mr-2" /> Back to Home
             </Button>
@@ -325,7 +325,7 @@ export default function OrderConfirmation() {
               View My Orders <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </Link>
-          <Link to="/" className="block">
+          <Link to="/" replace className="block">
             <Button variant="outline" className="w-full h-11 rounded-xl font-semibold text-sm">
               <Home className="w-4 h-4 mr-2" /> Back to Home
             </Button>
@@ -466,7 +466,7 @@ export default function OrderConfirmation() {
               </Link>
             </>
           )}
-          <Link to="/" className="block">
+          <Link to="/" replace className="block">
             <Button variant="ghost" className="w-full h-11 rounded-xl font-semibold text-sm">
               <Home className="w-4 h-4 mr-2" /> Back to Home
             </Button>
