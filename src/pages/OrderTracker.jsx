@@ -1,3 +1,5 @@
+import { orderShipments } from '@/lib/orderShipments';
+import MerchShipment from '@/components/orders/MerchShipment';
 import React from 'react';
 import SEO from '@/components/SEO';
 import { useNavigate } from 'react-router-dom';
@@ -203,6 +205,7 @@ function OrderTrackerContent() {
 
   const order = detail?.order;
   const hubOrder = detail?.hub_order;
+  const shipment = orderShipments(order || {}, hubOrder || {});
   const deliveryStatus = detail?.delivery_status;
   const currentStatus = deliveryStatus?.status || order?.status || hubOrder?.status || hubOrder?.production_status || 'order_received';
   const trackerFulfillmentType = resolveCustomerJourneyFulfillmentType({
@@ -225,7 +228,7 @@ function OrderTrackerContent() {
     return order?.customer_email || hubOrder?.customer_email || 'Customer';
   };
 
-  const isOnRoute = ['out_for_delivery', 'arriving_soon'].includes(journey.normalizedStatus)
+  const isOnRoute = !shipment.onlyMerch && ['out_for_delivery', 'arriving_soon'].includes(journey.normalizedStatus)
     && trackerFulfillmentType === 'delivery';
 
   const { data: etaData } = useQuery({
@@ -241,7 +244,7 @@ function OrderTrackerContent() {
   });
 
   React.useEffect(() => {
-    if (!order?.id || !order?.order_number) return;
+    if (shipment.onlyMerch || !order?.id || !order?.order_number) return;
     if (etaData?.order_id && isOnRoute) {
       syncDeliveryLiveActivity(etaData).catch(() => null);
       return;
@@ -259,7 +262,7 @@ function OrderTrackerContent() {
         message: 'Your NuVira delivery is complete.',
       }).catch(() => null);
     }
-  }, [etaData, isOnRoute, journey.normalizedStatus, order?.id, order?.order_number]);
+  }, [shipment.onlyMerch, etaData, isOnRoute, journey.normalizedStatus, order?.id, order?.order_number]);
 
   // ── Error state (network/5xx failure only — lookup errors now return found:false) ──
   if (isError) {
@@ -357,6 +360,18 @@ function OrderTrackerContent() {
     );
   }
 
+  if (shipment.onlyMerch) {
+    const number = order?.order_number || hubOrder?.shopify_order_number || orderNumberParam;
+    const total = order?.total ?? hubOrder?.total_price;
+    return <main className="mx-auto max-w-2xl px-4 py-8">
+      <button onClick={() => navigate('/account/orders')} className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold"><ArrowLeft size={16} /> Back to orders</button>
+      <h1 className="font-heading text-3xl font-bold">Order #{number}</h1>
+      {order?.created_date && <p className="mt-1 text-sm text-muted-foreground">{formatLocalDate(order.created_date, 'MMMM d, yyyy')}</p>}
+      <MerchShipment shipment={shipment} detailed />
+      {total != null && <div className="flex justify-between border-t border-border py-3 font-semibold"><span>Order total</span><span>${Number(total).toFixed(2)}</span></div>}
+    </main>;
+  }
+
   // ── Terminal / cancelled / refunded status views ───────────────────────────
   if (['cancelled', 'refunded', 'failed'].includes(journey.normalizedStatus)) {
     const isCancelled = journey.normalizedStatus === 'cancelled';
@@ -442,6 +457,7 @@ function OrderTrackerContent() {
     delivery_window_label: hubOrder?.requested_time_window || null,
   };
 
+  const summaryItems = shipment.merch.length ? [...shipment.local, ...shipment.merch.map(item => ({ ...item, image_url: item.photo }))] : displayOrder.items;
   const stages = journey.stages;
   const currentIndex = journey.currentIndex;
   const isDelivery = displayOrder.fulfillment_type !== 'pickup';
@@ -522,7 +538,7 @@ function OrderTrackerContent() {
       <section className={`mx-auto w-[calc(100%-2rem)] max-w-5xl rounded-2xl border border-[#1d4635] bg-[#0b1d16] p-5 shadow-[0_20px_50px_rgba(0,0,0,0.24)] sm:p-6 ${isOnRoute ? 'mt-4' : '-mt-6'}`}>
         <div className="flex items-end justify-between gap-3 mb-5">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-200/55">Freshness journey</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-200/55">{shipment.merch.length ? 'Local juice order' : 'Freshness journey'}</p>
             <p className="mt-0.5 font-heading text-xl font-bold text-white">
               {currentIndex >= 0 ? `Step ${currentIndex + 1} of ${stages.length}` : 'Processing your order'}
             </p>
@@ -630,13 +646,13 @@ function OrderTrackerContent() {
               <Package className="w-4 h-4 text-emerald-200" />
               <div>
                 <p className="text-sm font-semibold">Order details</p>
-                <p className="text-[11px] text-emerald-50/45">{displayOrder.items?.length || 0} items · ${(displayOrder.total || 0).toFixed(2)}</p>
+                <p className="text-[11px] text-emerald-50/45">{summaryItems?.length || 0} items · ${(displayOrder.total || 0).toFixed(2)}</p>
               </div>
             </div>
             <ChevronDown className="w-4 h-4 text-emerald-50/45 transition-transform group-open:rotate-180" />
           </summary>
           <div className="divide-y divide-white/10 border-t border-white/10">
-            {displayOrder.items?.map((item, i) => (
+            {summaryItems?.map((item, i) => (
               <div key={i} className="flex items-center gap-3 p-4">
                 <OrderItemThumbnail item={item} />
                 <div className="flex-1 min-w-0">
@@ -653,6 +669,8 @@ function OrderTrackerContent() {
           </div>
         </details>
       </div>
+
+      {shipment.merch.length > 0 && <div className="mx-auto w-[calc(100%-2rem)] max-w-5xl"><MerchShipment shipment={shipment} detailed /></div>}
 
       {hasDeliveredProgram && (
         <section className="mx-auto mt-4 w-[calc(100%-2rem)] max-w-5xl overflow-hidden rounded-2xl border border-lime-300/20 bg-[#0b1d16] p-5">
