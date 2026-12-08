@@ -577,7 +577,8 @@
      high-contrast surface; the underlying Radix focus/dismiss behavior is unchanged. */
   body:has(:is([data-desktop-brand="true"],[data-desktop-checkout="true"],[data-desktop-auth="true"])) :is([role="dialog"],[role="alertdialog"],[role="listbox"],.storefront-customer-sheet,.nv-customer-modal,[data-sonner-toast]) {
     --background: 0 0% 100%; --foreground: 158 32% 14%; --card: 0 0% 100%; --card-foreground: 158 32% 14%; --primary: 151 64% 25%; --primary-foreground: 0 0% 100%; --secondary: 135 13% 95%; --muted: 135 13% 95%; --muted-foreground: 150 8% 38%; --border: 140 10% 84%; --input: 140 10% 82%;
-    color: #163b2c; background: #fff; border: 1px solid #d5e1d6; border-radius: 24px; box-shadow: 0 24px 80px #082d2033, inset 0 1px 0 #fff; letter-spacing: 0;
+    color: #163b2c; background: #fff; border: 1px solid #d5e1d6; box-shadow: 0 24px 80px #082d2033, inset 0 1px 0 #fff; letter-spacing: 0;
+    &:where(:not(.nv-cart-preview)) { border-radius: 24px; }
   }
   body:has([data-desktop-brand="true"]) [role="dialog"].nv-mobile-navigation-sheet { border: 0; border-radius: 0; }
   body:has([data-desktop-brand="true"]) [role="dialog"][aria-label="Measurement preferences"] { max-width: 520px; left: auto; right: 24px; bottom: 24px; }
@@ -951,7 +952,7 @@ body:has([data-desktop-brand="true"]) > [data-purchase-placement="mobile-dock"] 
   [data-desktop-brand="true"] .nv-product-details { gap: 16px; }
   [data-desktop-brand="true"] .nv-cart-header h1 { font-size: 36px; }
   [data-desktop-brand="true"] .nv-cart-item { padding: 16px; }
-  [data-desktop-brand="true"] .nv-cart-item-photo { width: 64px; height: 80px; }
+  [data-desktop-brand="true"] .nv-cart-item-photo { width: 64px; height: 64px; }
   [data-desktop-brand="true"] .nv-cart-item .text-sm { font-size: 15px; }
   [data-desktop-brand="true"] .nv-cart-content .nv-home-delivery { padding: 18px; }
   [data-desktop-brand="true"] .nv-program-formula .nv-program-blend > img { height: 200px; }

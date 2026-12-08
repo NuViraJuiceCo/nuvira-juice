@@ -47,7 +47,7 @@ export default function CartPreview() {
                   const key = item.cart_line_key || item.product_id;
                   const fixedQuantity = isEarnedRewardItem(item) || item.isBirthdayReward;
                   return <li key={key} className="nv-cart-preview-item">
-                    <div className="nv-cart-preview-photo"><ProductPhoto product={item} thumbnail alt="" width="80" height="96" loading="lazy" fallback={<ShoppingBag size={28} aria-hidden="true" />} /></div>
+                    <div className="nv-cart-preview-photo"><ProductPhoto product={item} thumbnail alt="" width="80" height="80" fillThumbnail loading="lazy" fallback={<ShoppingBag size={28} aria-hidden="true" />} /></div>
                     <div className="nv-cart-preview-item-info">
                       <h3>{item.title}</h3>
                       {mixedDelivery && <p className="text-xs text-muted-foreground">{isPrintifyLine(item) ? 'Shipped merchandise' : 'Local NuVira delivery'}</p>}
