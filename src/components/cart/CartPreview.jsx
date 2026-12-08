@@ -25,7 +25,7 @@ export default function CartPreview() {
             <p className="nv-cart-preview-eyebrow">Fresh From NuVira</p>
             <div className="nv-cart-preview-title"><Dialog.Title>Your Bag</Dialog.Title><span>{itemCount} {itemCount === 1 ? 'item' : 'items'}</span></div>
             <Dialog.Description className="nv-cart-preview-confirmation">
-              {addedItemPresent ? <><Check size={16} aria-hidden="true" /><span>{cartPreview.addedTitle} added to your bag</span></> : 'Your fresh picks, all in one place.'}
+              {addedItemPresent ? <><Check size={16} aria-hidden="true" /><span>{cartPreview.addedTitle} added to your bag</span></> : 'Review your items before checkout.'}
             </Dialog.Description>
             <Dialog.Close className="nv-cart-preview-close" aria-label="Close bag" title="Close bag"><X size={20} aria-hidden="true" /></Dialog.Close>
           </header>
@@ -67,8 +67,8 @@ export default function CartPreview() {
               </ul>
             </> : <div className="nv-cart-preview-empty">
               <ShoppingBag size={38} strokeWidth={1.25} aria-hidden="true" />
-              <h3>A fresh start.</h3>
-              <p>Your bag is empty. Find your favorite blends and build your mix.</p>
+              <h3>Your bag is empty</h3>
+              <p>Explore juices, apparel, and accessories.</p>
             </div>}
           </div>
 

@@ -183,9 +183,9 @@ function CartContent() {
           <ShoppingBag className="w-7 h-7 text-muted-foreground" />
         </div>
         <h2 className="font-heading text-lg font-semibold">Your cart is empty</h2>
-        <p className="text-sm text-muted-foreground mt-1 mb-4">Time to add some fresh juice!</p>
+        <p className="text-sm text-muted-foreground mt-1 mb-4">Explore juices, apparel, and accessories.</p>
         <Button asChild className="h-11 min-h-11 rounded-full px-6 nuvira-gradient-button">
-          <Link to="/shop">Browse Juices</Link>
+          <Link to="/shop">Browse the shop</Link>
         </Button>
       </div>
     );
