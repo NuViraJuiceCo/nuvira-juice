@@ -298,7 +298,7 @@ function CartContent() {
                   <div className="flex gap-3">
                     <div className="nv-cart-item-photo w-16 h-16 bg-secondary/50 rounded-xl overflow-hidden shrink-0">
                       {productThumbnailImage(item) ? (
-                        <ProductPhoto product={item} thumbnail alt={item.title} className="w-full h-full object-cover" />
+                        <ProductPhoto product={item} thumbnail alt={item.title} className="w-full h-full" fillThumbnail />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-muted-foreground">
                           {item.category === 'merch' || item.category === 'apparel' ? <ShoppingBag className="w-6 h-6" /> : <span className="text-2xl">🍊</span>}
@@ -353,7 +353,7 @@ function CartContent() {
                             >
                               <div className="w-9 h-9 rounded-lg overflow-hidden flex-shrink-0 bg-muted shadow-sm">
                                 {productThumbnailImage(juice) ? (
-                                  <ProductPhoto product={juice} thumbnail alt={comp.product_name} className="w-full h-full object-cover" />
+                                  <ProductPhoto product={juice} thumbnail alt={comp.product_name} className="w-full h-full" fillThumbnail />
                                 ) : (
                                   <div className="w-full h-full flex items-center justify-center text-sm">🍊</div>
                                 )}
