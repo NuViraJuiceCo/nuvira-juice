@@ -26,11 +26,26 @@ export const STATIC_PAGES = Object.freeze([
   { path: '/delivery.html', priority: '0.7', changefreq: 'monthly' },
   { path: '/partner', priority: '0.6', changefreq: 'monthly' },
   { path: '/events', priority: '0.6', changefreq: 'weekly' },
-  { path: '/merch', priority: '0.5', changefreq: 'weekly' },
   { path: '/book-event', priority: '0.6', changefreq: 'monthly' },
   { path: '/connect', priority: '0.5', changefreq: 'monthly' },
   { path: '/legal', priority: '0.3', changefreq: 'yearly' },
 ]);
+
+const MERCH_HANDLES = [
+  'nuvira-embroidered-cuff-beanie',
+  'nuvira-foam-trucker-hat',
+  'nuvira-two-tone-cap',
+  'nuvira-everyday-fleece-hoodie',
+  'nuvira-press-apron',
+  'nuvira-micro-rib-baby-tee',
+  'nuvira-daily-tumbler-20-oz',
+  'nuvira-logo-tee',
+  'nuvira-juice-glass',
+  'nuvira-heavyweight-logo-hoodie',
+  'nuvira-logo-crewneck-comfort-colors-1566',
+  'nuvira-heavyweight-logo-tee-as-colour-5080',
+  'nuvira-women-s-heavyweight-crop-tee',
+];
 
 export function slugifyProductTitle(value = '') {
   return String(value)
@@ -50,9 +65,9 @@ function escapeXml(value = '') {
     .replace(/'/g, '&apos;');
 }
 
-function dateOnly(value, fallback) {
+function dateOnly(value) {
   const match = String(value || '').match(/^\d{4}-\d{2}-\d{2}/);
-  return match ? match[0] : fallback;
+  return match?.[0];
 }
 
 function urlEntry({ loc, changefreq, priority, lastmod }) {
@@ -66,7 +81,7 @@ function urlEntry({ loc, changefreq, priority, lastmod }) {
   ].filter(Boolean).join('\n');
 }
 
-export function buildSitemap(products = [], today = new Date().toISOString().slice(0, 10)) {
+export function buildSitemap(products = []) {
   const staticEntries = STATIC_PAGES.map(page => urlEntry({
     loc: `${SITE_URL}${page.path}`,
     changefreq: page.changefreq,
@@ -84,10 +99,14 @@ export function buildSitemap(products = [], today = new Date().toISOString().sli
     productSlugs.add(slug);
     productEntries.push(urlEntry({
       loc: `${SITE_URL}/product/${slug}.html`,
-      lastmod: dateOnly(product?.updated_date, today),
+      lastmod: dateOnly(product?.updated_date),
       changefreq: 'weekly',
       priority: '0.8',
     }));
+  }
+
+  for (const slug of MERCH_HANDLES) {
+    if (!productSlugs.has(slug)) productEntries.push(urlEntry({ loc: `${SITE_URL}/product/${slug}.html`, changefreq: 'weekly', priority: '0.8' }));
   }
 
   return `<?xml version="1.0" encoding="UTF-8"?>

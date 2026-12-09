@@ -94,6 +94,7 @@ export function renderProductCanonicalRedirect(indexHtml) {
       const slug = buildProductSeoMetadata(product).slug;
       return [`/product/${slug}`, `/product/${slug}.html`];
     }),
+    ['/event', '/events'],
     ['/returns', '/returns.html'],
     ['/delivery', '/delivery.html'],
     ['/our-story', '/about'],
@@ -226,6 +227,7 @@ export function renderDeliveryPolicyCrawlerHtml(indexHtml) {
     `        <p>${escapeHtml(DELIVERY_POLICY_CONTENT.routeReview)}</p>`,
     `        <p>${escapeHtml(DELIVERY_POLICY_CONTENT.waitlist)}</p>`,
     `        <p>${escapeHtml(DELIVERY_POLICY_CONTENT.exceptions)}</p>`,
+    '        <p>Explore local delivery in <a href="/cold-pressed-juice-wentzville">Wentzville</a>, <a href="/cold-pressed-juice-ofallon-mo">O’Fallon</a>, <a href="/juice-delivery-st-charles-mo">St. Charles</a>, and <a href="/juice-delivery-lake-saint-louis">Lake Saint Louis</a>.</p>',
     '        <p><a href="/shop">Shop NuVira</a> <a href="/returns.html">Refund &amp; return policy</a></p>',
     '      </main>',
     '    </noscript>',

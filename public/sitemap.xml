@@ -8,7 +8,6 @@
   <!-- Core pages -->
   <url>
     <loc>https://nuvirajuice.com/</loc>
-    <lastmod>2026-07-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -141,11 +140,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nuvirajuice.com/merch</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://nuvirajuice.com/book-event</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -218,4 +212,69 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-embroidered-cuff-beanie.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-foam-trucker-hat.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-two-tone-cap.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-everyday-fleece-hoodie.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-press-apron.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-micro-rib-baby-tee.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-daily-tumbler-20-oz.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-logo-tee.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-juice-glass.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-heavyweight-logo-hoodie.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-logo-crewneck-comfort-colors-1566.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-heavyweight-logo-tee-as-colour-5080.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nuvirajuice.com/product/nuvira-women-s-heavyweight-crop-tee.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
