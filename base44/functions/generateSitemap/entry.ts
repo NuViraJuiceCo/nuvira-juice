@@ -11,9 +11,8 @@ Deno.serve(async (req) => {
     }
 
     const base44 = createClientFromRequest(req);
-    const today = new Date().toISOString().split('T')[0];
     const products = await base44.asServiceRole.entities.Product.filter({ is_available: true });
-    const xml = buildSitemap(products, today);
+    const xml = buildSitemap(products);
 
     return new Response(req.method === 'HEAD' ? null : xml, {
       status: 200,

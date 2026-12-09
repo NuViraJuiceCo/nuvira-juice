@@ -539,8 +539,7 @@ const AuthenticatedApp = () => {
         {/* Redirect old/invalid routes to correct pages */}
         <Route path="/event" element={<Navigate to="/events" replace />} />
         <Route path="/event/*" element={<Navigate to="/events" replace />} />
-        <Route path="/inavii_ig_media" element={<Navigate to="/" replace />} />
-        <Route path="/inavii_ig_media/*" element={<Navigate to="/" replace />} />
+        <Route path="/cleanse-programs" element={<Navigate to="/#programs" replace />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
       </Suspense>

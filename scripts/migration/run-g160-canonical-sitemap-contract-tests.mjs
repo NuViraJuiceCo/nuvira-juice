@@ -20,12 +20,19 @@ const syntheticProducts = [
   { title: '', is_available: true },
 ];
 
-const xml = buildSitemap(syntheticProducts, '2026-08-28');
+const xml = buildSitemap(syntheticProducts);
 const dynamicLocs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const publicLocs = [...publicSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const publicStaticLocs = publicLocs.filter(loc => !loc.includes('/product/'));
 const expectedStaticLocs = STATIC_PAGES.map(page => `${SITE_URL}${page.path}`);
 
+for (const { handle } of JSON.parse(fs.readFileSync('src/lib/merch-products.json', 'utf8'))) {
+  const url = `${SITE_URL}/product/${handle}.html`;
+  assert.ok(publicLocs.includes(url), url);
+  assert.ok(dynamicLocs.includes(url), url);
+}
+assert.equal(new Set(publicLocs).size, publicLocs.length);
+assert.ok(!publicStaticLocs.includes(`${SITE_URL}/merch`));
 assert.equal(SITE_URL, 'https://nuvirajuice.com');
 assert.equal(slugifyProductTitle('The NuVira Trio'), 'the-nuvira-trio');
 assert.deepEqual(new Set(expectedStaticLocs), new Set(publicStaticLocs));
@@ -38,7 +45,7 @@ assert.equal(dynamicLocs.some(loc => loc.includes('www.nuvirajuice.com')), false
 assert.equal(dynamicLocs.some(loc => /\/shop\/[^/]+$/.test(loc)), false);
 assert.equal(new Set(dynamicLocs).size, dynamicLocs.length);
 assert.match(xml, /<lastmod>2026-08-27<\/lastmod>/);
-assert.match(xml, /<lastmod>2026-08-28<\/lastmod>/);
+assert.doesNotMatch(xml, /<lastmod>2026-08-28<\/lastmod>/);
 
 assert.match(entrySource, /import \{ buildSitemap \} from '\.\/sitemap\.js'/);
 assert.match(entrySource, /\['GET', 'HEAD'\]\.includes\(req\.method\)/);

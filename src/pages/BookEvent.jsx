@@ -1,3 +1,4 @@
+import SEO from '@/components/SEO';
 import { customerBack } from '@/lib/customerBackNavigation';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -100,6 +101,7 @@ export default function BookEvent() {
 
   return (
     <div className="nv-book-event-page min-h-screen bg-background pb-10">
+      <SEO title="Book NuVira for Your Event | St. Louis Juice Catering" description="Request cold-pressed juice bottles or a tasting for your St. Louis area event. Share your date, venue, guest count, and preferred service with NuVira." canonicalUrl="https://nuvirajuice.com/book-event" />
       {/* Header */}
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border/40 flex items-center gap-3 px-4 py-3">
         <button type="button" aria-label="Go back" onClick={() => customerBack(navigate, '/account')} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted transition-colors">
