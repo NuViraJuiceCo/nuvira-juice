@@ -227,7 +227,7 @@ export function renderDeliveryPolicyCrawlerHtml(indexHtml) {
     `        <p>${escapeHtml(DELIVERY_POLICY_CONTENT.routeReview)}</p>`,
     `        <p>${escapeHtml(DELIVERY_POLICY_CONTENT.waitlist)}</p>`,
     `        <p>${escapeHtml(DELIVERY_POLICY_CONTENT.exceptions)}</p>`,
-    '        <p>Explore local delivery in <a href="/cold-pressed-juice-wentzville">Wentzville</a>, <a href="/cold-pressed-juice-ofallon-mo">O’Fallon</a>, <a href="/juice-delivery-st-charles-mo">St. Charles</a>, and <a href="/juice-delivery-lake-saint-louis">Lake Saint Louis</a>.</p>',
+    '        <p>Explore <a href="/fresh-juice-delivery-st-louis">greater St. Louis delivery</a>, including <a href="/cold-pressed-juice-wentzville">Wentzville</a>, <a href="/cold-pressed-juice-ofallon-mo">O’Fallon</a>, <a href="/juice-delivery-st-charles-mo">St. Charles</a>, and <a href="/juice-delivery-lake-saint-louis">Lake Saint Louis</a>.</p>',
     '        <p><a href="/shop">Shop NuVira</a> <a href="/returns.html">Refund &amp; return policy</a></p>',
     '      </main>',
     '    </noscript>',

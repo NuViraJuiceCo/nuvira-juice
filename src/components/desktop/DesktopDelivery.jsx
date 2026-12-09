@@ -21,7 +21,7 @@ export default function DesktopDelivery() {
               <h3>{window.deliveryDay}</h3><p className="nv-delivery-time">{window.deliveryWindow}</p>
               <div><span>Standard Order Cutoff</span><strong>{window.cutoff}</strong></div>
             </article>)}
-            <aside className="nv-delivery-address"><MapPin size={24} aria-hidden="true" /><h3>Made for your neighborhood.</h3><p>{DELIVERY_POLICY_CONTENT.addressCheck}</p><p>Explore delivery in <Link to="/cold-pressed-juice-wentzville">Wentzville</Link>, <Link to="/cold-pressed-juice-ofallon-mo">O’Fallon</Link>, <Link to="/juice-delivery-st-charles-mo">St. Charles</Link>, and <Link to="/juice-delivery-lake-saint-louis">Lake Saint Louis</Link>.</p><Link className="nv-brand-text-link" to="/#delivery">Check Your ZIP Code <ArrowRight size={17} /></Link></aside>
+            <aside className="nv-delivery-address"><MapPin size={24} aria-hidden="true" /><h3>Made for your neighborhood.</h3><p>{DELIVERY_POLICY_CONTENT.addressCheck}</p><p>Explore <Link to="/fresh-juice-delivery-st-louis">greater St. Louis delivery</Link>, including <Link to="/cold-pressed-juice-wentzville">Wentzville</Link>, <Link to="/cold-pressed-juice-ofallon-mo">O’Fallon</Link>, <Link to="/juice-delivery-st-charles-mo">St. Charles</Link>, and <Link to="/juice-delivery-lake-saint-louis">Lake Saint Louis</Link>.</p><Link className="nv-brand-text-link" to="/#delivery">Check Your ZIP Code <ArrowRight size={17} /></Link></aside>
           </div>
         </div>
       </section>
