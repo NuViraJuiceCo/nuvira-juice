@@ -9,11 +9,11 @@ test('only designated signed-in accounts see the unpublished merchandise quote',
   for (const user of [null, {}, {email: 'customer@example.com'}, {email: 'owner+family@example.com'}]) {
     assert.deepEqual(catalogForSession(user), []);
   }
-  assert.equal(catalogForSession({email:' FAMILY@example.NET '}).length,13);
+  assert.equal(catalogForSession({email:' FAMILY@example.NET '}).length, 10);
   assert.deepEqual(catalogForSession({email:'family@example.net',email_verified:false}),[]);
   const products = catalogForSession({email: 'owner@example.com'});
-  assert.equal(products.length, 13);
-  assert.equal(products.flatMap(p => p.variants).length, 121);
+  assert.equal(products.length, 10);
+  assert.equal(products.flatMap(p => p.variants).length, 112);
   assert.equal(products.some(p => p.name.includes('Maple')), false);
   for (const item of products.flatMap(product => product.variants)) assert.equal(item.cents,testCosts[item.sku]);
 });
@@ -22,14 +22,14 @@ test('checkout prices every SKU from the session and ignores submitted prices an
   const { merchSubtotal } = await import('../base44/shared/merchCatalog.mjs');
   const owner = { email: 'owner@example.com' };
   const variants = catalogForSession(owner).flatMap(product => product.variants);
-  assert.equal(new Set(variants.map(v => v.sku)).size, 121);
+  assert.equal(new Set(variants.map(v => v.sku)).size, 112);
   const cart = variants.map(v => ({
     product_id: 'printify:' + v.sku, quantity: 1, price: 0, email: owner.email,
   }));
   for (const [session, field, expected] of [
-    [owner, 'cents', Object.values(testCosts).reduce((a,b)=>a+b,0)], [null, 'retailCents', 335200],
-    [{email: 'member@example.com'}, 'retailCents', 335200],
-    [{email: 'owner+family@example.com'}, 'retailCents', 335200],
+    [owner, 'cents', Object.values(testCosts).reduce((a,b)=>a+b,0)], [null, 'retailCents', 318200],
+    [{email: 'member@example.com'}, 'retailCents', 318200],
+    [{email: 'owner+family@example.com'}, 'retailCents', 318200],
   ]) {
     const batches = [cart.slice(0, 80), cart.slice(80)].map(items => merchSubtotal(session, items));
     const quote = {items: batches.flatMap(batch => batch.items), subtotalCents: batches.reduce((sum, batch) => sum + batch.subtotalCents, 0)};

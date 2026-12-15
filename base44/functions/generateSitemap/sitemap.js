@@ -32,9 +32,6 @@ export const STATIC_PAGES = Object.freeze([
 ]);
 
 const MERCH_HANDLES = [
-  'nuvira-embroidered-cuff-beanie',
-  'nuvira-foam-trucker-hat',
-  'nuvira-two-tone-cap',
   'nuvira-everyday-fleece-hoodie',
   'nuvira-press-apron',
   'nuvira-micro-rib-baby-tee',

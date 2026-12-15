@@ -1,6 +1,7 @@
 // Supplier SKUs and USD cents verified in the NuVira Printify account.
 export const verifiedOn = '2026-12-07';
 const variant = (sku, color, size, retailCents) => ({ sku, color, size, retailCents });
+import { onQualityHold } from './merchHold.mjs';
 const catalog = [
   { id: '6b171296808026197a0949ed', name: "Embroidered Cuff Beanie", variants: [
     variant('99518160192535987626', 'Olive', 'One size', 1800),
@@ -149,7 +150,7 @@ const catalog = [
     variant('36659898960480390898', 'Faded Bone', '2XL', 2600),
     variant('24441883443983681627', 'True Black', '2XL', 2600),
   ] },
-];
+].filter(product => !onQualityHold(product.name));
 const variants = new Map(catalog.flatMap(product => product.variants.map(item => ['printify:' + item.sku, {product, item}])));
 function isCostAccount(user) {
   const email = user?.email?.trim().toLowerCase();

@@ -34,7 +34,7 @@ const ALL_CATEGORIES = [
   { key: 'juice', label: 'Juices' },
   { key: 'shot', label: 'Wellness Shots' },
   { key: 'apparel', label: 'Apparel' },
-  { key: 'headwear', label: 'Headwear' },
+  ...(featuredGoods.some(item => department(item.name) === 'Headwear') ? [{ key: 'headwear', label: 'Headwear' }] : []),
   { key: 'accessories', label: 'Accessories' },
   { key: 'bundle', label: 'Bundles' },
   { key: 'wellness_pack', label: 'Wellness' },

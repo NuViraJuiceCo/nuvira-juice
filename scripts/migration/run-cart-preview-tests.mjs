@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { transformSync } from 'esbuild';
+import * as saleMerch from '../../src/lib/saleMerch.js';
 import * as bagFulfillment from '../../src/lib/bagFulfillment.js';
 import * as rewardSelection from '../../src/lib/rewardSelection.js';
 import { orderMinimumGuidance } from '../../src/lib/orderMinimumGuidance.js';
@@ -46,6 +47,7 @@ const { CartProvider } = load('src/lib/cartContext.jsx', {
   '@/lib/googleAnalytics': { trackGoogleAddToCart: track('google-add'), trackGoogleRemoveFromCart: track('google-remove'), trackGoogleBeginCheckout: track('google-checkout') },
   '@/lib/metaPixel': { trackMetaAddToCart: track('meta-add'), trackMetaInitiateCheckout: track('meta-checkout') },
   '@/lib/snapPixel': { trackSnapAddToCart: track('snap-add'), trackSnapStartCheckout: track('snap-checkout') },
+  './saleMerch': saleMerch,
   '@/lib/bagFulfillment': bagFulfillment,
   '@/lib/rewardSelection': rewardSelection,
 }, { window: mockWindow, document: mockDocument });
