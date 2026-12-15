@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Synthetic only: exact assets, built HTML and the installed Helmet client
 // reconciliation against a minimal head DOM. No browser/provider/network calls.
+import saleMerch from '../../src/lib/saleMerch.js';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -144,7 +145,7 @@ test('build emits six intended share surfaces without contaminating policy outpu
   const emitted = [];
   const bundle = { 'index.html': { type: 'asset', source: index } };
   productCrawlerSeoPages().generateBundle.call({ emitFile: file => emitted.push(file) }, {}, bundle);
-  const merch = JSON.parse(fs.readFileSync('src/lib/merch-products.json','utf8'));
+  const merch = saleMerch;
   assert.equal(emitted.length, 27 + merch.length);
   for (const product of merch) {
     const page = emitted.find(file => file.fileName === 'product/'+product.handle+'.html');

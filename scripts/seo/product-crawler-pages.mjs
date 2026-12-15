@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import saleMerch from '../../src/lib/saleMerch.js';
 import { PUBLIC_PRODUCT_FALLBACKS } from '../../src/lib/public-product-catalog.js';
 import {
   DELIVERY_POLICY_CONTENT,
@@ -266,7 +266,7 @@ export function productCrawlerSeoPages() {
       // Base44 may still apply hosting-layer metadata to extensionless requests.
       this.emitFile({ type: 'asset', fileName: 'shop/index.html', source: renderPublicShareHtml(canonicalIndexHtml, '/shop') });
 
-      for (const item of JSON.parse(readFileSync(new URL('../../src/lib/merch-products.json',import.meta.url),'utf8'))) {
+      for (const item of saleMerch) {
         const variant = item.variants.find(v=>v.retailCents);
         const product = {id:variant.id, slug:item.handle, title:item.name, seo_title:item.name,
           category:'merch',image_url:item.image,description:item.description,price:variant.retailCents/100};

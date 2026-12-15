@@ -7,6 +7,8 @@ import { trackMetaAddToCart, trackMetaInitiateCheckout } from '@/lib/metaPixel';
 import { trackSnapAddToCart, trackSnapStartCheckout } from '@/lib/snapPixel';
 import { earnedRewardCartItem, earnedRewardCartItems, isEarnedRewardItem, replaceEarnedRewardItem, replaceEarnedRewardItems } from '@/lib/rewardSelection';
 
+import { availableLine } from './saleMerch';
+
 const CartContext = createContext();
 const JOURNEY_SESSION_KEY = 'nuvira_customer_journey_session';
 
@@ -59,7 +61,8 @@ function recordJourneyActivity(eventName, items) {
 function readStoredCart() {
   try {
     const saved = window.localStorage?.getItem('nuvira_cart');
-    return saved ? JSON.parse(saved) : [];
+    const stored = saved ? JSON.parse(saved) : [];
+    return Array.isArray(stored) ? stored.filter(item => item && availableLine(item.product_id)) : [];
   } catch {
     return [];
   }
@@ -122,6 +125,7 @@ export function CartProvider({ children }) {
 
   const addItem = (product, quantity = 1, extra = {}, { preview = false, triggerElement } = {}) => {
     // Earned items must use the validated reward selection path, never addItem.
+    if (!availableLine(product.id)) return;
     if (isEarnedRewardItem({ ...extra, product_id: product.id })) return;
     if (extra.isBirthdayReward === true) {
       if (product.id !== '__birthday_reward__' || !extra.birthday_product_id || product.price !== 0) return;

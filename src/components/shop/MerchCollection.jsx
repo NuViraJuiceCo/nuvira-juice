@@ -2,11 +2,11 @@ import ProductSort from '@/components/shop/ProductSort';
 import React from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
-import products from '@/lib/merch-products.json';
+import products from '@/lib/saleMerch';
 import { merchImageProps } from '@/lib/merchImages';
 import './merch.css';
 
-const departments = ['All goods', 'Apparel', 'Headwear', 'Accessories'];
+const departments = ['All goods', 'Apparel', 'Headwear', 'Accessories'].filter(key => key === 'All goods' || products.some(p => department(p.name) === key));
 const featuredOrder = [
   'Heavyweight Logo Tee', 'Two-Tone Cap', 'Heavyweight Logo Hoodie', 'Daily Tumbler',
   'Micro-Rib Baby Tee', 'Embroidered Cuff Beanie', 'Logo Crewneck', 'Press Apron',
@@ -80,7 +80,7 @@ export default function MerchCollection({items = [], onAdd, search}) {
     else next.set(key,value);
     setParams(next,{replace:true,preventScrollReset:true});
   }
-  const legacy = items.filter(item=>!products.some(product=>path(product)===item.path))
+  const legacy = items.filter(item=>departments.includes(department(item.name)) && !products.some(product=>path(product)===item.path))
     .map(item=>({handle:item.id,name:item.name,image:item.image_url,legacy:item}));
   const sorted = [...featuredGoods, ...legacy].filter(product =>
     (selected === departments[0] || department(product.name) === selected) && matchesGoods(product, search)

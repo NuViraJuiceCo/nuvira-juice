@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import saleMerch from '../../src/lib/saleMerch.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
@@ -26,7 +27,7 @@ const publicLocs = [...publicSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match
 const publicStaticLocs = publicLocs.filter(loc => !loc.includes('/product/'));
 const expectedStaticLocs = STATIC_PAGES.map(page => `${SITE_URL}${page.path}`);
 
-for (const { handle } of JSON.parse(fs.readFileSync('src/lib/merch-products.json', 'utf8'))) {
+for (const { handle } of saleMerch) {
   const url = `${SITE_URL}/product/${handle}.html`;
   assert.ok(publicLocs.includes(url), url);
   assert.ok(dynamicLocs.includes(url), url);

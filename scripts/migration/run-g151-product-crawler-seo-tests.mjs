@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import saleMerch from '../../src/lib/saleMerch.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -74,7 +75,7 @@ test('the sitemap contains the canonical routes for every local and shipped prod
   const sitemapRoutes = [...sitemap.matchAll(/<loc>(https:\/\/nuvirajuice\.com\/product\/[^<]+)<\/loc>/g)]
     .map(match => match[1]);
   const catalogRoutes = PUBLIC_PRODUCT_FALLBACKS.map(product => buildProductSeoMetadata(product).canonicalUrl);
-  for (const item of JSON.parse(read('src/lib/merch-products.json'))) catalogRoutes.push(`https://nuvirajuice.com/product/${item.handle}.html`);
+  for (const item of saleMerch) catalogRoutes.push(`https://nuvirajuice.com/product/${item.handle}.html`);
   assert.deepEqual([...sitemapRoutes].sort(), [...catalogRoutes].sort());
   assert.equal(sitemapRoutes.every(route => route.endsWith('.html')), true, 'product canonicals must resolve explicit Base44 static HTML assets');
 });

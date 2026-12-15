@@ -7,7 +7,7 @@ import {useAuth} from '@/lib/AuthContext';
 import SEO from '@/components/SEO';
 import { ArrowLeft, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import products from '@/lib/merch-products.json';
+import products from '@/lib/saleMerch';
 import MerchGallery from './MerchGallery';
 import { GoodsCard } from './MerchCollection';
 import {useCart} from '@/lib/cartContext';
@@ -68,8 +68,8 @@ export default function MerchProduct({product}) {
     : /Hoodie|Crewneck/.test(product.name)
       ? ['Heavyweight Logo Tee','Embroidered Cuff Beanie','Daily Tumbler','Two-Tone Cap','Logo Tee']
       : ['Everyday Fleece Hoodie','Two-Tone Cap','Daily Tumbler','Heavyweight Logo Tee','Logo Crewneck'];
-  const suggestions = pairings
-    .filter(name => name !== product.name).slice(0,4).map(name => products.find(item => item.name === name));
+  const suggestions = [...new Set([...pairings, ...products.map(item => item.name)])]
+    .filter(name => name !== product.name).map(name => products.find(item => item.name === name)).filter(Boolean).slice(0,4);
   return <div className="goods-detail" data-native-shop={isNativeAppRuntime() || undefined}>
     <SEO title={product.name} description={product.summary} image={variant.image || product.image} canonicalPath={path}/>
     <CustomerBackLink to={{pathname: '/shop', search: shopQuery}} className="goods-back"><ArrowLeft size={16}/>Back to shop</CustomerBackLink>

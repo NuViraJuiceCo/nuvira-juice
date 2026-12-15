@@ -13,7 +13,7 @@ import { isNativeAppRuntime } from '@/lib/nativeRuntime';
 import { BRAND_IMAGES } from '@/lib/brandImages';
 import { productPath } from '@/lib/seo-slugs';
 import { PUBLIC_PRODUCT_FALLBACKS } from '@/lib/public-products';
-import catalog from '@/lib/merch-products.json';
+import catalog from '@/lib/saleMerch';
 import MerchCollection from '@/components/shop/MerchCollection';
 
 const TOTE_URL = BRAND_IMAGES.toteBag;
